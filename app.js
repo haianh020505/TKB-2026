@@ -83,6 +83,13 @@ function examCard(e, today) {
     <span class="meta">${examMeta(e)}</span></div></div>`;
 }
 
+// Nội dung ghép nhiều hạng mục ("A (2h); B (1.5h)") → danh sách cho dễ đọc
+function what(content) {
+  const parts = content.split('; ');
+  return parts.length === 1 ? `<p class="what">${esc(content)}</p>`
+    : `<ul class="what">${parts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`;
+}
+
 function tickBtn(s) {
   const on = !!state.done[s.id];
   return `<button type="button" class="tick" data-tick="${s.id}" aria-pressed="${on}" ${KEY ? '' : 'disabled'}
@@ -105,7 +112,7 @@ function slotRow(slot, s, now) {
   return `<li class="${cls}" style="--c:${subj ? subj.color : 'transparent'}">
     <span class="when">${SLOT[slot].label}<small>${s.hours} giờ</small></span>
     <div><span class="subj">${esc(name)}</span>
-      <p class="what">${esc(s.content)}</p>
+      ${what(s.content)}
       <p class="facts">${TYPE[s.type]}${late ? ', <span class="late-tag">trễ</span>' : ''}</p></div>
     ${tickBtn(s)}</li>`;
 }
@@ -177,7 +184,7 @@ function viewOverview(now) {
       const subj = model.subjects[s.subjectId];
       return `<li style="--c:${subj ? subj.color : 'transparent'}"><div><span class="subj">${esc(subj ? subj.short : TYPE[s.type])}</span>
         <span class="facts">${WD_SHORT[parse(s.date).getDay()]} ${ddmm(s.date)}, ${SLOT[s.slot].label.toLowerCase()}</span>
-        <p class="what">${esc(s.content)}</p></div>${tickBtn(s)}</li>`;
+        ${what(s.content)}</div>${tickBtn(s)}</li>`;
     }).join('')}</ul>`
     : '<p class="empty">Chưa có buổi nào bị trễ.</p>';
   return `<div class="overview">

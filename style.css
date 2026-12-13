@@ -1,8 +1,8 @@
 /* Vở ô li + bút dạ quang + mực đỏ chấm thi */
 :root {
-  --paper: #F4F6FB;
-  --rule: #DCE3F1;
-  --rule-strong: #C7D1E8;
+  --paper: #F6F8FC;
+  --rule: #E8EDF6;
+  --rule-strong: #D9E0EE;
   --margin: #EDB3C3;
   --ink: #1E2A5C;
   --ink-soft: #5A6488;
@@ -12,21 +12,7 @@
   --hl: 48%;
   --hand: 'Patrick Hand', 'Comic Sans MS', cursive;
   --body: 'Be Vietnam Pro', system-ui, sans-serif;
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #121829;
-    --rule: #1E2740;
-    --rule-strong: #2A3452;
-    --margin: #5C2A3C;
-    --ink: #E6EAF7;
-    --ink-soft: #9AA4C4;
-    --red: #FF6B7D;
-    --late: #F0A060;
-    --surface: #182036;
-    --hl: 38%;
-  }
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -102,19 +88,25 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 16px 24px; }
 }
 
 /* Buổi học: một dòng trên trang vở */
-.slots { list-style: none; margin: 8px 0 0; padding: 0; }
+.slots {
+  list-style: none; margin: 12px 0 0; padding: 0 16px 0 14px;
+  background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 14px;
+  border-left: 3px solid var(--margin);
+}
 .slot {
   display: grid; grid-template-columns: 56px 1fr 44px; gap: 10px; align-items: start;
-  padding: 14px 0 14px 12px; border-bottom: 1px solid var(--rule-strong);
-  border-left: 2px solid var(--margin);
+  padding: 16px 0; border-bottom: 1px solid var(--rule);
 }
+.slot:last-child { border-bottom: 0; }
 .slot .when { font: 400 20px/1.2 var(--hand); color: var(--ink-soft); }
 .slot .when small { display: block; font: 400 12px/1.3 var(--body); }
 .subj {
   font-weight: 700; padding: 0 2px;
   background: linear-gradient(transparent 58%, color-mix(in srgb, var(--c) var(--hl), transparent) 58%);
 }
-.what { margin: 2px 0 0; }
+.what { margin: 4px 0 0; line-height: 1.55; }
+ul.what { padding-left: 18px; }
+ul.what li + li { margin-top: 2px; }
 .facts { margin: 4px 0 0; font-size: 13px; color: var(--ink-soft); }
 .late-tag { color: var(--late); font-weight: 500; }
 .slot.done .what {
@@ -124,7 +116,7 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 16px 24px; }
 }
 @keyframes sweep { from { background-size: 0 100%; } }
 .slot.plain .subj { background: none; font-weight: 500; color: var(--ink-soft); }
-.slot.examslot { border-left-color: var(--red); }
+
 
 /* Ô tick vẽ tay */
 .tick {
