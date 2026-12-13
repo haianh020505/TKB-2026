@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#F6F8FC">
+  <meta name="theme-color" content="#eef1f6">
   <meta name="robots" content="noindex">
-  <title>Lịch ôn thi 20261</title>
+  <title>Ôn thi 20261</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Patrick+Hand&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <p class="sync" id="sync" role="status"></p>
-    <nav class="tabs" aria-label="Chọn màn hình">
+  <header class="bar">
+    <span class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7"/><path d="M6.5 12.5l3.5 3.5 7.5-8"/></svg>Ôn thi 20261</span>
+    <nav class="tabs" aria-label="Màn hình">
       <button type="button" data-view="today">Hôm nay</button>
       <button type="button" data-view="week">Tuần</button>
       <button type="button" data-view="overview">Tổng quan</button>
     </nav>
+    <span class="sync" id="sync" role="status"></span>
   </header>
-  <p class="readonly" id="readonly" hidden>Bạn đang xem ở chế độ chỉ đọc. Mở bằng link có khóa để đánh dấu buổi đã học.</p>
-  <main id="app" aria-live="polite"><p class="loading">Đang tải lịch…</p></main>
+  <main class="sheet" id="app" aria-live="polite"><p class="muted">Đang tải lịch…</p></main>
   <script type="module" src="app.js"></script>
 </body>
 </html>
