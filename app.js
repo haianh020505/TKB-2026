@@ -217,7 +217,7 @@ function viewOverview(now) {
       <td><i class="mk${e.subject.confirmed ? '' : ' tentative'}" aria-hidden="true"></i><b>${esc(e.subject.name)}</b>
         <span class="sub muted">${WD_SHORT[parse(e.session.date).getDay()]} ${ddmm(e.session.date)}, ${examWhen(e.subject)}</span></td>
       <td class="num"><span class="big">${countdown(e.session.date)}</span><span class="sub">${examPill(e.subject)}</span></td></tr>`).join('');
-  const prog = model.exams.map((e) => {
+  const prog = model.exams.filter((e) => e.subject.targetHours > 0).map((e) => { // môn không ôn (Tiếng Pháp) chỉ hiện ở lịch thi
     const p = hoursIn(model.sessions.filter((s) => s.subjectId === e.subject.id), state.done);
     const pct = p.plan ? Math.round((p.got / p.plan) * 100) : 0;
     return `<li><div class="top"><span>${chip(e.subject)} <span class="muted">${esc(e.subject.name)}</span></span>

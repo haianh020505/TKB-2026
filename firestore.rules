@@ -8,7 +8,7 @@ service cloud.firestore {
       allow create, update: if k.size() >= 32
         && request.resource.data.keys().hasOnly(['done'])
         && request.resource.data.done is map
-        && request.resource.data.done.size() <= 111
+        && request.resource.data.done.size() <= 123
         && request.resource.data.done.values().hasOnly([true, false]);
       allow list, delete: if false;
     }
