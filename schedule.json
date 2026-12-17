@@ -187,7 +187,7 @@
       "subjectId": null,
       "hours": 2,
       "type": "buffer",
-      "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (Học máy)"
+      "content": "Dự phòng: bù buổi trễ trong tuần, nếu không trễ thì luyện đề thêm (Học máy)"
     },
     {
       "id": "2026-12-21-sang",
@@ -376,7 +376,7 @@
       "subjectId": null,
       "hours": 2,
       "type": "buffer",
-      "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (Học máy)"
+      "content": "Dự phòng: bù buổi trễ trong tuần, nếu không trễ thì luyện đề thêm (Học máy)"
     },
     {
       "id": "2026-12-28-sang",
@@ -565,7 +565,7 @@
       "subjectId": null,
       "hours": 2,
       "type": "buffer",
-      "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (Học máy)"
+      "content": "Dự phòng: bù buổi trễ trong tuần, nếu không trễ thì luyện đề thêm (Học máy)"
     },
     {
       "id": "2027-01-04-sang",
@@ -754,7 +754,7 @@
       "subjectId": null,
       "hours": 2,
       "type": "buffer",
-      "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (Android)"
+      "content": "Dự phòng: bù buổi trễ trong tuần, nếu không trễ thì luyện đề thêm (Android)"
     },
     {
       "id": "2027-01-11-sang",
@@ -781,7 +781,7 @@
       "subjectId": null,
       "hours": 2,
       "type": "buffer",
-      "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (Android)"
+      "content": "Dự phòng: bù buổi trễ trong tuần, nếu không trễ thì luyện đề thêm (Android)"
     },
     {
       "id": "2027-01-12-sang",
@@ -997,7 +997,7 @@
       "subjectId": null,
       "hours": 2,
       "type": "buffer",
-      "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (KHDL)"
+      "content": "Dự phòng: bù buổi trễ trong tuần, nếu không trễ thì luyện đề thêm (KHDL)"
     },
     {
       "id": "2027-01-21-sang",

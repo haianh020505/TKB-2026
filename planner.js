@@ -155,6 +155,8 @@ function assignSlots(course, slots) {
 }
 
 /* ---------- nội dung từng buổi ---------- */
+// '; ' là dấu nối các hạng mục trong một buổi (web tách thành danh sách) → câu chữ khác không được chứa nó.
+const bufferText = (upcoming) => `Dự phòng: bù buổi trễ trong tuần, nếu không trễ thì luyện đề thêm (${upcoming[0]?.short ?? ''})`;
 const fmtG = (x) => String(Number(x.toPrecision(6))); // như %g của Python
 
 function take(q, hours) {
@@ -198,7 +200,7 @@ function buildSessions(course, slots, assign, chunks) {
     } else if (role === 'buffer') {
       const upcoming = course.subjects.filter((s) => s.examDate > date).sort((a, b) => a.examDate.localeCompare(b.examDate));
       sessions.push({ ...base, subjectId: null, hours: 2.0, type: 'buffer',
-        content: `Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (${upcoming[0]?.short ?? ''})` });
+        content: bufferText(upcoming) });
     }
   });
   return sessions;
@@ -370,7 +372,7 @@ function replan(course, { now, done = {}, busy = {}, current }) {
     } else if (sl.role === 'buffer' && !report.usedBuffers.includes(sl.id)) {
       const upcoming = course.subjects.filter((s) => s.examDate > sl.date).sort((a, b) => a.examDate.localeCompare(b.examDate));
       out.push({ ...base, subjectId: null, hours: 2.0, type: 'buffer',
-        content: `Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (${upcoming[0]?.short ?? ''})` });
+        content: bufferText(upcoming) });
     }
   }
   const lateOut = late.map((s) => (movedTo[s.id] ? { ...s, movedTo: movedTo[s.id] } : s));
@@ -434,6 +436,10 @@ export function check(course, sessions, { maxDayHours = 9 } = {}) {
   const nob = Object.entries(weeks).filter(([w, n]) => n === 0 && addDays(w, 4) <= end).map(([w]) => w); // tuần có ≥5 ngày
   ok &&= !nob.length;
   lines.push(`   ${nob.length ? `LỖI tuần ${nob.join(', ')}` : 'OK'} (chỉ bỏ qua tuần ngắn dưới 5 ngày)`);
+  lines.push('6) Dấu "; " chỉ dùng để nối các hạng mục trong một buổi:');
+  const semi = sessions.filter((x) => x.content.includes('; ') && !x.content.split('; ').every((part) => /\(\d+(\.\d+)?h\)$/.test(part))).map((x) => x.id);
+  ok &&= !semi.length;
+  lines.push(`   ${semi.length ? `LỖI ${semi.join(', ')}` : 'OK'}`);
   lines.push(`KẾT QUẢ: ${ok ? 'TẤT CẢ ĐẠT' : 'CÓ LỖI'}`);
   return { ok, lines };
 }
