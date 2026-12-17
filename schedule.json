@@ -1,5 +1,6 @@
 {
   "generatedAt": "2026-12-17",
+  "version": "30474c39130e",
   "subjects": [
     {
       "id": "ttkh",
@@ -130,7 +131,7 @@
       "date": "2026-12-18",
       "slot": "toi",
       "subjectId": "ktct",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Dàn ý câu 1–6 (Ch2 hàng hóa, tiền, quy luật giá trị)"
     },
@@ -157,7 +158,7 @@
       "date": "2026-12-19",
       "slot": "toi",
       "subjectId": "hoc-may",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Slide L4-5 K-means + L8-9 phân cụm phân cấp (1.5h); Slide L6 Đánh giá mô hình: k-fold, bootstrap, P/R/F1 micro/macro (0.5h)"
     },
@@ -184,7 +185,7 @@
       "date": "2026-12-20",
       "slot": "toi",
       "subjectId": null,
-      "hours": 2.0,
+      "hours": 2,
       "type": "buffer",
       "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (Học máy)"
     },
@@ -211,7 +212,7 @@
       "date": "2026-12-21",
       "slot": "toi",
       "subjectId": "ttkh",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Ch1 Sai số + Ch2 HPT tuyến tính (Gauss, LU, số điều kiện)"
     },
@@ -238,7 +239,7 @@
       "date": "2026-12-22",
       "slot": "toi",
       "subjectId": "web",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Lec10 Deploy: Docker, Compose, GitHub Actions, Nginx (ghép BTL)"
     },
@@ -265,7 +266,7 @@
       "date": "2026-12-23",
       "slot": "toi",
       "subjectId": "ktct",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Bài tập dạng 1–2: GTTD tuyệt đối/tương đối (bài mẫu 1–4) (tiếp) (1h); Dàn ý câu 7–13 (Ch3 giá trị thặng dư) (1h)"
     },
@@ -292,7 +293,7 @@
       "date": "2026-12-24",
       "slot": "toi",
       "subjectId": "ppd",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Ch2 Từ vựng: regex, NFA/DFA, ε-closure, Thompson, tối thiểu DFA (tiếp)"
     },
@@ -319,7 +320,7 @@
       "date": "2026-12-25",
       "slot": "toi",
       "subjectId": "hoc-may",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Tự học DT/RF: ID3, entropy, IG (từ KHDL L7_ML, ghép KHDL) (tiếp)"
     },
@@ -346,7 +347,7 @@
       "date": "2026-12-26",
       "slot": "toi",
       "subjectId": "ktct",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Dàn ý câu 7–13 (Ch3 giá trị thặng dư) (tiếp)"
     },
@@ -373,7 +374,7 @@
       "date": "2026-12-27",
       "slot": "toi",
       "subjectId": null,
-      "hours": 2.0,
+      "hours": 2,
       "type": "buffer",
       "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (Học máy)"
     },
@@ -400,7 +401,7 @@
       "date": "2026-12-28",
       "slot": "toi",
       "subjectId": "ktct",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Dàn ý câu 7–13 (Ch3 giá trị thặng dư) (tiếp)"
     },
@@ -427,7 +428,7 @@
       "date": "2026-12-29",
       "slot": "toi",
       "subjectId": "hoc-may",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Tự học Apriori: support, confidence, sinh tập ứng viên (tiếp) (1h); Tự học KNN (1h)"
     },
@@ -454,7 +455,7 @@
       "date": "2026-12-30",
       "slot": "toi",
       "subjectId": "ktct",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Bài tập dạng 3–4: tích lũy, thất nghiệp, kết hợp (bài mẫu 5–9)"
     },
@@ -481,7 +482,7 @@
       "date": "2026-12-31",
       "slot": "toi",
       "subjectId": "ttkh",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Ch8 QHTT: các dạng, giải hình học, phương án cực biên (tiếp)"
     },
@@ -508,7 +509,7 @@
       "date": "2027-01-01",
       "slot": "toi",
       "subjectId": "ttkh",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Ch8 QHTT: các dạng, giải hình học, phương án cực biên (tiếp) (1h); Ch8 QHTT: đơn hình bảng, hai pha, đối ngẫu (1h)"
     },
@@ -535,7 +536,7 @@
       "date": "2027-01-02",
       "slot": "toi",
       "subjectId": "ktct",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Bài tập dạng 3–4: tích lũy, thất nghiệp, kết hợp (bài mẫu 5–9) (tiếp) (0.5h); Dàn ý câu 14–16 (Ch4 độc quyền) – bảng so sánh các hình thức (1.5h)"
     },
@@ -562,7 +563,7 @@
       "date": "2027-01-03",
       "slot": "toi",
       "subjectId": null,
-      "hours": 2.0,
+      "hours": 2,
       "type": "buffer",
       "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (Học máy)"
     },
@@ -589,7 +590,7 @@
       "date": "2027-01-04",
       "slot": "toi",
       "subjectId": "ktct",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Dàn ý câu 14–16 (Ch4 độc quyền) – bảng so sánh các hình thức (tiếp) (0.5h); Dàn ý câu 17–21 (Ch5–6 KTTT định hướng XHCN, lợi ích, CNH) (1.5h)"
     },
@@ -616,7 +617,7 @@
       "date": "2027-01-05",
       "slot": "toi",
       "subjectId": "khdl",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "L10-11 Thị giác máy tính: histogram, nhân chập, Sobel/Laplace/Canny, màu (tiếp)"
     },
@@ -643,7 +644,7 @@
       "date": "2027-01-06",
       "slot": "toi",
       "subjectId": "hoc-may",
-      "hours": 2.0,
+      "hours": 2,
       "type": "luyen-de",
       "content": "Đề thử tổng hợp tự soạn (TN + tính tay) + sửa lỗi (tiếp)"
     },
@@ -670,7 +671,7 @@
       "date": "2027-01-07",
       "slot": "toi",
       "subjectId": "ktct",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Dàn ý câu 17–21 (Ch5–6 KTTT định hướng XHCN, lợi ích, CNH) (tiếp) (1.5h); Ôn ngắt quãng: flashcard nhớ chủ động 21 câu (0.5h)"
     },
@@ -697,7 +698,7 @@
       "date": "2027-01-08",
       "slot": "toi",
       "subjectId": "ttkh",
-      "hours": 2.0,
+      "hours": 2,
       "type": "on",
       "content": "Luyện Casio: tích phân số, Euler/RK3/RK4 (tiếp)"
     },
@@ -724,7 +725,7 @@
       "date": "2027-01-09",
       "slot": "toi",
       "subjectId": "web",
-      "hours": 2.0,
+      "hours": 2,
       "type": "hoc-moi",
       "content": "Lec5 JS nâng cao (event loop, Promise) + Lec7 Web API (REST, fetch, CORS) (tiếp) (0.5h); Lec6 React (lướt) (1h); Lec8 Backend: Node, Express, Mongoose (0.5h)"
     },
@@ -751,7 +752,7 @@
       "date": "2027-01-10",
       "slot": "toi",
       "subjectId": null,
-      "hours": 2.0,
+      "hours": 2,
       "type": "buffer",
       "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (Android)"
     },
@@ -778,7 +779,7 @@
       "date": "2027-01-11",
       "slot": "toi",
       "subjectId": null,
-      "hours": 2.0,
+      "hours": 2,
       "type": "buffer",
       "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (Android)"
     },
@@ -805,7 +806,7 @@
       "date": "2027-01-12",
       "slot": "toi",
       "subjectId": "ktct",
-      "hours": 2.0,
+      "hours": 2,
       "type": "luyen-de",
       "content": "Viết thử đề 60' (2 lý thuyết + 1 bài tập) + tự chấm theo barem (tiếp)"
     },
@@ -859,7 +860,7 @@
       "date": "2027-01-14",
       "slot": "toi",
       "subjectId": "ktct",
-      "hours": 2.0,
+      "hours": 2,
       "type": "luyen-de",
       "content": "Viết thử đề 60' (2 lý thuyết + 1 bài tập) + tự chấm theo barem (tiếp)"
     },
@@ -886,7 +887,7 @@
       "date": "2027-01-15",
       "slot": "toi",
       "subjectId": "ktct",
-      "hours": 2.0,
+      "hours": 2,
       "type": "luyen-de",
       "content": "Viết thử đề 60' (2 lý thuyết + 1 bài tập) + tự chấm theo barem (tiếp)"
     },
@@ -913,7 +914,7 @@
       "date": "2027-01-16",
       "slot": "toi",
       "subjectId": "khdl",
-      "hours": 2.0,
+      "hours": 2,
       "type": "luyen-de",
       "content": "Tính tay: nhân chập, cân bằng histogram, bước Markov, Dijkstra, entropy/IG (tiếp) (0.5h); Ngân hàng 162 câu lượt 1 kèm file ôn tập + sổ đáp án tranh cãi (1.5h)"
     },
@@ -940,7 +941,7 @@
       "date": "2027-01-17",
       "slot": "toi",
       "subjectId": "khdl",
-      "hours": 2.0,
+      "hours": 2,
       "type": "luyen-de",
       "content": "Ngân hàng 162 câu lượt 1 kèm file ôn tập + sổ đáp án tranh cãi (tiếp)"
     },
@@ -994,7 +995,7 @@
       "date": "2027-01-20",
       "slot": "toi",
       "subjectId": null,
-      "hours": 2.0,
+      "hours": 2,
       "type": "buffer",
       "content": "Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (KHDL)"
     },

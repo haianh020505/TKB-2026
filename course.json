@@ -1,0 +1,615 @@
+{
+ "start": "2026-12-18",
+ "rulesFirst": "2026-12-14",
+ "slots": [
+  "sang",
+  "chieu",
+  "toi"
+ ],
+ "cap": {
+  "sang": 3.5,
+  "chieu": 3.5,
+  "toi": 2.0
+ },
+ "eveningOverride": {
+  "2027-01-11": "buffer",
+  "2027-01-20": "buffer"
+ },
+ "maxOver": 1.0,
+ "subjects": [
+  {
+   "id": "ttkh",
+   "name": "Tính toán khoa học",
+   "code": "IT4110",
+   "credits": 3,
+   "color": "#E4572E",
+   "examDate": "2027-01-14",
+   "examTime": "12:30",
+   "examShift": "Kíp 3",
+   "examSlot": "chieu",
+   "confirmed": true,
+   "targetHours": 57,
+   "start": "2026-12-14",
+   "short": "TTKH",
+   "chunks": [
+    [
+     "hoc-moi",
+     "Ôn toán nền GT II: đạo hàm riêng, gradient, Hessian, Sylvester",
+     3.5
+    ],
+    [
+     "hoc-moi",
+     "Ôn toán nền ĐSTT: hạng, định thức, nghịch đảo, hệ 3×3",
+     3.5
+    ],
+    [
+     "hoc-moi",
+     "Ch1 Sai số + Ch2 HPT tuyến tính (Gauss, LU, số điều kiện)",
+     3
+    ],
+    [
+     "hoc-moi",
+     "Ch3 Đường cong khớp: nội suy Lagrange/Vandermonde, spline, hồi quy (ghép Học máy L3)",
+     3
+    ],
+    [
+     "hoc-moi",
+     "Ch4 PT phi tuyến: chia đôi, dây cung, Newton, cát tuyến, lặp",
+     3
+    ],
+    [
+     "hoc-moi",
+     "Ch5 Đạo hàm/tích phân số: sai phân, hình thang, Simpson",
+     1.5
+    ],
+    [
+     "hoc-moi",
+     "Ch6 ODE: Euler, RK2/3/4",
+     1.5
+    ],
+    [
+     "hoc-moi",
+     "Ch7 Tối ưu: điều kiện tối ưu, chia đôi, Fibonacci, lát cắt vàng",
+     3.5
+    ],
+    [
+     "hoc-moi",
+     "Ch7 Tối ưu: gradient (tìm chính xác theo tia, Armijo), Newton (ghép Học máy L10 GD)",
+     3.5
+    ],
+    [
+     "hoc-moi",
+     "Ch8 QHTT: các dạng, giải hình học, phương án cực biên",
+     3.5
+    ],
+    [
+     "hoc-moi",
+     "Ch8 QHTT: đơn hình bảng, hai pha, đối ngẫu",
+     3.5
+    ],
+    [
+     "on",
+     "Ch8 luyện tay đơn hình bảng (3 bài)",
+     3
+    ],
+    [
+     "on",
+     "Luyện Casio: CALC lặp (chia đôi, Newton), giải hệ, hồi quy bậc 2",
+     3.5
+    ],
+    [
+     "on",
+     "Luyện Casio: tích phân số, Euler/RK3/RK4",
+     3.5
+    ],
+    [
+     "on",
+     "Đọc code Python/NumPy dự phòng",
+     2
+    ],
+    [
+     "luyen-de",
+     "Đề mock finalterm 2026 (bấm giờ 60') + đối chiếu solutions",
+     3.5
+    ],
+    [
+     "luyen-de",
+     "Đề CK 2022.2 kíp 1 + kíp 2",
+     3.5
+    ],
+    [
+     "luyen-de",
+     "Làm chủ BHB + GK 2022.2 + MidTerm Teams",
+     1.5
+    ]
+   ],
+   "fixedReview": [
+    [
+     "sang",
+     "on",
+     "Ôn nhanh trước thi: công thức, quy trình bấm máy, đơn hình",
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "hoc-may",
+   "name": "Nhập môn Học máy và khai phá dữ liệu",
+   "code": "IT3190",
+   "credits": 3,
+   "color": "#2B6CB0",
+   "examDate": "2027-01-07",
+   "examTime": "12:30",
+   "examShift": "Kíp 3",
+   "examSlot": "chieu",
+   "confirmed": true,
+   "targetHours": 50,
+   "start": "2026-12-15",
+   "short": "Học máy",
+   "chunks": [
+    [
+     "hoc-moi",
+     "Slide L1 Intro + L2 Tiền xử lý",
+     2
+    ],
+    [
+     "hoc-moi",
+     "Slide L3 Hồi quy OLS/Ridge/LASSO theo tờ công thức (ghép TTKH Ch3)",
+     1.5
+    ],
+    [
+     "hoc-moi",
+     "Slide L4-5 K-means + L8-9 phân cụm phân cấp",
+     1.5
+    ],
+    [
+     "hoc-moi",
+     "Slide L6 Đánh giá mô hình: k-fold, bootstrap, P/R/F1 micro/macro",
+     1.5
+    ],
+    [
+     "hoc-moi",
+     "Bù XS: Bayes, độc lập có điều kiện, Gaussian, MLE",
+     5
+    ],
+    [
+     "hoc-moi",
+     "Slide L9 MLE/MAP, Naive Bayes, GMM + L9.1 EM",
+     2
+    ],
+    [
+     "hoc-moi",
+     "Slide L10 ANN: perceptron, GD/SGD, backprop (tờ công thức)",
+     1.5
+    ],
+    [
+     "hoc-moi",
+     "Tự học DT/RF: ID3, entropy, IG (từ KHDL L7_ML, ghép KHDL)",
+     4
+    ],
+    [
+     "hoc-moi",
+     "Tự học SVM: margin, C, kernel",
+     4
+    ],
+    [
+     "hoc-moi",
+     "Tự học Apriori: support, confidence, sinh tập ứng viên",
+     3
+    ],
+    [
+     "hoc-moi",
+     "Tự học KNN",
+     1.5
+    ],
+    [
+     "on",
+     "Luyện tay: K-means 2 vòng, dendrogram, metrics micro/macro",
+     4
+    ],
+    [
+     "on",
+     "Luyện tay: OLS, Naive Bayes, IG/ID3, Apriori",
+     4
+    ],
+    [
+     "on",
+     "Luyện tay: perceptron, 1 bước backprop, 1 bước EM",
+     3.5
+    ],
+    [
+     "on",
+     "Ôn lý thuyết ưu/nhược + luyện viết luận (K-means vs GMM, OLS/Ridge/LASSO)",
+     4
+    ],
+    [
+     "luyen-de",
+     "Đề thử tổng hợp tự soạn (TN + tính tay) + sửa lỗi",
+     3.5
+    ]
+   ],
+   "fixedReview": [
+    [
+     "sang",
+     "on",
+     "Ôn nhanh trước thi: tờ công thức, các dạng tính tay",
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "web",
+   "name": "Công nghệ Web và dịch vụ trực tuyến",
+   "code": "IT4409",
+   "credits": 3,
+   "color": "#2F855A",
+   "examDate": "2027-01-18",
+   "examTime": "17:30",
+   "examShift": "Kíp 5",
+   "examSlot": "toi",
+   "confirmed": true,
+   "targetHours": 32,
+   "start": "2026-12-15",
+   "short": "Web",
+   "chunks": [
+    [
+     "hoc-moi",
+     "Lec9 Security: XSS, CSRF, SQLi, JWT, cookie flags, CORS (ghép BTL)",
+     3.5
+    ],
+    [
+     "hoc-moi",
+     "Lec10 Deploy: Docker, Compose, GitHub Actions, Nginx (ghép BTL)",
+     2.5
+    ],
+    [
+     "hoc-moi",
+     "Lec1 HTTP/DNS/URL + Lec2 HTML",
+     2.5
+    ],
+    [
+     "hoc-moi",
+     "Lec3 CSS: selector, specificity, box model, position, flex",
+     3.5
+    ],
+    [
+     "hoc-moi",
+     "Lec4 JS core + DOM API (this/bind, hoisting, childNodes…)",
+     4.5
+    ],
+    [
+     "hoc-moi",
+     "Lec5 JS nâng cao (event loop, Promise) + Lec7 Web API (REST, fetch, CORS)",
+     3.5
+    ],
+    [
+     "hoc-moi",
+     "Lec6 React (lướt)",
+     1
+    ],
+    [
+     "hoc-moi",
+     "Lec8 Backend: Node, Express, Mongoose",
+     2
+    ],
+    [
+     "luyen-de",
+     "Quiz thầy Hoàng 20252 (172 câu) vòng 1 + sổ lỗi",
+     2.5
+    ],
+    [
+     "luyen-de",
+     "Đề CK 20211/20212/20221 + thi thử 20241",
+     2
+    ],
+    [
+     "luyen-de",
+     "Quiz 20241 + làm lại câu sai",
+     1
+    ]
+   ],
+   "fixedReview": [
+    [
+     "sang",
+     "on",
+     "Ôn nhanh trước thi: sổ lỗi ngân hàng câu",
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "khdl",
+   "name": "Nhập môn Khoa học dữ liệu",
+   "code": "IT4930",
+   "credits": 2,
+   "color": "#F4A261",
+   "examDate": "2027-01-21",
+   "examTime": "15:00",
+   "examShift": "Kíp 4",
+   "examSlot": "chieu",
+   "confirmed": false,
+   "targetHours": 20,
+   "start": "2026-12-21",
+   "short": "KHDL",
+   "chunks": [
+    [
+     "hoc-moi",
+     "Lướt L1 Tổng quan, L2 Crawling (ghép Web), L3 Làm sạch & tích hợp",
+     2.5
+    ],
+    [
+     "hoc-moi",
+     "Lướt L4 EDA, L5-6 Trực quan hóa, L8 Hadoop",
+     2.5
+    ],
+    [
+     "hoc-moi",
+     "Lướt L7 ML (đã học ở Học máy)",
+     1
+    ],
+    [
+     "hoc-moi",
+     "L10-11 Thị giác máy tính: histogram, nhân chập, Sobel/Laplace/Canny, màu",
+     3
+    ],
+    [
+     "hoc-moi",
+     "Tự học đồ thị (Markov, PageRank, HITS, độ trung tâm) + Đánh giá",
+     2.5
+    ],
+    [
+     "on",
+     "Tính tay: nhân chập, cân bằng histogram, bước Markov, Dijkstra, entropy/IG",
+     1.5
+    ],
+    [
+     "luyen-de",
+     "Ngân hàng 162 câu lượt 1 kèm file ôn tập + sổ đáp án tranh cãi",
+     3.5
+    ]
+   ],
+   "fixedReview": [
+    [
+     "sang",
+     "on",
+     "Ôn nhanh trước thi: ngân hàng lượt 2–3, sổ đáp án tranh cãi",
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "android",
+   "name": "Phát triển ứng dụng cho thiết bị di động",
+   "code": "IT4785",
+   "credits": 2,
+   "color": "#0E7490",
+   "examDate": "2027-01-13",
+   "examTime": "17:30",
+   "examShift": "Kíp 5",
+   "examSlot": "toi",
+   "confirmed": true,
+   "targetHours": 35,
+   "start": "2026-12-21",
+   "short": "Android",
+   "chunks": [
+    [
+     "hoc-moi",
+     "Kotlin L1–3: null safety, lambda, class/data/object (chạy Kotlin Playground)",
+     4
+    ],
+    [
+     "hoc-moi",
+     "Compose U1–U2: project, Manifest, R, sp/dp, Modifier, state, hoisting",
+     3.5
+    ],
+    [
+     "hoc-moi",
+     "Compose U3: LazyColumn/Grid, Material3, animation",
+     2.5
+    ],
+    [
+     "hoc-moi",
+     "U4: lifecycle Activity, ViewModel, StateFlow, Navigation, Intent",
+     5
+    ],
+    [
+     "hoc-moi",
+     "U5: Coroutines (Dispatchers, scope), Retrofit, Repository",
+     3
+    ],
+    [
+     "hoc-moi",
+     "U6–U7: Flow, Room, DataStore, WorkManager",
+     3
+    ],
+    [
+     "hoc-moi",
+     "Bù Views/XML cũ: Fragment, RecyclerView, AsyncTask, SQLite, data binding",
+     4
+    ],
+    [
+     "luyen-de",
+     "Ngân hàng ~170 câu + quiz Google vòng 1, lập sổ từ khóa gõ chính xác",
+     3
+    ]
+   ],
+   "fixedReview": [
+    [
+     "sang",
+     "luyen-de",
+     "Ngân hàng vòng 2 + 1 đề thử bấm giờ 60'",
+     3.5
+    ],
+    [
+     "chieu",
+     "on",
+     "Ôn nhanh trước thi: sổ từ khóa, lifecycle, Intent",
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "ktct",
+   "name": "Kinh tế chính trị Mác-Lênin",
+   "code": "SSH1121",
+   "credits": 2,
+   "color": "#D62828",
+   "examDate": "2027-01-17",
+   "examTime": "15:00",
+   "examShift": "Kíp 4",
+   "examSlot": "chieu",
+   "confirmed": true,
+   "targetHours": 32,
+   "start": "2026-12-15",
+   "short": "KTCT",
+   "prefersEvening": true,
+   "chunks": [
+    [
+     "hoc-moi",
+     "Dàn ý câu 1–6 (Ch2 hàng hóa, tiền, quy luật giá trị)",
+     4
+    ],
+    [
+     "hoc-moi",
+     "Bài tập dạng 1–2: GTTD tuyệt đối/tương đối (bài mẫu 1–4)",
+     2.5
+    ],
+    [
+     "hoc-moi",
+     "Dàn ý câu 7–13 (Ch3 giá trị thặng dư)",
+     5
+    ],
+    [
+     "hoc-moi",
+     "Bài tập dạng 3–4: tích lũy, thất nghiệp, kết hợp (bài mẫu 5–9)",
+     2.5
+    ],
+    [
+     "hoc-moi",
+     "Dàn ý câu 14–16 (Ch4 độc quyền) – bảng so sánh các hình thức",
+     2
+    ],
+    [
+     "hoc-moi",
+     "Dàn ý câu 17–21 (Ch5–6 KTTT định hướng XHCN, lợi ích, CNH)",
+     3
+    ],
+    [
+     "on",
+     "Ôn ngắt quãng: flashcard nhớ chủ động 21 câu",
+     2.5
+    ],
+    [
+     "luyen-de",
+     "Viết thử đề 60' (2 lý thuyết + 1 bài tập) + tự chấm theo barem",
+     7
+    ]
+   ],
+   "fixedReview": [
+    [
+     "sang",
+     "on",
+     "Ôn nhanh trước thi: dàn ý Ch3 + Ch5, format bài tập",
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "ppd",
+   "name": "Ngôn ngữ và Phương pháp dịch",
+   "code": "IT4079",
+   "credits": 2,
+   "color": "#8D6E63",
+   "examDate": "2027-01-19",
+   "examTime": "15:00",
+   "examShift": "Kíp 4",
+   "examSlot": "chieu",
+   "confirmed": true,
+   "targetHours": 40,
+   "start": "2026-12-15",
+   "short": "PPD",
+   "chunks": [
+    [
+     "hoc-moi",
+     "Ch1 Khái niệm: các pha, văn phạm, nhập nhằng, Chomsky, BNF/EBNF, PL/0",
+     4.5
+    ],
+    [
+     "hoc-moi",
+     "Ch2 Từ vựng: regex, NFA/DFA, ε-closure, Thompson, tối thiểu DFA",
+     4.5
+    ],
+    [
+     "hoc-moi",
+     "Ch3a Cú pháp: quay lui (2 stack), CYK + dạng chuẩn Chomsky",
+     3
+    ],
+    [
+     "hoc-moi",
+     "Ch3b FIRST/FOLLOW, bảng LL(1), khử đệ quy trái, đệ quy xuống",
+     4
+    ],
+    [
+     "hoc-moi",
+     "Ch4 Ngữ nghĩa: bảng ký hiệu, SDD (tổng hợp/kế thừa), kiểu, lỗi",
+     4
+    ],
+    [
+     "hoc-moi",
+     "Ch5a Sinh mã: cây cú pháp, Ba Lan sau, mã 3 địa chỉ, if/while",
+     3.5
+    ],
+    [
+     "hoc-moi",
+     "Ch5b Máy ngăn xếp, activation record, tối ưu, khối cơ bản",
+     3
+    ],
+    [
+     "on",
+     "Luyện tay FIRST/FOLLOW/LL(1) vòng 2 (văn phạm có ε)",
+     3
+    ],
+    [
+     "on",
+     "Luyện nhập nhằng, đếm cây, regex/FA + học thuộc bộ lệnh máy ngăn xếp",
+     3
+    ],
+    [
+     "luyen-de",
+     "Đề CK 20241 (~70 câu)",
+     2
+    ],
+    [
+     "luyen-de",
+     "Đề CK 20221 + quiz Ch01–Ch05",
+     2
+    ]
+   ],
+   "fixedReview": [
+    [
+     "sang",
+     "on",
+     "Ôn nhanh trước thi: FIRST/FOLLOW, bộ lệnh, sổ lỗi",
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "phap",
+   "name": "Tiếng Pháp chuyên ngành",
+   "code": "FL1808",
+   "credits": null,
+   "color": "#6B7280",
+   "examDate": "2027-01-15",
+   "examTime": "12:30",
+   "examShift": "Kíp 3-4",
+   "examSlot": "chieu",
+   "confirmed": true,
+   "targetHours": 0,
+   "start": "2026-12-14",
+   "short": "Tiếng Pháp",
+   "chunks": [],
+   "fixedReview": []
+  }
+ ]
+}

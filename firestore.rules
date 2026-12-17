@@ -1,5 +1,5 @@
 rules_version = '2';
-// Sinh tự động bởi gen_schedule.py. Đừng sửa tay.
+// Sinh tự động bởi gen.mjs. Đừng sửa tay.
 service cloud.firestore {
   match /databases/{database}/documents {
     // ID tài liệu là khóa bí mật trong URL (#k=...). Cấm list nên không dò ra được.
