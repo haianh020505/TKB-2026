@@ -160,12 +160,12 @@ const fmtG = (x) => String(Number(x.toPrecision(6))); // như %g của Python
 function take(q, hours) {
   const pieces = [];
   while (hours > EPS && q.items.length) {
-    const [type, content, h] = q.items[0];
+    const [type, content, h, from] = q.items[0]; // from: ID buổi trễ mà hạng mục này được dời từ đó (nếu có)
     const use = Math.min(h, hours);
-    pieces.push([type, content + (q.started.has(content) ? ' (tiếp)' : ''), use]);
+    pieces.push([type, content + (q.started.has(content) ? ' (tiếp)' : ''), use, from]);
     hours -= use;
     if (use >= h - EPS) q.items.shift();
-    else { q.items[0] = [type, content, h - use]; q.started.add(content); }
+    else { q.items[0] = [type, content, h - use, from]; q.started.add(content); }
   }
   return pieces;
 }
@@ -204,8 +204,188 @@ function buildSessions(course, slots, assign, chunks) {
   return sessions;
 }
 
+/* ---------- xếp lại theo trễ / bận / giờ hiện tại ---------- */
+export const SLOT_TIME = { sang: ['08:00', '12:00'], chieu: ['13:30', '17:30'], toi: ['19:30', '22:30'] };
+export const OVERTIME_CAP = { sang: 4, chieu: 4, toi: 3 }; // trần 11h/ngày
+export const CUT_ORDER = ['khdl', 'android', 'web', 'ktct', 'ppd', 'hoc-may', 'ttkh'];
+export const CUT_FLOOR = 0.7;
+const STEP = 0.5;
+export const slotStart = (s) => `${s.date}T${SLOT_TIME[s.slot][0]}`;
+export const slotEnd = (s) => `${s.date}T${SLOT_TIME[s.slot][1]}`;
+const isStudy = (s) => !!s.subjectId && s.type in TYPE_RANK;
+const slotKey = (course, s) => `${s.date}-${course.slots.indexOf(s.slot)}`;
+
+// EDF theo giờ, mỗi buổi gán trọn một môn (phần dư bỏ phí): giờ còn thiếu của từng môn khi tới hạn.
+function missingHours(rem, caps, deadline) {
+  const r = { ...rem };
+  const ids = Object.keys(r);
+  for (const c of caps) {
+    let pick = null;
+    for (const s of ids) if (r[s] > EPS && c.date < deadline[s] && (pick === null || deadline[s] < deadline[pick])) pick = s;
+    if (pick !== null) r[pick] -= Math.min(c.cap, r[pick]);
+  }
+  return ids.filter((s) => r[s] > EPS).map((s) => ({ subjectId: s, missingHours: Math.round(r[s] * 100) / 100 }));
+}
+const totalMissing = (m) => sum(m.map((x) => x.missingHours));
+
+function replan(course, { now, done = {}, busy = {}, current }) {
+  const report = { moved: [], usedBuffers: [], overtimeDays: [], cuts: [], infeasible: [], droppedFixed: [] };
+  const subj = new Map(course.subjects.map((s) => [s.id, s]));
+  const ids = course.subjects.map((s) => s.id);
+  const deadline = Object.fromEntries(course.subjects.map((s) => [s.id, deadlineOf(s)]));
+  const fixedIds = new Set(course.subjects.flatMap((s) => s.fixedReview.map((x) => `${s.examDate}-${x[0]}`)));
+  const future = (s) => slotStart(s) > now;
+
+  // 1) Phân loại lịch hiện hành: giữ / trễ (đưa lại hàng chờ) / tương lai (đưa vào hàng chờ).
+  const kept = [];
+  const late = [];
+  const items = Object.fromEntries(ids.map((id) => [id, []]));
+  for (const s of current) {
+    if (done[s.id] || s.movedTo || !isStudy(s) || fixedIds.has(s.id)) { if (!future(s) || done[s.id]) kept.push(s); continue; }
+    if (future(s)) { items[s.subjectId].push([s.type, s.content.replace(/ \(tiếp\)$/, ''), s.hours, null]); continue; }
+    if (slotEnd(s) <= now && deadline[s.subjectId] > now.slice(0, 10)) late.push(s); else kept.push(s); // đang học, hoặc môn đã thi
+  }
+  for (const s of [...late].reverse()) items[s.subjectId].unshift([s.type, s.content.replace(/ \(tiếp\)$/, ''), s.hours, s.id]);
+  const dirty = late.length || current.some((s) => busy[s.id] && future(s) && !done[s.id] && s.type !== 'thi');
+  if (!dirty) return { sessions: current, report };
+
+  // 2) Sức chứa tương lai: buổi học không bận; buffer để dành cho bước leo thang.
+  const keptIds = new Set(kept.map((s) => s.id));
+  const slots = buildSlots(course).filter((sl) => future(sl) && !keptIds.has(sl.id));
+  const caps = [];
+  const buffers = [];
+  for (const sl of slots) {
+    if (busy[sl.id] && sl.role !== 'exam') { if (sl.role === 'fixed') report.droppedFixed.push(sl.id); continue; }
+    if (sl.role === 'study' || sl.role === 'forced') caps.push({ ...sl, cap: course.cap[sl.slot] });
+    else if (sl.role === 'buffer') buffers.push(sl);
+  }
+  const rem = Object.fromEntries(ids.map((id) => [id, sum(items[id].map((x) => x[2]))]));
+  const fixedLeft = (id) => sum(slots.filter((sl) => sl.role === 'fixed' && sl.extra.subjectId === id && !busy[sl.id]).map((sl) => sl.extra.hours));
+  const keptHours = (id) => sum(kept.filter((s) => s.subjectId === id && s.type !== 'thi').map((s) => s.hours));
+  const order = (a, b) => slotKey(course, a).localeCompare(slotKey(course, b));
+  let miss = missingHours(rem, caps, deadline);
+  const firstFail = () => miss.map((m) => deadline[m.subjectId]).sort()[0];
+
+  // 3) Leo thang: buffer → tăng ca từng ngày (lùi từ sát hạn) → cắt giờ theo CUT_ORDER, sàn 70%.
+  while (miss.length) {
+    const D = firstFail();
+    const b = buffers.filter((x) => x.date < D && !report.usedBuffers.includes(x.id)).sort(order).at(-1);
+    if (!b) break;
+    report.usedBuffers.push(b.id);
+    caps.push({ ...b, role: 'study', cap: course.cap.toi });
+    caps.sort(order);
+    miss = missingHours(rem, caps, deadline);
+  }
+  const otDays = new Set();
+  while (miss.length) {
+    const D = firstFail();
+    const day = [...new Set(caps.filter((c) => c.date < D && !otDays.has(c.date)).map((c) => c.date))].sort().at(-1);
+    if (!day) break;
+    otDays.add(day);
+    for (const c of caps) if (c.date === day) c.cap = OVERTIME_CAP[c.slot];
+    miss = missingHours(rem, caps, deadline);
+  }
+  // Tỉa: bỏ tăng ca ở những ngày mà bỏ đi cũng không thiếu thêm giờ (mỗi ngày leo thang thêm vào có thể thừa).
+  for (const day of [...otDays].sort()) {
+    const dayCaps = caps.filter((c) => c.date === day);
+    for (const c of dayCaps) c.cap = course.cap[c.slot];
+    const m = missingHours(rem, caps, deadline);
+    if (totalMissing(m) <= totalMissing(miss) + EPS) { otDays.delete(day); miss = m; } else for (const c of dayCaps) c.cap = OVERTIME_CAP[c.slot];
+  }
+  const cutBy = {};
+  while (miss.length) {
+    const D = firstFail();
+    const sid = CUT_ORDER.find((id) => subj.has(id) && deadline[id] <= D && rem[id] > EPS
+      && keptHours(id) + fixedLeft(id) + rem[id] - STEP >= CUT_FLOOR * subj.get(id).targetHours - EPS);
+    if (!sid) break;
+    const q = items[sid];
+    let k = q.findLastIndex((x) => x[0] !== 'hoc-moi' && x[2] > EPS);
+    if (k < 0) k = q.findLastIndex((x) => x[2] > EPS);
+    q[k][2] -= STEP;
+    if (q[k][2] <= EPS) q.splice(k, 1);
+    rem[sid] -= STEP;
+    cutBy[sid] = (cutBy[sid] ?? 0) + STEP;
+    miss = missingHours(rem, caps, deadline);
+  }
+  report.cuts = Object.entries(cutBy).map(([subjectId, hours]) => ({ subjectId, hours }));
+  report.infeasible = miss;
+
+  // 4) Gán buổi: rải đều trong cửa sổ của từng môn, không làm phần còn lại thiếu thêm.
+  const win = Object.fromEntries(ids.map((id) => [id, caps.filter((c) => c.date < deadline[id])]));
+  const winCap = Object.fromEntries(ids.map((id) => [id, sum(win[id].map((c) => c.cap))]));
+  const left = { ...rem };
+  const alloc = Object.fromEntries(ids.map((id) => [id, 0]));
+  const assign = new Map();
+  caps.forEach((c, k) => {
+    const cands = ids.filter((s) => left[s] > EPS && c.date < deadline[s]);
+    if (!cands.length) return;
+    const rest = caps.slice(k + 1);
+    const baseline = totalMissing(missingHours(left, caps.slice(k), deadline));
+    const usedToday = new Set([...assign].filter(([x]) => x.date === c.date).map(([, s]) => s));
+    const score = Object.fromEntries(cands.map((sid) => {
+      const seen = sum(win[sid].filter((x) => order(x, c) <= 0).map((x) => x.cap));
+      let sc = (rem[sid] * seen) / winCap[sid] - alloc[sid];
+      if (usedToday.has(sid)) sc -= 2.0;
+      if (subj.get(sid).prefersEvening && c.slot === 'toi') sc += 1.0;
+      if (c.role === 'forced' && sid === c.extra) sc += 10;
+      return [sid, sc];
+    }));
+    const ranked = [...cands].sort((x, y) => (score[y] - score[x]) || (deadline[x] < deadline[y] ? -1 : deadline[x] > deadline[y] ? 1 : 0));
+    const chosen = ranked.find((sid) => {
+      const trial = { ...left, [sid]: left[sid] - Math.min(c.cap, left[sid]) };
+      return totalMissing(missingHours(trial, rest, deadline)) <= baseline + EPS;
+    }) ?? ranked[0];
+    const h = Math.min(c.cap, left[chosen]);
+    left[chosen] -= h;
+    alloc[chosen] += h;
+    assign.set(c, chosen);
+  });
+
+  // 5) Dựng buổi tương lai; buổi trễ ghi movedTo vào nơi nội dung của nó được học lại.
+  const queues = Object.fromEntries(ids.map((id) => [id, { items: items[id], started: new Set() }]));
+  const capById = new Map([...assign].map(([c, sid]) => [c.id, { c, sid }]));
+  const movedTo = {};
+  const out = [];
+  for (const sl of slots) {
+    const base = { id: sl.id, date: sl.date, slot: sl.slot };
+    if (busy[sl.id] && sl.role !== 'exam') continue;
+    if (sl.role === 'exam') {
+      const s = subj.get(sl.extra);
+      out.push({ ...base, subjectId: sl.extra, hours: 0, type: 'thi',
+        content: `THI CUỐI KỲ ${s.code} – ${s.examShift} (${s.examTime})${s.confirmed ? '' : ' [ngày giả định]'}` });
+    } else if (sl.role === 'fixed') {
+      out.push({ ...base, subjectId: sl.extra.subjectId, hours: sl.extra.hours, type: sl.extra.type, content: sl.extra.content });
+    } else if (capById.has(sl.id)) {
+      const { c, sid } = capById.get(sl.id);
+      const q = queues[sid];
+      const h = Math.min(c.cap, sum(q.items.map((x) => x[2])));
+      const pieces = take(q, h);
+      for (const [, , , from] of pieces) if (from) movedTo[from] ??= sl.id;
+      const byType = new Map();
+      for (const [t, , ph] of pieces) byType.set(t, (byType.get(t) ?? 0) + ph);
+      let type = null;
+      for (const [t, v] of byType) if (type === null || v > byType.get(type) || (v === byType.get(type) && TYPE_RANK[t] < TYPE_RANK[type])) type = t;
+      const content = pieces.map(([, cc, ph]) => (pieces.length === 1 ? cc : `${cc} (${fmtG(ph)}h)`)).join('; ');
+      if (pieces.length) out.push({ ...base, subjectId: sid, hours: Math.round(h * 100) / 100, type, content });
+    } else if (sl.role === 'buffer' && !report.usedBuffers.includes(sl.id)) {
+      const upcoming = course.subjects.filter((s) => s.examDate > sl.date).sort((a, b) => a.examDate.localeCompare(b.examDate));
+      out.push({ ...base, subjectId: null, hours: 2.0, type: 'buffer',
+        content: `Buffer: bù phần trễ trong tuần; nếu không trễ → luyện đề thêm (${upcoming[0]?.short ?? ''})` });
+    }
+  }
+  const lateOut = late.map((s) => (movedTo[s.id] ? { ...s, movedTo: movedTo[s.id] } : s));
+  for (const s of late) if (movedTo[s.id]) report.moved.push({ fromId: s.id, toId: movedTo[s.id], subjectId: s.subjectId });
+  const sessions = [...kept, ...lateOut, ...out].sort(order);
+  const perDay = {};
+  for (const s of sessions) if (!s.movedTo) perDay[s.date] = (perDay[s.date] ?? 0) + s.hours;
+  report.overtimeDays = Object.entries(perDay).filter(([, h]) => h > 9 + EPS).map(([date, hours]) => ({ date, hours }));
+  return { sessions, report };
+}
+
 /* ---------- API ---------- */
-export function plan(course) {
+// Không có state.current → lịch gốc. Có → xếp lại phần còn lại theo trễ / bận / giờ hiện tại.
+export function plan(course, state = {}) {
+  if (state.current) return replan(course, state);
   const slots = buildSlots(course);
   const r = assignSlots(course, slots);
   if (!r) throw new Error('Không xếp được: tổng giờ vượt sức chứa trước hạn thi');
