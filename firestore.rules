@@ -5,12 +5,19 @@ service cloud.firestore {
     // ID tài liệu là khóa bí mật trong URL (#k=...). Cấm list nên không dò ra được.
     match /progress/{k} {
       allow get: if k.size() >= 32;
-      allow create, update: if k.size() >= 32
-        && request.resource.data.keys().hasOnly(['done'])
-        && request.resource.data.done is map
-        && request.resource.data.done.size() <= 117
-        && request.resource.data.done.values().hasOnly([true, false]);
+      allow create, update: if k.size() >= 32 && valid(request.resource.data);
       allow list, delete: if false;
+    }
+    // done/busy: map ID buổi → bool. plan/prevPlan: chuỗi JSON lịch đã xếp lại ('' = chưa có).
+    function boolMap(d, f) {
+      return !(f in d) || (d[f] is map && d[f].size() <= 117 && d[f].values().hasOnly([true, false]));
+    }
+    function text(d, f) {
+      return !(f in d) || (d[f] is string && d[f].size() < 500000);
+    }
+    function valid(d) {
+      return d.keys().hasOnly(['done', 'busy', 'plan', 'prevPlan'])
+        && boolMap(d, 'done') && boolMap(d, 'busy') && text(d, 'plan') && text(d, 'prevPlan');
     }
   }
 }
