@@ -28,7 +28,7 @@
    "examShift": "Kíp 3",
    "examSlot": "chieu",
    "confirmed": true,
-   "targetHours": 57,
+   "targetHours": 60.5,
    "start": "2026-12-14",
    "short": "TTKH",
    "chunks": [
@@ -121,6 +121,11 @@
      "luyen-de",
      "Làm chủ BHB + GK 2022.2 + MidTerm Teams",
      1.5
+    ],
+    [
+     "luyen-de",
+     "Luyện thêm: đơn hình bảng + tối ưu không ràng buộc (đề cũ chưa làm)",
+     3.5
     ]
    ],
    "fixedReview": [
@@ -130,7 +135,8 @@
      "Ôn nhanh trước thi: công thức, quy trình bấm máy, đơn hình",
      3.5
     ]
-   ]
+   ],
+   "examRoom": "phòng D9-402 / 403 / 404 (nhóm 1 / 2 / 3)"
   },
   {
    "id": "hoc-may",
@@ -143,7 +149,7 @@
    "examShift": "Kíp 3",
    "examSlot": "chieu",
    "confirmed": true,
-   "targetHours": 50,
+   "targetHours": 51.5,
    "start": "2026-12-15",
    "short": "Học máy",
    "chunks": [
@@ -226,6 +232,11 @@
      "luyen-de",
      "Đề thử tổng hợp tự soạn (TN + tính tay) + sửa lỗi",
      3.5
+    ],
+    [
+     "luyen-de",
+     "Luyện thêm tính tay: K-means, Naive Bayes, backprop",
+     1.5
     ]
    ],
    "fixedReview": [
@@ -235,7 +246,8 @@
      "Ôn nhanh trước thi: tờ công thức, các dạng tính tay",
      3.5
     ]
-   ]
+   ],
+   "examRoom": "phòng máy TTMT"
   },
   {
    "id": "web",
@@ -315,7 +327,8 @@
      "Ôn nhanh trước thi: sổ lỗi ngân hàng câu",
      3.5
     ]
-   ]
+   ],
+   "examRoom": "phòng máy TTMT"
   },
   {
    "id": "khdl",
@@ -375,7 +388,8 @@
      "Ôn nhanh trước thi: ngân hàng lượt 2–3, sổ đáp án tranh cãi",
      3.5
     ]
-   ]
+   ],
+   "examRoom": ""
   },
   {
    "id": "android",
@@ -446,7 +460,8 @@
      "Ôn nhanh trước thi: sổ từ khóa, lifecycle, Intent",
      3.5
     ]
-   ]
+   ],
+   "examRoom": "phòng máy TTMT"
   },
   {
    "id": "ktct",
@@ -459,7 +474,7 @@
    "examShift": "Kíp 4",
    "examSlot": "chieu",
    "confirmed": true,
-   "targetHours": 32,
+   "targetHours": 25,
    "start": "2026-12-15",
    "short": "KTCT",
    "prefersEvening": true,
@@ -498,11 +513,6 @@
      "on",
      "Ôn ngắt quãng: flashcard nhớ chủ động 21 câu",
      2.5
-    ],
-    [
-     "luyen-de",
-     "Viết thử đề 60' (2 lý thuyết + 1 bài tập) + tự chấm theo barem",
-     7
     ]
    ],
    "fixedReview": [
@@ -512,7 +522,8 @@
      "Ôn nhanh trước thi: dàn ý Ch3 + Ch5, format bài tập",
      3.5
     ]
-   ]
+   ],
+   "examRoom": "phòng D3,5-501"
   },
   {
    "id": "ppd",
@@ -525,7 +536,7 @@
    "examShift": "Kíp 4",
    "examSlot": "chieu",
    "confirmed": true,
-   "targetHours": 40,
+   "targetHours": 42,
    "start": "2026-12-15",
    "short": "PPD",
    "chunks": [
@@ -583,6 +594,11 @@
      "luyen-de",
      "Đề CK 20221 + quiz Ch01–Ch05",
      2
+    ],
+    [
+     "luyen-de",
+     "Luyện thêm: FIRST/FOLLOW, bảng LL(1) trên văn phạm mới",
+     2
     ]
    ],
    "fixedReview": [
@@ -592,7 +608,8 @@
      "Ôn nhanh trước thi: FIRST/FOLLOW, bộ lệnh, sổ lỗi",
      3.5
     ]
-   ]
+   ],
+   "examRoom": "phòng D9-106"
   },
   {
    "id": "phap",
@@ -609,7 +626,8 @@
    "start": "2026-12-14",
    "short": "Tiếng Pháp",
    "chunks": [],
-   "fixedReview": []
+   "fixedReview": [],
+   "examRoom": "phòng D4-301 hoặc D4-302"
   }
  ]
 }

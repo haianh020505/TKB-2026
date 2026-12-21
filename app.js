@@ -84,7 +84,7 @@ const chip = (subj, fallback) => (subj
   ? `<span class="chip" style="--c:${subj.color}">${esc(subj.short)}</span>`
   : `<span class="chip" style="--c:#6b7280">${esc(fallback)}</span>`);
 const examPill = (subj) => (subj.confirmed ? '<span class="pill official">chính thức</span>' : '<span class="pill tentative">dự kiến</span>');
-const examWhen = (subj) => `${esc(subj.examShift)}, ${esc(subj.examTime)}`;
+const examWhen = (subj) => `${esc(subj.examShift)}, ${esc(subj.examTime)}, ${subj.examRoom ? esc(subj.examRoom) : 'chưa có phòng'}`;
 const countdown = (date) => { const n = diffDays(state.today, date); return n < 0 ? 'Đã thi' : n === 0 ? 'Hôm nay' : n === 1 ? 'Ngày mai' : `${n} ngày`; };
 
 // Nội dung ghép nhiều hạng mục ("A (2h); B (1.5h)") → danh sách cho dễ đọc

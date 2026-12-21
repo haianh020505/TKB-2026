@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17",
-  "version": "30474c39130e",
+  "generatedAt": "2026-12-21",
+  "version": "2250bec5ed8d",
   "subjects": [
     {
       "id": "ttkh",
@@ -12,8 +12,9 @@
       "examTime": "12:30",
       "examShift": "Kíp 3",
       "confirmed": true,
-      "targetHours": 57,
-      "short": "TTKH"
+      "targetHours": 60.5,
+      "short": "TTKH",
+      "examRoom": "phòng D9-402 / 403 / 404 (nhóm 1 / 2 / 3)"
     },
     {
       "id": "hoc-may",
@@ -25,8 +26,9 @@
       "examTime": "12:30",
       "examShift": "Kíp 3",
       "confirmed": true,
-      "targetHours": 50,
-      "short": "Học máy"
+      "targetHours": 51.5,
+      "short": "Học máy",
+      "examRoom": "phòng máy TTMT"
     },
     {
       "id": "web",
@@ -39,7 +41,8 @@
       "examShift": "Kíp 5",
       "confirmed": true,
       "targetHours": 32,
-      "short": "Web"
+      "short": "Web",
+      "examRoom": "phòng máy TTMT"
     },
     {
       "id": "khdl",
@@ -52,7 +55,8 @@
       "examShift": "Kíp 4",
       "confirmed": false,
       "targetHours": 20,
-      "short": "KHDL"
+      "short": "KHDL",
+      "examRoom": ""
     },
     {
       "id": "android",
@@ -65,7 +69,8 @@
       "examShift": "Kíp 5",
       "confirmed": true,
       "targetHours": 35,
-      "short": "Android"
+      "short": "Android",
+      "examRoom": "phòng máy TTMT"
     },
     {
       "id": "ktct",
@@ -77,8 +82,9 @@
       "examTime": "15:00",
       "examShift": "Kíp 4",
       "confirmed": true,
-      "targetHours": 32,
-      "short": "KTCT"
+      "targetHours": 25,
+      "short": "KTCT",
+      "examRoom": "phòng D3,5-501"
     },
     {
       "id": "ppd",
@@ -90,8 +96,9 @@
       "examTime": "15:00",
       "examShift": "Kíp 4",
       "confirmed": true,
-      "targetHours": 40,
-      "short": "PPD"
+      "targetHours": 42,
+      "short": "PPD",
+      "examRoom": "phòng D9-106"
     },
     {
       "id": "phap",
@@ -104,7 +111,8 @@
       "examShift": "Kíp 3-4",
       "confirmed": true,
       "targetHours": 0,
-      "short": "Tiếng Pháp"
+      "short": "Tiếng Pháp",
+      "examRoom": "phòng D4-301 hoặc D4-302"
     }
   ],
   "sessions": [
@@ -193,28 +201,28 @@
       "id": "2026-12-21-sang",
       "date": "2026-12-21",
       "slot": "sang",
-      "subjectId": "ktct",
-      "hours": 3.5,
-      "type": "hoc-moi",
-      "content": "Dàn ý câu 1–6 (Ch2 hàng hóa, tiền, quy luật giá trị) (tiếp) (2h); Bài tập dạng 1–2: GTTD tuyệt đối/tương đối (bài mẫu 1–4) (1.5h)"
-    },
-    {
-      "id": "2026-12-21-chieu",
-      "date": "2026-12-21",
-      "slot": "chieu",
       "subjectId": "ppd",
       "hours": 3.5,
       "type": "hoc-moi",
       "content": "Ch1 Khái niệm: các pha, văn phạm, nhập nhằng, Chomsky, BNF/EBNF, PL/0 (tiếp) (1h); Ch2 Từ vựng: regex, NFA/DFA, ε-closure, Thompson, tối thiểu DFA (2.5h)"
     },
     {
+      "id": "2026-12-21-chieu",
+      "date": "2026-12-21",
+      "slot": "chieu",
+      "subjectId": "ttkh",
+      "hours": 3.5,
+      "type": "hoc-moi",
+      "content": "Ch1 Sai số + Ch2 HPT tuyến tính (Gauss, LU, số điều kiện) (3h); Ch3 Đường cong khớp: nội suy Lagrange/Vandermonde, spline, hồi quy (ghép Học máy L3) (0.5h)"
+    },
+    {
       "id": "2026-12-21-toi",
       "date": "2026-12-21",
       "slot": "toi",
-      "subjectId": "ttkh",
+      "subjectId": "ktct",
       "hours": 2,
       "type": "hoc-moi",
-      "content": "Ch1 Sai số + Ch2 HPT tuyến tính (Gauss, LU, số điều kiện)"
+      "content": "Dàn ý câu 1–6 (Ch2 hàng hóa, tiền, quy luật giá trị) (tiếp)"
     },
     {
       "id": "2026-12-22-sang",
@@ -250,7 +258,7 @@
       "subjectId": "ttkh",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Ch1 Sai số + Ch2 HPT tuyến tính (Gauss, LU, số điều kiện) (tiếp) (1h); Ch3 Đường cong khớp: nội suy Lagrange/Vandermonde, spline, hồi quy (ghép Học máy L3) (2.5h)"
+      "content": "Ch3 Đường cong khớp: nội suy Lagrange/Vandermonde, spline, hồi quy (ghép Học máy L3) (tiếp) (2.5h); Ch4 PT phi tuyến: chia đôi, dây cung, Newton, cát tuyến, lặp (1h)"
     },
     {
       "id": "2026-12-23-chieu",
@@ -265,46 +273,46 @@
       "id": "2026-12-23-toi",
       "date": "2026-12-23",
       "slot": "toi",
-      "subjectId": "ktct",
+      "subjectId": "hoc-may",
       "hours": 2,
       "type": "hoc-moi",
-      "content": "Bài tập dạng 1–2: GTTD tuyệt đối/tương đối (bài mẫu 1–4) (tiếp) (1h); Dàn ý câu 7–13 (Ch3 giá trị thặng dư) (1h)"
+      "content": "Slide L9 MLE/MAP, Naive Bayes, GMM + L9.1 EM (tiếp) (1h); Slide L10 ANN: perceptron, GD/SGD, backprop (tờ công thức) (1h)"
     },
     {
       "id": "2026-12-24-sang",
       "date": "2026-12-24",
       "slot": "sang",
-      "subjectId": "hoc-may",
+      "subjectId": "ppd",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Slide L9 MLE/MAP, Naive Bayes, GMM + L9.1 EM (tiếp) (1h); Slide L10 ANN: perceptron, GD/SGD, backprop (tờ công thức) (1.5h); Tự học DT/RF: ID3, entropy, IG (từ KHDL L7_ML, ghép KHDL) (1h)"
+      "content": "Ch2 Từ vựng: regex, NFA/DFA, ε-closure, Thompson, tối thiểu DFA (tiếp) (2h); Ch3a Cú pháp: quay lui (2 stack), CYK + dạng chuẩn Chomsky (1.5h)"
     },
     {
       "id": "2026-12-24-chieu",
       "date": "2026-12-24",
       "slot": "chieu",
-      "subjectId": "ttkh",
+      "subjectId": "hoc-may",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Ch3 Đường cong khớp: nội suy Lagrange/Vandermonde, spline, hồi quy (ghép Học máy L3) (tiếp) (0.5h); Ch4 PT phi tuyến: chia đôi, dây cung, Newton, cát tuyến, lặp (3h)"
+      "content": "Slide L10 ANN: perceptron, GD/SGD, backprop (tờ công thức) (tiếp) (0.5h); Tự học DT/RF: ID3, entropy, IG (từ KHDL L7_ML, ghép KHDL) (3h)"
     },
     {
       "id": "2026-12-24-toi",
       "date": "2026-12-24",
       "slot": "toi",
-      "subjectId": "ppd",
+      "subjectId": "ktct",
       "hours": 2,
       "type": "hoc-moi",
-      "content": "Ch2 Từ vựng: regex, NFA/DFA, ε-closure, Thompson, tối thiểu DFA (tiếp)"
+      "content": "Bài tập dạng 1–2: GTTD tuyệt đối/tương đối (bài mẫu 1–4)"
     },
     {
       "id": "2026-12-25-sang",
       "date": "2026-12-25",
       "slot": "sang",
-      "subjectId": "web",
+      "subjectId": "ttkh",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Lec10 Deploy: Docker, Compose, GitHub Actions, Nginx (ghép BTL) (tiếp) (0.5h); Lec1 HTTP/DNS/URL + Lec2 HTML (2.5h); Lec3 CSS: selector, specificity, box model, position, flex (0.5h)"
+      "content": "Ch4 PT phi tuyến: chia đôi, dây cung, Newton, cát tuyến, lặp (tiếp) (2h); Ch5 Đạo hàm/tích phân số: sai phân, hình thang, Simpson (1.5h)"
     },
     {
       "id": "2026-12-25-chieu",
@@ -319,19 +327,19 @@
       "id": "2026-12-25-toi",
       "date": "2026-12-25",
       "slot": "toi",
-      "subjectId": "hoc-may",
+      "subjectId": "web",
       "hours": 2,
       "type": "hoc-moi",
-      "content": "Tự học DT/RF: ID3, entropy, IG (từ KHDL L7_ML, ghép KHDL) (tiếp)"
+      "content": "Lec10 Deploy: Docker, Compose, GitHub Actions, Nginx (ghép BTL) (tiếp) (0.5h); Lec1 HTTP/DNS/URL + Lec2 HTML (1.5h)"
     },
     {
       "id": "2026-12-26-sang",
       "date": "2026-12-26",
       "slot": "sang",
-      "subjectId": "ppd",
+      "subjectId": "hoc-may",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Ch3a Cú pháp: quay lui (2 stack), CYK + dạng chuẩn Chomsky (3h); Ch3b FIRST/FOLLOW, bảng LL(1), khử đệ quy trái, đệ quy xuống (0.5h)"
+      "content": "Tự học DT/RF: ID3, entropy, IG (từ KHDL L7_ML, ghép KHDL) (tiếp) (1h); Tự học SVM: margin, C, kernel (2.5h)"
     },
     {
       "id": "2026-12-26-chieu",
@@ -340,7 +348,7 @@
       "subjectId": "ttkh",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Ch5 Đạo hàm/tích phân số: sai phân, hình thang, Simpson (1.5h); Ch6 ODE: Euler, RK2/3/4 (1.5h); Ch7 Tối ưu: điều kiện tối ưu, chia đôi, Fibonacci, lát cắt vàng (0.5h)"
+      "content": "Ch6 ODE: Euler, RK2/3/4 (1.5h); Ch7 Tối ưu: điều kiện tối ưu, chia đôi, Fibonacci, lát cắt vàng (2h)"
     },
     {
       "id": "2026-12-26-toi",
@@ -349,25 +357,25 @@
       "subjectId": "ktct",
       "hours": 2,
       "type": "hoc-moi",
-      "content": "Dàn ý câu 7–13 (Ch3 giá trị thặng dư) (tiếp)"
+      "content": "Bài tập dạng 1–2: GTTD tuyệt đối/tương đối (bài mẫu 1–4) (tiếp) (0.5h); Dàn ý câu 7–13 (Ch3 giá trị thặng dư) (1.5h)"
     },
     {
       "id": "2026-12-27-sang",
       "date": "2026-12-27",
       "slot": "sang",
-      "subjectId": "hoc-may",
+      "subjectId": "ppd",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Tự học DT/RF: ID3, entropy, IG (từ KHDL L7_ML, ghép KHDL) (tiếp) (1h); Tự học SVM: margin, C, kernel (2.5h)"
+      "content": "Ch3a Cú pháp: quay lui (2 stack), CYK + dạng chuẩn Chomsky (tiếp) (1.5h); Ch3b FIRST/FOLLOW, bảng LL(1), khử đệ quy trái, đệ quy xuống (2h)"
     },
     {
       "id": "2026-12-27-chieu",
       "date": "2026-12-27",
       "slot": "chieu",
-      "subjectId": "android",
+      "subjectId": "web",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Compose U1–U2: project, Manifest, R, sp/dp, Modifier, state, hoisting (tiếp) (0.5h); Compose U3: LazyColumn/Grid, Material3, animation (2.5h); U4: lifecycle Activity, ViewModel, StateFlow, Navigation, Intent (0.5h)"
+      "content": "Lec1 HTTP/DNS/URL + Lec2 HTML (tiếp) (1h); Lec3 CSS: selector, specificity, box model, position, flex (2.5h)"
     },
     {
       "id": "2026-12-27-toi",
@@ -382,73 +390,73 @@
       "id": "2026-12-28-sang",
       "date": "2026-12-28",
       "slot": "sang",
-      "subjectId": "ttkh",
-      "hours": 3.5,
-      "type": "hoc-moi",
-      "content": "Ch7 Tối ưu: điều kiện tối ưu, chia đôi, Fibonacci, lát cắt vàng (tiếp) (3h); Ch7 Tối ưu: gradient (tìm chính xác theo tia, Armijo), Newton (ghép Học máy L10 GD) (0.5h)"
-    },
-    {
-      "id": "2026-12-28-chieu",
-      "date": "2026-12-28",
-      "slot": "chieu",
       "subjectId": "hoc-may",
       "hours": 3.5,
       "type": "hoc-moi",
       "content": "Tự học SVM: margin, C, kernel (tiếp) (1.5h); Tự học Apriori: support, confidence, sinh tập ứng viên (2h)"
     },
     {
+      "id": "2026-12-28-chieu",
+      "date": "2026-12-28",
+      "slot": "chieu",
+      "subjectId": "ttkh",
+      "hours": 3.5,
+      "type": "hoc-moi",
+      "content": "Ch7 Tối ưu: điều kiện tối ưu, chia đôi, Fibonacci, lát cắt vàng (tiếp) (1.5h); Ch7 Tối ưu: gradient (tìm chính xác theo tia, Armijo), Newton (ghép Học máy L10 GD) (2h)"
+    },
+    {
       "id": "2026-12-28-toi",
       "date": "2026-12-28",
       "slot": "toi",
-      "subjectId": "ktct",
+      "subjectId": "khdl",
       "hours": 2,
       "type": "hoc-moi",
-      "content": "Dàn ý câu 7–13 (Ch3 giá trị thặng dư) (tiếp)"
+      "content": "Lướt L4 EDA, L5-6 Trực quan hóa, L8 Hadoop (tiếp) (1.5h); Lướt L7 ML (đã học ở Học máy) (0.5h)"
     },
     {
       "id": "2026-12-29-sang",
       "date": "2026-12-29",
       "slot": "sang",
-      "subjectId": "web",
+      "subjectId": "android",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Lec3 CSS: selector, specificity, box model, position, flex (tiếp) (3h); Lec4 JS core + DOM API (this/bind, hoisting, childNodes…) (0.5h)"
+      "content": "Compose U1–U2: project, Manifest, R, sp/dp, Modifier, state, hoisting (tiếp) (0.5h); Compose U3: LazyColumn/Grid, Material3, animation (2.5h); U4: lifecycle Activity, ViewModel, StateFlow, Navigation, Intent (0.5h)"
     },
     {
       "id": "2026-12-29-chieu",
       "date": "2026-12-29",
       "slot": "chieu",
-      "subjectId": "ppd",
+      "subjectId": "hoc-may",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Ch3b FIRST/FOLLOW, bảng LL(1), khử đệ quy trái, đệ quy xuống (tiếp)"
+      "content": "Tự học Apriori: support, confidence, sinh tập ứng viên (tiếp) (1h); Tự học KNN (1.5h); Luyện tay: K-means 2 vòng, dendrogram, metrics micro/macro (1h)"
     },
     {
       "id": "2026-12-29-toi",
       "date": "2026-12-29",
       "slot": "toi",
-      "subjectId": "hoc-may",
+      "subjectId": "ttkh",
       "hours": 2,
       "type": "hoc-moi",
-      "content": "Tự học Apriori: support, confidence, sinh tập ứng viên (tiếp) (1h); Tự học KNN (1h)"
+      "content": "Ch7 Tối ưu: gradient (tìm chính xác theo tia, Armijo), Newton (ghép Học máy L10 GD) (tiếp) (1.5h); Ch8 QHTT: các dạng, giải hình học, phương án cực biên (0.5h)"
     },
     {
       "id": "2026-12-30-sang",
       "date": "2026-12-30",
       "slot": "sang",
-      "subjectId": "ttkh",
+      "subjectId": "ppd",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Ch7 Tối ưu: gradient (tìm chính xác theo tia, Armijo), Newton (ghép Học máy L10 GD) (tiếp) (3h); Ch8 QHTT: các dạng, giải hình học, phương án cực biên (0.5h)"
+      "content": "Ch3b FIRST/FOLLOW, bảng LL(1), khử đệ quy trái, đệ quy xuống (tiếp) (2h); Ch4 Ngữ nghĩa: bảng ký hiệu, SDD (tổng hợp/kế thừa), kiểu, lỗi (1.5h)"
     },
     {
       "id": "2026-12-30-chieu",
       "date": "2026-12-30",
       "slot": "chieu",
-      "subjectId": "khdl",
+      "subjectId": "ttkh",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Lướt L4 EDA, L5-6 Trực quan hóa, L8 Hadoop (tiếp) (1.5h); Lướt L7 ML (đã học ở Học máy) (1h); L10-11 Thị giác máy tính: histogram, nhân chập, Sobel/Laplace/Canny, màu (1h)"
+      "content": "Ch8 QHTT: các dạng, giải hình học, phương án cực biên (tiếp) (3h); Ch8 QHTT: đơn hình bảng, hai pha, đối ngẫu (0.5h)"
     },
     {
       "id": "2026-12-30-toi",
@@ -457,7 +465,7 @@
       "subjectId": "ktct",
       "hours": 2,
       "type": "hoc-moi",
-      "content": "Bài tập dạng 3–4: tích lũy, thất nghiệp, kết hợp (bài mẫu 5–9)"
+      "content": "Dàn ý câu 7–13 (Ch3 giá trị thặng dư) (tiếp)"
     },
     {
       "id": "2026-12-31-sang",
@@ -466,88 +474,88 @@
       "subjectId": "hoc-may",
       "hours": 3.5,
       "type": "on",
-      "content": "Tự học KNN (tiếp) (0.5h); Luyện tay: K-means 2 vòng, dendrogram, metrics micro/macro (3h)"
+      "content": "Luyện tay: K-means 2 vòng, dendrogram, metrics micro/macro (tiếp) (3h); Luyện tay: OLS, Naive Bayes, IG/ID3, Apriori (0.5h)"
     },
     {
       "id": "2026-12-31-chieu",
       "date": "2026-12-31",
       "slot": "chieu",
+      "subjectId": "web",
+      "hours": 3.5,
+      "type": "hoc-moi",
+      "content": "Lec3 CSS: selector, specificity, box model, position, flex (tiếp) (1h); Lec4 JS core + DOM API (this/bind, hoisting, childNodes…) (2.5h)"
+    },
+    {
+      "id": "2026-12-31-toi",
+      "date": "2026-12-31",
+      "slot": "toi",
+      "subjectId": "ktct",
+      "hours": 2,
+      "type": "hoc-moi",
+      "content": "Dàn ý câu 7–13 (Ch3 giá trị thặng dư) (tiếp) (1.5h); Bài tập dạng 3–4: tích lũy, thất nghiệp, kết hợp (bài mẫu 5–9) (0.5h)"
+    },
+    {
+      "id": "2027-01-01-sang",
+      "date": "2027-01-01",
+      "slot": "sang",
       "subjectId": "android",
       "hours": 3.5,
       "type": "hoc-moi",
       "content": "U4: lifecycle Activity, ViewModel, StateFlow, Navigation, Intent (tiếp)"
     },
     {
-      "id": "2026-12-31-toi",
-      "date": "2026-12-31",
-      "slot": "toi",
-      "subjectId": "ttkh",
-      "hours": 2,
-      "type": "hoc-moi",
-      "content": "Ch8 QHTT: các dạng, giải hình học, phương án cực biên (tiếp)"
-    },
-    {
-      "id": "2027-01-01-sang",
-      "date": "2027-01-01",
-      "slot": "sang",
-      "subjectId": "ppd",
-      "hours": 3.5,
-      "type": "hoc-moi",
-      "content": "Ch4 Ngữ nghĩa: bảng ký hiệu, SDD (tổng hợp/kế thừa), kiểu, lỗi"
-    },
-    {
       "id": "2027-01-01-chieu",
       "date": "2027-01-01",
       "slot": "chieu",
-      "subjectId": "hoc-may",
+      "subjectId": "ttkh",
       "hours": 3.5,
-      "type": "on",
-      "content": "Luyện tay: K-means 2 vòng, dendrogram, metrics micro/macro (tiếp) (1h); Luyện tay: OLS, Naive Bayes, IG/ID3, Apriori (2.5h)"
+      "type": "hoc-moi",
+      "content": "Ch8 QHTT: đơn hình bảng, hai pha, đối ngẫu (tiếp) (3h); Ch8 luyện tay đơn hình bảng (3 bài) (0.5h)"
     },
     {
       "id": "2027-01-01-toi",
       "date": "2027-01-01",
       "slot": "toi",
-      "subjectId": "ttkh",
+      "subjectId": "hoc-may",
       "hours": 2,
-      "type": "hoc-moi",
-      "content": "Ch8 QHTT: các dạng, giải hình học, phương án cực biên (tiếp) (1h); Ch8 QHTT: đơn hình bảng, hai pha, đối ngẫu (1h)"
+      "type": "on",
+      "content": "Luyện tay: OLS, Naive Bayes, IG/ID3, Apriori (tiếp)"
     },
     {
       "id": "2027-01-02-sang",
       "date": "2027-01-02",
       "slot": "sang",
-      "subjectId": "web",
+      "subjectId": "ppd",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Lec4 JS core + DOM API (this/bind, hoisting, childNodes…) (tiếp)"
+      "content": "Ch4 Ngữ nghĩa: bảng ký hiệu, SDD (tổng hợp/kế thừa), kiểu, lỗi (tiếp) (2.5h); Ch5a Sinh mã: cây cú pháp, Ba Lan sau, mã 3 địa chỉ, if/while (1h)"
     },
     {
       "id": "2027-01-02-chieu",
       "date": "2027-01-02",
       "slot": "chieu",
-      "subjectId": "ttkh",
+      "subjectId": "hoc-may",
       "hours": 3.5,
-      "type": "hoc-moi",
-      "content": "Ch8 QHTT: đơn hình bảng, hai pha, đối ngẫu (tiếp) (2.5h); Ch8 luyện tay đơn hình bảng (3 bài) (1h)"
+      "type": "on",
+      "content": "Luyện tay: OLS, Naive Bayes, IG/ID3, Apriori (tiếp) (1.5h); Luyện tay: perceptron, 1 bước backprop, 1 bước EM (2h)"
     },
     {
       "id": "2027-01-02-toi",
       "date": "2027-01-02",
       "slot": "toi",
-      "subjectId": "ktct",
+      "subjectId": "khdl",
       "hours": 2,
       "type": "hoc-moi",
-      "content": "Bài tập dạng 3–4: tích lũy, thất nghiệp, kết hợp (bài mẫu 5–9) (tiếp) (0.5h); Dàn ý câu 14–16 (Ch4 độc quyền) – bảng so sánh các hình thức (1.5h)"
+      "content": "Lướt L7 ML (đã học ở Học máy) (tiếp) (0.5h); L10-11 Thị giác máy tính: histogram, nhân chập, Sobel/Laplace/Canny, màu (1.5h)"
     },
     {
       "id": "2027-01-03-sang",
       "date": "2027-01-03",
       "slot": "sang",
-      "subjectId": "hoc-may",
+      "subjectId": "ttkh",
       "hours": 3.5,
       "type": "on",
-      "content": "Luyện tay: OLS, Naive Bayes, IG/ID3, Apriori (tiếp) (1.5h); Luyện tay: perceptron, 1 bước backprop, 1 bước EM (2h)"
+      "content": "Ch8 luyện tay đơn hình bảng (3 bài) (tiếp) (2.5h); Luyện Casio: CALC lặp (chia đôi, Newton), giải hệ, hồi quy bậc 2 (1h)"
     },
     {
       "id": "2027-01-03-chieu",
@@ -571,68 +579,41 @@
       "id": "2027-01-04-sang",
       "date": "2027-01-04",
       "slot": "sang",
-      "subjectId": "ppd",
-      "hours": 3.5,
-      "type": "hoc-moi",
-      "content": "Ch4 Ngữ nghĩa: bảng ký hiệu, SDD (tổng hợp/kế thừa), kiểu, lỗi (tiếp) (0.5h); Ch5a Sinh mã: cây cú pháp, Ba Lan sau, mã 3 địa chỉ, if/while (3h)"
-    },
-    {
-      "id": "2027-01-04-chieu",
-      "date": "2027-01-04",
-      "slot": "chieu",
-      "subjectId": "ttkh",
-      "hours": 3.5,
-      "type": "on",
-      "content": "Ch8 luyện tay đơn hình bảng (3 bài) (tiếp) (2h); Luyện Casio: CALC lặp (chia đôi, Newton), giải hệ, hồi quy bậc 2 (1.5h)"
-    },
-    {
-      "id": "2027-01-04-toi",
-      "date": "2027-01-04",
-      "slot": "toi",
-      "subjectId": "ktct",
-      "hours": 2,
-      "type": "hoc-moi",
-      "content": "Dàn ý câu 14–16 (Ch4 độc quyền) – bảng so sánh các hình thức (tiếp) (0.5h); Dàn ý câu 17–21 (Ch5–6 KTTT định hướng XHCN, lợi ích, CNH) (1.5h)"
-    },
-    {
-      "id": "2027-01-05-sang",
-      "date": "2027-01-05",
-      "slot": "sang",
       "subjectId": "hoc-may",
       "hours": 3.5,
       "type": "on",
       "content": "Luyện tay: perceptron, 1 bước backprop, 1 bước EM (tiếp) (1.5h); Ôn lý thuyết ưu/nhược + luyện viết luận (K-means vs GMM, OLS/Ridge/LASSO) (2h)"
     },
     {
-      "id": "2027-01-05-chieu",
-      "date": "2027-01-05",
+      "id": "2027-01-04-chieu",
+      "date": "2027-01-04",
       "slot": "chieu",
       "subjectId": "web",
       "hours": 3.5,
       "type": "hoc-moi",
-      "content": "Lec4 JS core + DOM API (this/bind, hoisting, childNodes…) (tiếp) (0.5h); Lec5 JS nâng cao (event loop, Promise) + Lec7 Web API (REST, fetch, CORS) (3h)"
+      "content": "Lec4 JS core + DOM API (this/bind, hoisting, childNodes…) (tiếp) (2h); Lec5 JS nâng cao (event loop, Promise) + Lec7 Web API (REST, fetch, CORS) (1.5h)"
     },
     {
-      "id": "2027-01-05-toi",
-      "date": "2027-01-05",
+      "id": "2027-01-04-toi",
+      "date": "2027-01-04",
       "slot": "toi",
-      "subjectId": "khdl",
+      "subjectId": "ppd",
       "hours": 2,
       "type": "hoc-moi",
-      "content": "L10-11 Thị giác máy tính: histogram, nhân chập, Sobel/Laplace/Canny, màu (tiếp)"
+      "content": "Ch5a Sinh mã: cây cú pháp, Ba Lan sau, mã 3 địa chỉ, if/while (tiếp)"
     },
     {
-      "id": "2027-01-06-sang",
-      "date": "2027-01-06",
+      "id": "2027-01-05-sang",
+      "date": "2027-01-05",
       "slot": "sang",
       "subjectId": "ttkh",
       "hours": 3.5,
       "type": "on",
-      "content": "Luyện Casio: CALC lặp (chia đôi, Newton), giải hệ, hồi quy bậc 2 (tiếp) (2h); Luyện Casio: tích phân số, Euler/RK3/RK4 (1.5h)"
+      "content": "Luyện Casio: CALC lặp (chia đôi, Newton), giải hệ, hồi quy bậc 2 (tiếp) (2.5h); Luyện Casio: tích phân số, Euler/RK3/RK4 (1h)"
     },
     {
-      "id": "2027-01-06-chieu",
-      "date": "2027-01-06",
+      "id": "2027-01-05-chieu",
+      "date": "2027-01-05",
       "slot": "chieu",
       "subjectId": "hoc-may",
       "hours": 3.5,
@@ -640,13 +621,40 @@
       "content": "Ôn lý thuyết ưu/nhược + luyện viết luận (K-means vs GMM, OLS/Ridge/LASSO) (tiếp) (2h); Đề thử tổng hợp tự soạn (TN + tính tay) + sửa lỗi (1.5h)"
     },
     {
+      "id": "2027-01-05-toi",
+      "date": "2027-01-05",
+      "slot": "toi",
+      "subjectId": "ktct",
+      "hours": 2,
+      "type": "hoc-moi",
+      "content": "Bài tập dạng 3–4: tích lũy, thất nghiệp, kết hợp (bài mẫu 5–9) (tiếp)"
+    },
+    {
+      "id": "2027-01-06-sang",
+      "date": "2027-01-06",
+      "slot": "sang",
+      "subjectId": "ppd",
+      "hours": 3.5,
+      "type": "hoc-moi",
+      "content": "Ch5a Sinh mã: cây cú pháp, Ba Lan sau, mã 3 địa chỉ, if/while (tiếp) (0.5h); Ch5b Máy ngăn xếp, activation record, tối ưu, khối cơ bản (3h)"
+    },
+    {
+      "id": "2027-01-06-chieu",
+      "date": "2027-01-06",
+      "slot": "chieu",
+      "subjectId": "hoc-may",
+      "hours": 3.5,
+      "type": "luyen-de",
+      "content": "Đề thử tổng hợp tự soạn (TN + tính tay) + sửa lỗi (tiếp) (2h); Luyện thêm tính tay: K-means, Naive Bayes, backprop (1.5h)"
+    },
+    {
       "id": "2027-01-06-toi",
       "date": "2027-01-06",
       "slot": "toi",
-      "subjectId": "hoc-may",
+      "subjectId": "ttkh",
       "hours": 2,
-      "type": "luyen-de",
-      "content": "Đề thử tổng hợp tự soạn (TN + tính tay) + sửa lỗi (tiếp)"
+      "type": "on",
+      "content": "Luyện Casio: tích phân số, Euler/RK3/RK4 (tiếp)"
     },
     {
       "id": "2027-01-07-sang",
@@ -670,10 +678,10 @@
       "id": "2027-01-07-toi",
       "date": "2027-01-07",
       "slot": "toi",
-      "subjectId": "ktct",
+      "subjectId": "khdl",
       "hours": 2,
       "type": "hoc-moi",
-      "content": "Dàn ý câu 17–21 (Ch5–6 KTTT định hướng XHCN, lợi ích, CNH) (tiếp) (1.5h); Ôn ngắt quãng: flashcard nhớ chủ động 21 câu (0.5h)"
+      "content": "L10-11 Thị giác máy tính: histogram, nhân chập, Sobel/Laplace/Canny, màu (tiếp) (1.5h); Tự học đồ thị (Markov, PageRank, HITS, độ trung tâm) + Đánh giá (0.5h)"
     },
     {
       "id": "2027-01-08-sang",
@@ -688,28 +696,28 @@
       "id": "2027-01-08-chieu",
       "date": "2027-01-08",
       "slot": "chieu",
-      "subjectId": "ppd",
+      "subjectId": "ttkh",
       "hours": 3.5,
-      "type": "hoc-moi",
-      "content": "Ch5a Sinh mã: cây cú pháp, Ba Lan sau, mã 3 địa chỉ, if/while (tiếp) (0.5h); Ch5b Máy ngăn xếp, activation record, tối ưu, khối cơ bản (3h)"
+      "type": "on",
+      "content": "Luyện Casio: tích phân số, Euler/RK3/RK4 (tiếp) (0.5h); Đọc code Python/NumPy dự phòng (2h); Đề mock finalterm 2026 (bấm giờ 60') + đối chiếu solutions (1h)"
     },
     {
       "id": "2027-01-08-toi",
       "date": "2027-01-08",
       "slot": "toi",
-      "subjectId": "ttkh",
+      "subjectId": "ktct",
       "hours": 2,
-      "type": "on",
-      "content": "Luyện Casio: tích phân số, Euler/RK3/RK4 (tiếp)"
+      "type": "hoc-moi",
+      "content": "Dàn ý câu 14–16 (Ch4 độc quyền) – bảng so sánh các hình thức"
     },
     {
       "id": "2027-01-09-sang",
       "date": "2027-01-09",
       "slot": "sang",
-      "subjectId": "ktct",
+      "subjectId": "web",
       "hours": 3.5,
-      "type": "on",
-      "content": "Ôn ngắt quãng: flashcard nhớ chủ động 21 câu (tiếp) (2h); Viết thử đề 60' (2 lý thuyết + 1 bài tập) + tự chấm theo barem (1.5h)"
+      "type": "hoc-moi",
+      "content": "Lec5 JS nâng cao (event loop, Promise) + Lec7 Web API (REST, fetch, CORS) (tiếp) (2h); Lec6 React (lướt) (1h); Lec8 Backend: Node, Express, Mongoose (0.5h)"
     },
     {
       "id": "2027-01-09-chieu",
@@ -717,26 +725,26 @@
       "slot": "chieu",
       "subjectId": "ttkh",
       "hours": 3.5,
-      "type": "on",
-      "content": "Đọc code Python/NumPy dự phòng (2h); Đề mock finalterm 2026 (bấm giờ 60') + đối chiếu solutions (1.5h)"
+      "type": "luyen-de",
+      "content": "Đề mock finalterm 2026 (bấm giờ 60') + đối chiếu solutions (tiếp) (2.5h); Đề CK 2022.2 kíp 1 + kíp 2 (1h)"
     },
     {
       "id": "2027-01-09-toi",
       "date": "2027-01-09",
       "slot": "toi",
-      "subjectId": "web",
+      "subjectId": "ttkh",
       "hours": 2,
-      "type": "hoc-moi",
-      "content": "Lec5 JS nâng cao (event loop, Promise) + Lec7 Web API (REST, fetch, CORS) (tiếp) (0.5h); Lec6 React (lướt) (1h); Lec8 Backend: Node, Express, Mongoose (0.5h)"
+      "type": "luyen-de",
+      "content": "Đề CK 2022.2 kíp 1 + kíp 2 (tiếp)"
     },
     {
       "id": "2027-01-10-sang",
       "date": "2027-01-10",
       "slot": "sang",
-      "subjectId": "khdl",
+      "subjectId": "ppd",
       "hours": 3.5,
-      "type": "hoc-moi",
-      "content": "Tự học đồ thị (Markov, PageRank, HITS, độ trung tâm) + Đánh giá (2.5h); Tính tay: nhân chập, cân bằng histogram, bước Markov, Dijkstra, entropy/IG (1h)"
+      "type": "on",
+      "content": "Luyện tay FIRST/FOLLOW/LL(1) vòng 2 (văn phạm có ε) (3h); Luyện nhập nhằng, đếm cây, regex/FA + học thuộc bộ lệnh máy ngăn xếp (0.5h)"
     },
     {
       "id": "2027-01-10-chieu",
@@ -760,19 +768,19 @@
       "id": "2027-01-11-sang",
       "date": "2027-01-11",
       "slot": "sang",
-      "subjectId": "ppd",
+      "subjectId": "khdl",
       "hours": 3.5,
-      "type": "on",
-      "content": "Luyện tay FIRST/FOLLOW/LL(1) vòng 2 (văn phạm có ε) (3h); Luyện nhập nhằng, đếm cây, regex/FA + học thuộc bộ lệnh máy ngăn xếp (0.5h)"
+      "type": "hoc-moi",
+      "content": "Tự học đồ thị (Markov, PageRank, HITS, độ trung tâm) + Đánh giá (tiếp) (2h); Tính tay: nhân chập, cân bằng histogram, bước Markov, Dijkstra, entropy/IG (1.5h)"
     },
     {
       "id": "2027-01-11-chieu",
       "date": "2027-01-11",
       "slot": "chieu",
-      "subjectId": "ttkh",
+      "subjectId": "web",
       "hours": 3.5,
       "type": "luyen-de",
-      "content": "Đề mock finalterm 2026 (bấm giờ 60') + đối chiếu solutions (tiếp) (2h); Đề CK 2022.2 kíp 1 + kíp 2 (1.5h)"
+      "content": "Lec8 Backend: Node, Express, Mongoose (tiếp) (1.5h); Quiz thầy Hoàng 20252 (172 câu) vòng 1 + sổ lỗi (2h)"
     },
     {
       "id": "2027-01-11-toi",
@@ -787,28 +795,28 @@
       "id": "2027-01-12-sang",
       "date": "2027-01-12",
       "slot": "sang",
+      "subjectId": "ttkh",
+      "hours": 3.5,
+      "type": "luyen-de",
+      "content": "Đề CK 2022.2 kíp 1 + kíp 2 (tiếp) (0.5h); Làm chủ BHB + GK 2022.2 + MidTerm Teams (1.5h); Luyện thêm: đơn hình bảng + tối ưu không ràng buộc (đề cũ chưa làm) (1.5h)"
+    },
+    {
+      "id": "2027-01-12-chieu",
+      "date": "2027-01-12",
+      "slot": "chieu",
       "subjectId": "android",
       "hours": 3.5,
       "type": "luyen-de",
       "content": "Bù Views/XML cũ: Fragment, RecyclerView, AsyncTask, SQLite, data binding (tiếp) (0.5h); Ngân hàng ~170 câu + quiz Google vòng 1, lập sổ từ khóa gõ chính xác (3h)"
     },
     {
-      "id": "2027-01-12-chieu",
-      "date": "2027-01-12",
-      "slot": "chieu",
-      "subjectId": "ttkh",
-      "hours": 3.5,
-      "type": "luyen-de",
-      "content": "Đề CK 2022.2 kíp 1 + kíp 2 (tiếp) (2h); Làm chủ BHB + GK 2022.2 + MidTerm Teams (1.5h)"
-    },
-    {
       "id": "2027-01-12-toi",
       "date": "2027-01-12",
       "slot": "toi",
-      "subjectId": "ktct",
+      "subjectId": "ttkh",
       "hours": 2,
       "type": "luyen-de",
-      "content": "Viết thử đề 60' (2 lý thuyết + 1 bài tập) + tự chấm theo barem (tiếp)"
+      "content": "Luyện thêm: đơn hình bảng + tối ưu không ràng buộc (đề cũ chưa làm) (tiếp)"
     },
     {
       "id": "2027-01-13-sang",
@@ -861,17 +869,17 @@
       "slot": "toi",
       "subjectId": "ktct",
       "hours": 2,
-      "type": "luyen-de",
-      "content": "Viết thử đề 60' (2 lý thuyết + 1 bài tập) + tự chấm theo barem (tiếp)"
+      "type": "hoc-moi",
+      "content": "Dàn ý câu 17–21 (Ch5–6 KTTT định hướng XHCN, lợi ích, CNH)"
     },
     {
       "id": "2027-01-15-sang",
       "date": "2027-01-15",
       "slot": "sang",
-      "subjectId": "web",
+      "subjectId": "ppd",
       "hours": 3.5,
-      "type": "luyen-de",
-      "content": "Lec8 Backend: Node, Express, Mongoose (tiếp) (1.5h); Quiz thầy Hoàng 20252 (172 câu) vòng 1 + sổ lỗi (2h)"
+      "type": "on",
+      "content": "Luyện nhập nhằng, đếm cây, regex/FA + học thuộc bộ lệnh máy ngăn xếp (tiếp) (2.5h); Đề CK 20241 (~70 câu) (1h)"
     },
     {
       "id": "2027-01-15-chieu",
@@ -888,8 +896,8 @@
       "slot": "toi",
       "subjectId": "ktct",
       "hours": 2,
-      "type": "luyen-de",
-      "content": "Viết thử đề 60' (2 lý thuyết + 1 bài tập) + tự chấm theo barem (tiếp)"
+      "type": "hoc-moi",
+      "content": "Dàn ý câu 17–21 (Ch5–6 KTTT định hướng XHCN, lợi ích, CNH) (tiếp) (1h); Ôn ngắt quãng: flashcard nhớ chủ động 21 câu (1h)"
     },
     {
       "id": "2027-01-16-sang",
@@ -897,8 +905,8 @@
       "slot": "sang",
       "subjectId": "ppd",
       "hours": 3.5,
-      "type": "on",
-      "content": "Luyện nhập nhằng, đếm cây, regex/FA + học thuộc bộ lệnh máy ngăn xếp (tiếp) (2.5h); Đề CK 20241 (~70 câu) (1h)"
+      "type": "luyen-de",
+      "content": "Đề CK 20241 (~70 câu) (tiếp) (1h); Đề CK 20221 + quiz Ch01–Ch05 (2h); Luyện thêm: FIRST/FOLLOW, bảng LL(1) trên văn phạm mới (0.5h)"
     },
     {
       "id": "2027-01-16-chieu",
@@ -913,10 +921,10 @@
       "id": "2027-01-16-toi",
       "date": "2027-01-16",
       "slot": "toi",
-      "subjectId": "khdl",
+      "subjectId": "ktct",
       "hours": 2,
-      "type": "luyen-de",
-      "content": "Tính tay: nhân chập, cân bằng histogram, bước Markov, Dijkstra, entropy/IG (tiếp) (0.5h); Ngân hàng 162 câu lượt 1 kèm file ôn tập + sổ đáp án tranh cãi (1.5h)"
+      "type": "on",
+      "content": "Ôn ngắt quãng: flashcard nhớ chủ động 21 câu (tiếp)"
     },
     {
       "id": "2027-01-17-sang",
@@ -940,10 +948,10 @@
       "id": "2027-01-17-toi",
       "date": "2027-01-17",
       "slot": "toi",
-      "subjectId": "khdl",
+      "subjectId": "ppd",
       "hours": 2,
       "type": "luyen-de",
-      "content": "Ngân hàng 162 câu lượt 1 kèm file ôn tập + sổ đáp án tranh cãi (tiếp)"
+      "content": "Luyện thêm: FIRST/FOLLOW, bảng LL(1) trên văn phạm mới (tiếp)"
     },
     {
       "id": "2027-01-18-sang",
@@ -958,10 +966,10 @@
       "id": "2027-01-18-chieu",
       "date": "2027-01-18",
       "slot": "chieu",
-      "subjectId": "ppd",
+      "subjectId": "khdl",
       "hours": 3.5,
       "type": "luyen-de",
-      "content": "Đề CK 20241 (~70 câu) (tiếp) (1h); Đề CK 20221 + quiz Ch01–Ch05 (2.5h)"
+      "content": "Ngân hàng 162 câu lượt 1 kèm file ôn tập + sổ đáp án tranh cãi"
     },
     {
       "id": "2027-01-18-toi",
