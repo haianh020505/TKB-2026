@@ -105,6 +105,74 @@
      {"h": 0.5, "do": "Viết trọn một lời giải tự luận lát cắt vàng, bấm giờ 15 phút", "src": []}
     ]
    },
+   "Ch7 Tối ưu: gradient (tìm chính xác theo tia, Armijo), Newton (ghép Học máy L10 GD)": {
+    "title": "Tối ưu nhiều biến: gradient và Newton",
+    "steps": [
+     {"h": 1.5, "do": "Hướng giảm, gradient, tìm bước chính xác theo tia", "src": [["chuong7_toi_uu_khong_rang_buoc.pdf", "31-33, 36"], ["Tinh_Toan_Khoa_Hoc_SOICT  (1).pdf", "130-134"]], "link": true, "ask": "tìm điểm lặp thứ 2 hoặc thứ 3 với hàm bậc hai hai biến. Đây cũng là một dạng câu tự luận.", "traps": "phải tính lại gradient ở mỗi điểm mới. Khi tìm chính xác theo tia, hai hướng liên tiếp vuông góc nhau, dùng để kiểm tra."},
+     {"h": 0.5, "do": "Quy tắc chọn bước Armijo", "src": [["chuong7_toi_uu_khong_rang_buoc.pdf", "34-35"]]},
+     {"h": 1, "do": "Phương pháp Newton, so sánh với gradient", "src": [["chuong7_toi_uu_khong_rang_buoc.pdf", "40-46"], ["Tinh_Toan_Khoa_Hoc_SOICT  (1).pdf", "135-136"]], "ask": "khi nào Newton tới nghiệm sau đúng một bước.", "traps": "một bước là đủ với hàm toàn phương lồi chặt, không phải với mọi hàm lồi."},
+     {"h": 0.5, "do": "Viết trọn một lời giải tự luận gradient", "src": [["chuong7_toi_uu_khong_rang_buoc.pdf", "47-48"]]}
+    ],
+    "link": {"with": "hoc-may", "src": [["L10-neural-network.pdf", "25-28"]], "text": ["Phần chung: đi ngược hướng gradient để giảm hàm mục tiêu. Chỉ dạy một lần.", "Khác nhau: Tính toán khoa học tính bước tối ưu ở mỗi vòng và giải bằng tay. Học máy dùng tốc độ học cố định, cập nhật theo từng ví dụ và hỏi lý thuyết."]}
+   },
+   "Ch8 QHTT: các dạng, giải hình học, phương án cực biên": {
+    "title": "Quy hoạch tuyến tính: các dạng và giải hình học",
+    "steps": [
+     {"h": 1, "do": "Dạng tổng quát, chuẩn tắc, chính tắc và cách chuyển", "src": [["Chapter 8 - Linear Programming.pdf", "5-18"], ["Tinh_Toan_Khoa_Hoc_SOICT  (1).pdf", "145-147"]], "ask": "chuyển một bài về dạng chính tắc.", "traps": "ràng buộc ≤ thì cộng biến phụ, ≥ thì trừ biến phụ. Biến không ràng buộc dấu tách thành hiệu hai biến không âm. Đổi max sang min nhớ đổi dấu cả hàm mục tiêu."},
+     {"h": 1, "do": "Giải bằng hình học với hai biến", "src": [["Chapter 8 - Linear Programming.pdf", "19-33"]], "ask": "câu tự luận: vẽ miền, tìm đỉnh, kết luận nghiệm.", "traps": "bài có thể có vô số nghiệm trên một cạnh hoặc không bị chặn, phải kết luận rõ."},
+     {"h": 1, "do": "Phương án cơ sở, phương án cực biên", "src": [["Chapter 8 - Linear Programming.pdf", "35-51"]], "ask": "câu lý thuyết về đỉnh, về khi nào bài toán có nghiệm tối ưu."},
+     {"h": 0.5, "do": "Viết trọn một lời giải hình học, bấm giờ 15 phút", "src": []}
+    ]
+   },
+   "Ch8 QHTT: đơn hình bảng, hai pha, đối ngẫu": {
+    "title": "Đơn hình bảng, hai pha, đối ngẫu",
+    "steps": [
+     {"h": 1.5, "do": "Lập bảng, chọn cột và hàng xoay, biến đổi bảng", "src": [["Thuat_toan_don_hinh_dang_bang.pdf", "1-3"], ["Chapter 8 - Linear Programming.pdf", "71-88"]], "ask": "câu tự luận: giải trọn một bài bằng đơn hình bảng.", "traps": "dấu của Δ tùy tài liệu. Tính Δ = c − z thì bài max dừng khi mọi Δ ≤ 0, bài min dừng khi mọi Δ ≥ 0. Ghi quy ước lên đầu bài. Chỉ xét tỉ số ở hàng có hệ số dương."},
+     {"h": 1, "do": "Đơn hình hai pha", "src": [["Chapter 8 - Linear Programming.pdf", "92-112"]], "traps": "hết pha 1 mà tổng biến giả lớn hơn 0 thì bài gốc vô nghiệm. Sang pha 2 phải tính lại hàng Δ theo hàm mục tiêu gốc."},
+     {"h": 1, "do": "Bài toán đối ngẫu", "src": [["Chapter 8 - Linear Programming.pdf", "118-153"]], "ask": "viết bài đối ngẫu, dùng định lý đối ngẫu để kiểm tra nghiệm."}
+    ]
+   },
+   "Ch8 luyện tay đơn hình bảng (3 bài)": {
+    "title": "Luyện tay đơn hình bảng",
+    "steps": [
+     {"h": 1, "do": "Bài 1: có sẵn cơ sở đơn vị", "src": [["Thuat_toan_don_hinh_dang_bang.pdf", "2-3"]]},
+     {"h": 1, "do": "Bài 2: ràng buộc ≤, phải thêm biến phụ", "src": []},
+     {"h": 1, "do": "Bài 3: cần pha 1, bấm giờ 25 phút", "src": [["Chapter 8 - Linear Programming.pdf", "105-112"]]}
+    ],
+    "traps": "dấu của Δ tùy tài liệu. Tính Δ = c − z thì bài max dừng khi mọi Δ ≤ 0, bài min dừng khi mọi Δ ≥ 0. Ghi quy ước lên đầu bài. Sai số học là lỗi mất điểm nhiều nhất, nên sau mỗi bảng kiểm tra cột cơ sở phải là cột đơn vị.",
+    "note": "bạn ra đề có số đẹp, tự giải trước để chắc đáp án. Tôi gửi từng bảng, bạn soát ngay bảng đó rồi mới cho đi tiếp."
+   },
+   "Luyện Casio: CALC lặp (chia đôi, Newton), giải hệ, hồi quy bậc 2": {
+    "title": "Luyện Casio: tìm nghiệm, giải hệ, hồi quy",
+    "steps": [
+     {"h": 1.5, "do": "CALC lặp cho chia đôi, dây cung, Newton, cát tuyến", "src": [["TTKH (1).pdf", ""]]},
+     {"h": 0.5, "do": "Giải hệ 3 ẩn, kiểm tra nghiệm nội suy", "src": []},
+     {"h": 1, "do": "Hồi quy tuyến tính và bậc hai bằng chế độ thống kê", "src": []},
+     {"h": 0.5, "do": "Bấm giờ 10 câu trong 20 phút", "src": []}
+    ],
+    "traps": "ba quy ước dừng khác nhau: theo |C − A|, theo nửa độ dài khoảng, theo |f(x)|. File hướng dẫn dùng |C − A|, đề 2022.2 dùng |f(x)|. Hàm có sin, cos phải để radian.",
+    "note": "hỏi tôi dùng máy Casio nào trước, vì thứ tự phím khác nhau giữa các đời."
+   },
+   "Luyện Casio: tích phân số, Euler/RK3/RK4": {
+    "title": "Luyện Casio: tích phân số, Euler, RK3, RK4",
+    "steps": [
+     {"h": 1.5, "do": "Hình thang và Simpson, dạng đơn và mở rộng", "src": [["TTKH (1).pdf", ""], ["Handout_TTKH.pdf", "10-12"]], "ask": "N khoảng chia cho trước, đối chiếu với phím tích phân để biết đáp án có hợp lý không."},
+     {"h": 0.5, "do": "Euler 2 bước", "src": [["Tinh_Toan_Khoa_Hoc_SOICT  (1).pdf", "99-102"]]},
+     {"h": 1, "do": "RK3 và RK4, lưu k₁, k₂, k₃ vào ô nhớ", "src": [["Tinh_Toan_Khoa_Hoc_SOICT  (1).pdf", "104-106"]], "traps": "có nhiều công thức RK3, dùng đúng công thức trong sách bài giảng. Đừng làm tròn giữa chừng."},
+     {"h": 0.5, "do": "Bấm giờ 8 câu trong 20 phút", "src": []}
+    ]
+   },
+   "Đọc code Python/NumPy dự phòng": {
+    "title": "Đọc code Python và NumPy",
+    "steps": [
+     {"h": 0.5, "do": "Mảng, linspace, arange, phép tính theo phần tử", "src": []},
+     {"h": 0.5, "do": "Code nội suy và spline", "src": [["chuong3_duong_cong_khop.pdf", "22-23, 34, 54"]]},
+     {"h": 0.5, "do": "Code tìm nghiệm: chia đôi, Newton, cát tuyến, lặp", "src": [["chuong4_giai_phuong_trinh_phi_tuyen_preview.pdf", "15, 20, 28, 32, 37"]]},
+     {"h": 0.5, "do": "Code tối ưu: lát cắt vàng, gradient, Newton", "src": [["chuong7_toi_uu_khong_rang_buoc.pdf", "23, 26, 28, 38, 43"]]}
+    ],
+    "traps": "range và arange dừng trước điểm cuối, linspace thì gồm cả điểm cuối. Dấu * nhân từng phần tử, dấu @ mới là nhân ma trận.",
+    "note": "đề ôn 2026 không có câu code, nên phần này chỉ để phòng. Đưa code khuyết một dòng cho tôi điền."
+   },
    "Đề mock finalterm 2026 (bấm giờ 60') + đối chiếu solutions": {
     "title": "Đề ôn cuối kỳ 01/2026",
     "steps": [
@@ -118,12 +186,43 @@
     "title": "Đề cuối kỳ 2022.2, kíp 1 và kíp 2",
     "steps": [
      {"h": 1, "do": "Làm đề kíp 1 bấm giờ 60 phút", "src": [["TTKH_CK kip 1.pdf", ""]], "scan": true},
-     {"h": 0.5, "do": "Chấm và chữa kíp 1", "src": [["TTKH_CK kip 1.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Chấm và chữa kíp 1", "src": [["TTKH_CK kip 1.pdf", ""], ["Tính toán khoa học - ôn tập.pdf", ""]], "scan": ["TTKH_CK kip 1.pdf"]},
      {"h": 1, "do": "Làm đề kíp 2 bấm giờ 60 phút", "src": [["TTKH_CK kip 2.pdf", ""]], "scan": true},
      {"h": 0.5, "do": "Chấm và chữa kíp 2", "src": [["TTKH_CK kip 2.pdf", ""]], "scan": true},
      {"h": 0.5, "do": "Làm lại câu sai của cả hai kíp", "src": []}
     ],
-    "traps": "đề này có câu Matlab, đề ôn 2026 thì không. Đừng dành nhiều thời gian cho phần đó."
+    "traps": "đề này có câu Matlab, đề ôn 2026 thì không. Đừng dành nhiều thời gian cho phần đó.",
+    "note": "file ôn tập có lời giải các câu của kíp 1. Chỉ mở khi tôi đã nộp bài."
+   },
+   "Làm chủ BHB + GK 2022.2 + MidTerm Teams": {
+    "title": "Đề giữa kỳ và tài liệu Làm chủ BHB",
+    "steps": [
+     {"h": 0.5, "do": "Đề giữa kỳ 2022.2, chọn các câu chương 3 đến 6", "src": [["Tính toán khoa học - giữa kì 20222.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Bài kiểm tra trên Teams", "src": [["Teams-and-Channels-_-TTKH-2023-2-T4-_-General-_-Microsoft-Teams.pdf", ""]]},
+     {"h": 0.5, "do": "Làm chủ BHB: các dạng còn yếu", "src": [["Làm chủ BHB.pdf", ""]], "scan": true}
+    ],
+    "traps": "file giữa kỳ tự ghi đáp án chưa chắc đúng, nên phải tính lại từng câu."
+   },
+   "Luyện thêm: đơn hình bảng + tối ưu không ràng buộc (đề cũ chưa làm)": {
+    "title": "Luyện thêm hai dạng tự luận",
+    "steps": [
+     {"h": 1.5, "do": "Đơn hình bảng: 2 bài mới, một bài cần thêm biến phụ", "src": []},
+     {"h": 1, "do": "Lát cắt vàng và gradient: mỗi dạng 1 bài mới", "src": [["chuong7_toi_uu_khong_rang_buoc.pdf", "47-48"]]},
+     {"h": 0.5, "do": "Giải hình học: 1 bài có miền không bị chặn", "src": []},
+     {"h": 0.5, "do": "Làm trọn 2 câu tự luận, bấm giờ 30 phút", "src": []}
+    ],
+    "traps": "dấu của Δ tùy tài liệu. Tính Δ = c − z thì bài max dừng khi mọi Δ ≤ 0, bài min dừng khi mọi Δ ≥ 0. Ghi quy ước lên đầu bài. Lát cắt vàng: ghi rõ số vòng cần thiết trước khi lập bảng.",
+    "note": "bạn ra đề mới cùng dạng, không dùng lại bài trong slide. Tự giải trước để chắc đáp án. Chấm theo từng bước trình bày."
+   },
+   "Ôn nhanh trước thi: công thức, quy trình bấm máy, đơn hình": {
+    "title": "Ôn nhanh trước giờ thi",
+    "steps": [
+     {"h": 1, "do": "Viết lại công thức chương 2 đến 7 mà không nhìn", "src": [["Handout_TTKH.pdf", ""]]},
+     {"h": 1, "do": "Mỗi dạng Casio bấm 1 câu", "src": []},
+     {"h": 1, "do": "Một bài đơn hình bảng và một bài lát cắt vàng", "src": []},
+     {"h": 0.5, "do": "Đọc lại phiếu lỗi sai, soát đồ mang đi thi", "src": []}
+    ],
+    "traps": "để máy ở chế độ radian, kiểm tra pin. Câu chia đôi nhìn đáp án để biết đề dùng quy ước sai số nào."
    }
   },
   "hoc-may": {
@@ -214,6 +313,94 @@
      {"h": 0.5, "do": "Làm các câu đề cũ về SVM", "src": [["Học máy - cuối kì 20242.pdf", ""]]}
     ],
     "note": "môn này không có slide SVM. Dạy theo kiến thức chuẩn; nếu Project có file L11-svm.md thì bám file đó."
+   },
+   "Tự học Apriori: support, confidence, sinh tập ứng viên": {
+    "title": "Apriori và luật kết hợp",
+    "steps": [
+     {"h": 1, "do": "Support, confidence, tập phổ biến", "src": [], "ask": "tính support và confidence của một luật từ bảng giao dịch.", "traps": "confidence của A → B chia cho số giao dịch chứa A, đổi chiều luật là đổi kết quả."},
+     {"h": 1, "do": "Sinh tập ứng viên, tỉa, chạy tay với 5 giao dịch", "src": [], "ask": "tập 2 phần tử nào còn phổ biến sau khi lọc.", "traps": "một tập phổ biến thì mọi tập con của nó cũng phổ biến. Dùng điều này để tỉa trước khi đếm."},
+     {"h": 1, "do": "Sinh luật và làm câu đề cũ", "src": [["Học máy - cuối kì 20211.pdf", ""]], "scan": true}
+    ],
+    "note": "môn này không có slide Apriori. Dạy theo kiến thức chuẩn; nếu Project có file L12-apriori.md thì bám file đó."
+   },
+   "Tự học KNN": {
+    "title": "KNN",
+    "steps": [
+     {"h": 0.5, "do": "Ý tưởng, các hàm khoảng cách", "src": [], "ask": "tính khoảng cách Euclid, Manhattan. Thuộc tính định danh dùng khoảng cách nào.", "traps": "Hamming dùng cho thuộc tính định danh, Manhattan và Euclid cho thuộc tính số."},
+     {"h": 0.5, "do": "Chọn K, chuẩn hóa, độ phức tạp", "src": [], "ask": "K quá nhỏ và quá lớn gây hậu quả gì, vì sao phải chuẩn hóa.", "traps": "KNN không học ra mô hình, chỉ lưu dữ liệu. Vì vậy huấn luyện rất nhanh nhưng dự đoán chậm."},
+     {"h": 0.5, "do": "Làm câu đề cũ về KNN", "src": [["Học máy - cuối kì 20242.pdf", ""], ["Học máy - giữa kì 20261.pdf", ""]], "ask": "đoán nhãn với K = 3."}
+    ],
+    "note": "môn này không có slide KNN nhưng đề nào cũng hỏi. Nếu Project có file L07-knn.md thì bám file đó."
+   },
+   "Luyện tay: K-means 2 vòng, dendrogram, metrics micro/macro": {
+    "title": "Luyện tay: K-means, dendrogram, độ đo",
+    "steps": [
+     {"h": 1.5, "do": "K-means: 2 bài, mỗi bài 2 vòng", "src": [["L4-5-clustering-1-Kmeans.pdf", "10-16"]], "traps": "tính lại tâm sau khi đã gán xong mọi điểm, không cập nhật giữa chừng."},
+     {"h": 1, "do": "Phân cụm kết tụ: vẽ dendrogram với liên kết đơn và đầy đủ", "src": [["L8-9-Clustering-vi.pdf", "6-10"]], "traps": "mỗi lần gộp phải cập nhật lại cả hàng và cột của ma trận khoảng cách."},
+     {"h": 1.5, "do": "Precision, Recall, F1 cho 3 lớp, micro và macro", "src": [["L6-model-assessment.pdf", "22-26"]], "ask": "độ chính xác từ ma trận nhầm lẫn.", "traps": "xem kỹ hàng là nhãn thật hay nhãn dự đoán trước khi đếm FP và FN."}
+    ]
+   },
+   "Luyện tay: OLS, Naive Bayes, IG/ID3, Apriori": {
+    "title": "Luyện tay: OLS, Naive Bayes, ID3, Apriori",
+    "steps": [
+     {"h": 1, "do": "OLS và Ridge với 4–6 điểm", "src": [["L3-linear-regression.pdf", "11-19"]], "ask": "hệ số nằm trong khoảng nào, giá trị lỗi nhỏ nhất.", "traps": "Ridge phạt cả w₀. Lỗi là tổng bình phương, không chia cho số điểm."},
+     {"h": 1, "do": "Naive Bayes với dữ liệu rời rạc và Gaussian", "src": [["L9-prob-model.pdf", "39-43"]], "traps": "đừng quên nhân xác suất tiên nghiệm của lớp. σ chia cho n."},
+     {"h": 1, "do": "Information Gain và chọn nút gốc", "src": [["L7_ML.pdf", "37-43"]], "ask": "thuộc tính nào làm nút gốc."},
+     {"h": 1, "do": "Apriori đến tập 3 phần tử, sinh luật", "src": []}
+    ],
+    "link": {"with": "khdl", "src": [["L7_ML.pdf", "37-43"]]}
+   },
+   "Luyện tay: perceptron, 1 bước backprop, 1 bước EM": {
+    "title": "Luyện tay: perceptron, lan truyền ngược, EM",
+    "steps": [
+     {"h": 1, "do": "Perceptron: cập nhật trọng số qua vài ví dụ", "src": [["L10-neural-network.pdf", "20-24"]]},
+     {"h": 1.5, "do": "Một bước lan truyền tiến và ngược, mạng 2 tầng", "src": [["L10-neural-network.pdf", "42-61"], ["to-cong-thuc-L3-L10.md", ""]], "traps": "δ của tầng ẩn dùng trọng số cũ, chưa cập nhật. Chỉ số w_ab là từ b đến a."},
+     {"h": 1, "do": "Một bước E và một bước M với GMM một chiều", "src": [["L9.1-pro-models-em.pdf", "7-10"]]}
+    ],
+    "note": "đề cũ chưa hỏi tính tay phần này. Làm mỗi dạng một bài cho hiểu, còn dư giờ thì quay về trắc nghiệm lý thuyết mạng nơ-ron.",
+    "ask": "câu lý thuyết: tín hiệu lỗi đi theo hướng nào, EM đảm bảo điều gì."
+   },
+   "Ôn lý thuyết ưu/nhược + luyện viết luận (K-means vs GMM, OLS/Ridge/LASSO)": {
+    "title": "Lý thuyết so sánh và viết luận ngắn",
+    "steps": [
+     {"h": 1, "do": "K-means, phân cụm phân cấp, GMM", "src": [["L4-5-clustering-1-Kmeans.pdf", "17-25"], ["L8-9-Clustering-vi.pdf", "11-12"], ["L9.1-pro-models-em.pdf", "12, 17"]], "traps": "K-means gán cứng một điểm vào một cụm, GMM gán theo xác suất."},
+     {"h": 1, "do": "OLS, Ridge, LASSO", "src": [["L3-linear-regression.pdf", "14-23"]], "ask": "phương pháp nào chọn được thuộc tính, phương pháp nào dùng được khi ma trận không khả nghịch."},
+     {"h": 1, "do": "KNN, cây, rừng, SVM, mạng nơ-ron", "src": [["L10-neural-network.pdf", "66-68"]], "ask": "mô hình nào huấn luyện nhanh nhất, mô hình nào dễ overfitting."},
+     {"h": 1, "do": "Viết 2 đoạn luận, mỗi đoạn 12 phút, rồi chấm", "src": []}
+    ],
+    "note": "lập một bảng so sánh trước, sau đó che bảng bắt tôi nói lại. Bài luận chỉ để phòng, vì đề cũ đều là trắc nghiệm."
+   },
+   "Đề thử tổng hợp tự soạn (TN + tính tay) + sửa lỗi": {
+    "title": "Làm đề cuối kỳ cũ",
+    "steps": [
+     {"h": 1, "do": "Làm đề cuối kỳ 20212, bấm giờ 60 phút", "src": [["Học máy - cuối kì 20212.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Chấm đề 20212, phân loại lỗi", "src": [["Học máy - cuối kì 20212.pdf", ""]], "scan": true},
+     {"h": 1, "do": "Làm đề cuối kỳ 20222 (tiếng Anh), bấm giờ 60 phút", "src": [["Học máy - cuối kì 20222.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Chấm đề 20222, phân loại lỗi", "src": [["Học máy - cuối kì 20222.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Làm lại câu sai của cả hai đề", "src": []}
+    ],
+    "ask": "overfitting, KNN, hồi quy, cây quyết định và đánh giá mô hình chiếm hơn nửa số câu các đề cũ.",
+    "traps": "nhiều câu có vài đáp án đúng. Dấu khoanh sẵn trong file không chắc đúng, phải giải lại."
+   },
+   "Luyện thêm tính tay: K-means, Naive Bayes, backprop": {
+    "title": "Luyện thêm tính tay",
+    "steps": [
+     {"h": 0.5, "do": "K-means: 1 bài mới", "src": []},
+     {"h": 0.5, "do": "Naive Bayes: 1 bài mới", "src": []},
+     {"h": 0.5, "do": "KNN hoặc ID3: 1 bài thuộc dạng tôi hay sai nhất", "src": []}
+    ],
+    "traps": "lập bảng trước khi tính để khỏi sót điểm.",
+    "note": "ưu tiên dạng có trong phiếu lỗi sai. Lan truyền ngược chỉ làm nếu còn giờ."
+   },
+   "Ôn nhanh trước thi: tờ công thức, các dạng tính tay": {
+    "title": "Ôn nhanh trước giờ thi",
+    "steps": [
+     {"h": 1, "do": "Viết lại công thức L3 và L10 mà không nhìn", "src": [["to-cong-thuc-L3-L10.md", ""]]},
+     {"h": 1, "do": "Mỗi dạng tính tay 1 câu: OLS, MLE, KNN, ID3, Apriori, độ đo", "src": []},
+     {"h": 1, "do": "Hỏi nhanh 30 câu lý thuyết ngắn, ưu tiên overfitting, KNN, cây, đánh giá mô hình", "src": []},
+     {"h": 0.5, "do": "Đọc lại phiếu lỗi sai", "src": []}
+    ],
+    "traps": "σ theo MLE chia cho n. Ridge phạt cả w₀. Lỗi không chia cho số điểm."
    }
   },
   "web": {
@@ -258,6 +445,81 @@
      {"h": 0.5, "do": "Responsive, media query, flexbox", "src": [["Lec 3-CSS.pdf", "38-49"]], "traps": "justify-content theo trục chính, align-items theo trục phụ. Đổi flex-direction là đổi trục."},
      {"h": 0.5, "do": "Lướt Tailwind và làm câu quiz CSS", "src": [["Lec 3-CSS.pdf", "51-59"], ["Web - quiz thầy Hoàng kì 20252.pdf", ""]]}
     ]
+   },
+   "Lec4 JS core + DOM API (this/bind, hoisting, childNodes…)": {
+    "title": "JavaScript cơ bản và DOM",
+    "steps": [
+     {"h": 1, "do": "Biến, phạm vi, hoisting, kiểu dữ liệu, so sánh", "src": [["Lec 4-JavaScript.pdf", "13-30"]], "ask": "đoán kết quả của đoạn code có var, let, == và ===.", "traps": "var bị hoisting và có giá trị undefined, let và const thì báo lỗi nếu dùng trước khi khai báo."},
+     {"h": 1, "do": "Hàm, arrow function, closure, this và bind", "src": [["Lec 4-JavaScript.pdf", "31-36"]], "ask": "lời gọi nào in ra đúng tên: gọi thường, call hay bind.", "traps": "call chạy hàm ngay, bind chỉ trả về hàm mới. Arrow function không có this riêng."},
+     {"h": 1, "do": "Mảng, object, class, JSON", "src": [["Lec 4-JavaScript.pdf", "37-50"]], "traps": "gán object chỉ sao chép tham chiếu. for...in duyệt khóa, for...of duyệt giá trị."},
+     {"h": 1, "do": "Cây DOM, tìm và sửa phần tử", "src": [["Lec 4-JavaScript.pdf", "51-71"]], "ask": "append, prepend, before, cloneNode làm gì, querySelector trả về gì.", "traps": "childNodes gồm cả nút chữ và khoảng trắng, children chỉ gồm phần tử."},
+     {"h": 0.5, "do": "Sự kiện và làm câu quiz JavaScript", "src": [["Lec 4-JavaScript.pdf", "72-78"], ["Web - quiz thầy Hoàng kì 20252.pdf", ""]]}
+    ],
+    "note": "đây là phần nhiều câu nhất trong quiz. Mỗi ý phải có một đoạn code để đoán kết quả."
+   },
+   "Lec5 JS nâng cao (event loop, Promise) + Lec7 Web API (REST, fetch, CORS)": {
+    "title": "JavaScript bất đồng bộ và Web API",
+    "steps": [
+     {"h": 0.5, "do": "Form, event delegation, debounce, throttle", "src": [["Lec 5-JS Advanced.pdf", "6-26"]]},
+     {"h": 1, "do": "Event loop, microtask, callback, Promise", "src": [["Lec 5-JS Advanced.pdf", "27-47"]], "ask": "thứ tự in ra của đoạn có setTimeout và Promise.", "traps": "chạy hết code đồng bộ, rồi mọi microtask (Promise), rồi mới tới setTimeout."},
+     {"h": 0.5, "do": "async và await", "src": [["Lec 5-JS Advanced.pdf", "48-56"]]},
+     {"h": 1, "do": "REST, mã trạng thái, CORS, fetch", "src": [["Lec 7-Web API.pdf", "4-38"]], "ask": "phương thức HTTP cho từng thao tác, khi nào có preflight, đọc JSON từ phản hồi.", "traps": "fetch không báo lỗi khi máy chủ trả 404 hay 500, phải tự kiểm tra response.ok."},
+     {"h": 0.5, "do": "Axios, chạy song song nhiều yêu cầu", "src": [["Lec 7-Web API.pdf", "39-55"]], "traps": "Promise.all hỏng ngay khi một cái lỗi, Promise.allSettled thì đợi đủ."}
+    ]
+   },
+   "Lec6 React (lướt)": {
+    "title": "React",
+    "steps": [
+     {"h": 0.5, "do": "Virtual DOM, component, props, state", "src": [["Lec 6-React.pdf", "5-33"]], "traps": "props chỉ đọc, dữ liệu đi một chiều từ cha xuống con."},
+     {"h": 0.5, "do": "useState, useEffect, Router, Context", "src": [["Lec 6-React.pdf", "35-59"]], "ask": "useEffect chạy khi nào với từng kiểu mảng phụ thuộc.", "traps": "cập nhật state không có hiệu lực ngay trong lần render hiện tại."}
+    ],
+    "note": "tôi đã dùng React: đừng giảng lại từ đầu, hỏi câu bẫy luôn rồi chỉ giải thích chỗ tôi sai."
+   },
+   "Lec8 Backend: Node, Express, Mongoose": {
+    "title": "Backend: Node, Express, Mongoose",
+    "steps": [
+     {"h": 0.5, "do": "Node.js, non-blocking I/O, module, npm", "src": [["Lec 8-Backend.pdf", "11-26"]], "traps": "mã JavaScript của bạn chạy trên một luồng, việc đọc ghi được giao cho libuv."},
+     {"h": 1, "do": "Express: route, middleware, MVC, biến môi trường", "src": [["Lec 8-Backend.pdf", "28-45"]], "ask": "lấy giá trị từ URL dạng ?a=1, vai trò của middleware.", "traps": "req.query cho phần sau dấu hỏi, req.params cho phần trong đường dẫn, req.body cho thân yêu cầu. Middleware phải gọi next()."},
+     {"h": 0.5, "do": "MongoDB và Mongoose", "src": [["Lec 8-Backend.pdf", "48-60"]], "ask": "schema khác model ở điểm nào, hàm nào để đọc, sửa, xóa."}
+    ]
+   },
+   "Quiz thầy Hoàng 20252 (172 câu) vòng 1 + sổ lỗi": {
+    "title": "Quiz 20252, vòng 1",
+    "steps": [
+     {"h": 0.5, "do": "Cụm câu HTML và CSS", "src": [["Web - quiz thầy Hoàng kì 20252.pdf", ""]]},
+     {"h": 1, "do": "Cụm câu JavaScript và DOM", "src": [["Web - quiz thầy Hoàng kì 20252.pdf", ""]]},
+     {"h": 1, "do": "Chữa bài, lập sổ lỗi theo chủ đề", "src": [["Web - quiz thầy Hoàng kì 20252.pdf", ""]]}
+    ],
+    "traps": "câu nhiều đáp án: phải xét từng ý, đừng dừng ở ý đúng đầu tiên.",
+    "note": "172 câu là nhiều, nên cho tôi trả lời nhanh từng cụm 15 câu rồi chấm một lượt."
+   },
+   "Đề CK 20211/20212/20221 + thi thử 20241": {
+    "title": "Các đề cuối kỳ cũ và đề thi thử",
+    "steps": [
+     {"h": 0.5, "do": "Đề 20221", "src": [["Web - cuối kì 20221.pdf", ""]]},
+     {"h": 0.5, "do": "Đề 20211, chọn câu còn hợp chương trình", "src": [["Web - cuối kì 20211.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Đề 20212, chọn câu còn hợp chương trình", "src": [["Web - cuối kì 20212.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Đề thi thử 20241", "src": [["Web - thi thử kì 20241.pdf", ""]], "ask": "Docker, JWT, XSS, User-Agent, file .gitignore."}
+    ],
+    "traps": "bỏ qua câu về PHP, Servlet và Web3 vì slide năm nay không còn dạy."
+   },
+   "Quiz 20241 + làm lại câu sai": {
+    "title": "Quiz 20241 và làm lại câu sai",
+    "steps": [
+     {"h": 0.5, "do": "Cụm câu HTTP, DOM, XMLHttpRequest, fetch, bảo mật", "src": [["Web - quiz thầy Hoàng kì 20241.pdf", ""]], "ask": "phương thức an toàn, phương thức được cache, vai trò của SSL/TLS."},
+     {"h": 0.5, "do": "Làm lại mọi câu trong sổ lỗi", "src": []}
+    ],
+    "traps": "bỏ qua câu về Servlet và filter của Java."
+   },
+   "Ôn nhanh trước thi: sổ lỗi ngân hàng câu": {
+    "title": "Ôn nhanh trước giờ thi",
+    "steps": [
+     {"h": 1, "do": "Làm lại câu trong sổ lỗi, không nhìn đáp án", "src": []},
+     {"h": 1, "do": "Đoán kết quả 15 đoạn JavaScript ngắn", "src": []},
+     {"h": 1, "do": "Hỏi nhanh CSS, HTTP, bảo mật, Docker", "src": []},
+     {"h": 0.5, "do": "Đọc lại phiếu lỗi sai", "src": []}
+    ],
+    "traps": "câu nhiều đáp án tính điểm từng ý, nên xét đủ mọi lựa chọn."
    }
   },
   "khdl": {
@@ -278,6 +540,59 @@
      {"h": 1, "do": "Chọn biểu đồ phù hợp với mục đích", "src": [["L5-6_DataViz.pdf", "5-23, 27-29, 34, 41-46, 55, 67, 74"]], "ask": "dữ liệu này nên dùng biểu đồ nào.", "traps": "bar chart so sánh các nhóm, histogram cho thấy phân bố của một biến liên tục."},
      {"h": 0.5, "do": "Hadoop, HDFS, MapReduce", "src": [["L8-big-data-management.pdf", "24-41"]], "ask": "vai trò của từng thành phần trong Hadoop và các bước của MapReduce."}
     ]
+   },
+   "Lướt L7 ML (đã học ở Học máy)": {
+    "title": "Học máy trong Khoa học dữ liệu",
+    "steps": [
+     {"h": 0.5, "do": "Hỏi nhanh phần đã học: hồi quy, cây, rừng, overfitting", "src": [["L7_ML.pdf", "4-68"]], "link": true},
+     {"h": 0.5, "do": "Làm cụm câu học máy trong ngân hàng", "src": [["Khoa học dữ liệu - ngân hàng câu hỏi trắc nghiệm.pdf", ""]], "ask": "khi nào ID3 dừng, hold-out dùng để làm gì, học máy nằm ở bước nào của quy trình."}
+    ],
+    "link": {"with": "hoc-may", "text": ["Phần chung: hồi quy, cây quyết định, rừng ngẫu nhiên, K-means, overfitting đã học ở Học máy. Đừng giảng lại, chỉ kiểm tra.", "Khác nhau: ngân hàng Khoa học dữ liệu hỏi khái niệm và cách chọn phương pháp, gần như không bắt tính."]}
+   },
+   "L10-11 Thị giác máy tính: histogram, nhân chập, Sobel/Laplace/Canny, màu": {
+    "title": "Thị giác máy tính",
+    "steps": [
+     {"h": 1, "do": "Ảnh số, histogram, độ sáng, tương phản, cân bằng", "src": [["L10-11-CV-vn.pdf", "22-39"]], "ask": "so sánh hai histogram, mục đích của cân bằng histogram, số byte cho mỗi điểm ảnh.", "traps": "hai ảnh khác nhau vẫn có thể cùng histogram. Dịch vật thể trong ảnh không làm đổi histogram."},
+     {"h": 0.5, "do": "Không gian màu RGB, HSV, Lab", "src": [["L10-11-CV-vn.pdf", "40-51"]], "ask": "không gian nào không tách màu khỏi độ sáng, kênh nào đổi nhiều khi ánh sáng đổi."},
+     {"h": 1, "do": "Nhân chập và các bộ lọc", "src": [["L10-11-CV-vn.pdf", "52-68"]], "ask": "tính một điểm ảnh sau nhân chập, nhìn mặt nạ đoán bộ lọc.", "traps": "nhân chập theo định nghĩa phải lật mặt nạ, có tài liệu thì không lật. Mặt nạ không đối xứng thì thử cả hai rồi xem đáp án."},
+     {"h": 0.5, "do": "Phát hiện biên, đặc trưng cục bộ và toàn cục", "src": [["L10-11-CV-vn.pdf", "69-91"]], "ask": "Canny dùng đạo hàm bậc mấy, SIFT là loại đặc trưng nào.", "traps": "biên là cực trị của đạo hàm bậc 1, là điểm đổi dấu của đạo hàm bậc 2. Laplace là đạo hàm bậc 2."}
+    ]
+   },
+   "Tự học đồ thị (Markov, PageRank, HITS, độ trung tâm) + Đánh giá": {
+    "title": "Phân tích đồ thị và đánh giá",
+    "steps": [
+     {"h": 1, "do": "Chuỗi Markov và PageRank", "src": [["L2_web_crawling.pdf", "44-61"]], "ask": "tính phân bố sau một bước, chuỗi ergodic là gì, phương pháp lũy thừa dùng để làm gì.", "traps": "ergodic là đi được từ mọi trạng thái tới mọi trạng thái, không cần đi trực tiếp trong một bước."},
+     {"h": 1, "do": "HITS, độ trung tâm, đường đi ngắn nhất (môn không có slide)", "src": [], "ask": "authority và hub, độ đo nào chỉ dựa trên đỉnh kề, chạy Dijkstra.", "traps": "tập cơ sở của HITS được mở rộng từ tập gốc."},
+     {"h": 0.5, "do": "Đánh giá mô hình (môn không có slide)", "src": [["Khoa học dữ liệu - ôn tập.pdf", ""]], "ask": "vì sao độ chính xác 99% vẫn có thể vô dụng, lựa chọn mô hình khác đánh giá mô hình ra sao."}
+    ]
+   },
+   "Tính tay: nhân chập, cân bằng histogram, bước Markov, Dijkstra, entropy/IG": {
+    "title": "Luyện các dạng tính tay",
+    "steps": [
+     {"h": 0.5, "do": "Nhân chập và cân bằng histogram", "src": [["L10-11-CV-vn.pdf", "36-39, 52-59"]], "traps": "nhân chập theo định nghĩa phải lật mặt nạ, có tài liệu thì không lật. Mặt nạ không đối xứng thì thử cả hai rồi xem đáp án."},
+     {"h": 0.5, "do": "Một bước Markov, Dijkstra, đếm đường đi ngắn nhất", "src": [], "traps": "véc-tơ xác suất nhân bên trái ma trận chuyển."},
+     {"h": 0.5, "do": "Entropy và Information Gain", "src": [["L7_ML.pdf", "37-43"]]}
+    ]
+   },
+   "Ngân hàng 162 câu lượt 1 kèm file ôn tập + sổ đáp án tranh cãi": {
+    "title": "Ngân hàng câu hỏi, lượt 1",
+    "steps": [
+     {"h": 1.5, "do": "Làm hết ngân hàng theo từng chủ đề, trả lời nhanh", "src": [["Khoa học dữ liệu - ngân hàng câu hỏi trắc nghiệm.pdf", ""]]},
+     {"h": 1, "do": "Chấm theo file ôn tập, ghi sổ đáp án tranh cãi", "src": [["Khoa học dữ liệu - ôn tập.pdf", ""]]},
+     {"h": 1, "do": "Làm lại câu sai", "src": []}
+    ],
+    "traps": "ngân hàng có câu nhiều đáp án. Chỗ file ôn tập và bạn khác nhau thì ghi cả hai, đi thi theo file ôn tập.",
+    "note": "đưa mỗi lượt 15 câu, tôi trả lời một dòng rồi bạn chấm."
+   },
+   "Ôn nhanh trước thi: ngân hàng lượt 2–3, sổ đáp án tranh cãi": {
+    "title": "Ôn nhanh trước giờ thi",
+    "steps": [
+     {"h": 1.5, "do": "Lượt 2: chỉ làm câu từng sai và câu tranh cãi", "src": [["Khoa học dữ liệu - ngân hàng câu hỏi trắc nghiệm.pdf", ""], ["Khoa học dữ liệu - ôn tập.pdf", ""]]},
+     {"h": 1, "do": "Thị giác máy tính và đồ thị: 20 câu nhanh", "src": [["Khoa học dữ liệu - ngân hàng câu hỏi trắc nghiệm.pdf", ""]]},
+     {"h": 0.5, "do": "Hadoop và 10 chữ V: đọc thuộc lại", "src": [["L8-big-data-management.pdf", "24-41"], ["L1-DS-overview-vi.pdf", "40-52"]]},
+     {"h": 0.5, "do": "Lượt 3: đọc lại sổ đáp án tranh cãi", "src": []}
+    ],
+    "traps": "Variety là đa dạng, Velocity là tốc độ, Veracity là độ tin cậy, Variability là hay thay đổi."
    }
   },
   "android": {
@@ -301,6 +616,87 @@
      {"h": 0.5, "do": "State, remember, recomposition, các ô nhập", "src": [["Android_Basics_Compose_Unit_2.pdf", "7-16, 20-29"]], "ask": "viết lại đúng cú pháp remember { mutableStateOf(...) }.", "traps": "biến cục bộ thường mất giá trị sau mỗi lần recomposition."},
      {"h": 0.5, "do": "State hoisting, stateful và stateless, test", "src": [["Android_Basics_Compose_Unit_2.pdf", "30-38, 40-46"]], "ask": "local test khác instrumented test ở điểm nào."}
     ]
+   },
+   "Compose U3: LazyColumn/Grid, Material3, animation": {
+    "title": "Compose: danh sách, Material 3, animation",
+    "steps": [
+     {"h": 0.5, "do": "Tách dữ liệu khỏi giao diện, Card, Preview", "src": [["Android_Basics_Compose_Unit_3.pdf", "5-14"]]},
+     {"h": 1, "do": "LazyColumn, LazyVerticalGrid, danh sách nhiều kiểu", "src": [["Android_Basics_Compose_Unit_3.pdf", "15-30"]], "ask": "LazyColumn khác Column cuộn ở điểm nào, GridCells.Fixed và Adaptive.", "traps": "bên Views, LazyColumn tương ứng RecyclerView. Đề cũ hỏi RecyclerView, Adapter, ViewHolder."},
+     {"h": 0.5, "do": "Material 3: màu, chữ, hình dạng", "src": [["Android_Basics_Compose_Unit_3.pdf", "40-52"]]},
+     {"h": 0.5, "do": "Launcher icon, animation, accessibility", "src": [["Android_Basics_Compose_Unit_3.pdf", "32-36, 54-68"]]}
+    ]
+   },
+   "U4: lifecycle Activity, ViewModel, StateFlow, Navigation, Intent": {
+    "title": "Vòng đời, ViewModel, Navigation, Intent",
+    "steps": [
+     {"h": 1, "do": "Vòng đời Activity và các callback", "src": [["Android_Basics_Compose_Unit_4.pdf", "4-19"]], "ask": "thứ tự callback khi mở ứng dụng, khi bấm Home, khi quay lại, khi xoay màn hình.", "traps": "bấm Home chỉ tới onStop, không gọi onDestroy. Xoay màn hình thì Activity bị hủy rồi tạo lại. Quay lại từ nền có onRestart."},
+     {"h": 0.5, "do": "remember, rememberSaveable, trạng thái cần lưu", "src": [["Android_Basics_Compose_Unit_4.pdf", "20-23"]], "traps": "remember mất khi xoay màn hình, rememberSaveable thì giữ được."},
+     {"h": 1, "do": "Kiến trúc ứng dụng, ViewModel, StateFlow, UiState", "src": [["Android_Basics_Compose_Unit_4.pdf", "25-51"]], "ask": "phát biểu đúng về ViewModel.", "traps": "ViewModel sống qua lần xoay màn hình, nhưng không giữ được khi ứng dụng bị hệ thống tắt."},
+     {"h": 1, "do": "Navigation: route, NavHost, truyền tham số, back stack", "src": [["Android_Basics_Compose_Unit_4.pdf", "53-72"]]},
+     {"h": 1, "do": "Intent tường minh và ngầm định", "src": [["Android_Basics_Compose_Unit_4.pdf", "74-82"]], "ask": "action để mở trang web, gọi điện, phát biểu sai về implicit intent.", "traps": "ACTION_VIEW mở trang web. Implicit intent không phải lúc nào cũng hiện hộp chọn ứng dụng."},
+     {"h": 0.5, "do": "Giao diện thích ứng theo kích thước cửa sổ", "src": [["Android_Basics_Compose_Unit_4.pdf", "83-99"]]}
+    ],
+    "note": "phần này có trong mọi đề cũ, nên bắt tôi viết ra thứ tự callback từ trí nhớ."
+   },
+   "U5: Coroutines (Dispatchers, scope), Retrofit, Repository": {
+    "title": "Coroutines, Retrofit, Repository",
+    "steps": [
+     {"h": 1, "do": "Coroutine, suspend, launch, async, runBlocking", "src": [["Android_Basics_Compose_Unit_5.pdf", "4-27"]], "ask": "đoán thứ tự in ra, khác nhau giữa launch và async.", "traps": "launch trả về Job, async trả về Deferred và lấy kết quả bằng await."},
+     {"h": 0.5, "do": "Dispatchers, scope, LaunchedEffect", "src": [["Android_Basics_Compose_Unit_5.pdf", "28-36"]], "ask": "việc này nên chạy ở Dispatcher nào.", "traps": "Main cho giao diện, IO cho mạng và file, Default cho tính toán nặng."},
+     {"h": 1, "do": "REST và Retrofit, từ model đến ViewModel", "src": [["Android_Basics_Compose_Unit_5.pdf", "38-51"]], "ask": "quyền truy cập mạng khai báo ở đâu, các annotation như @GET, @Path, @Query.", "traps": "thiếu quyền INTERNET trong AndroidManifest.xml thì gọi mạng sẽ lỗi."},
+     {"h": 0.5, "do": "Repository, dependency injection, Coil", "src": [["Android_Basics_Compose_Unit_5.pdf", "53-65"]]}
+    ],
+    "note": "so sánh coroutine với async/await của JavaScript, REST với phần đã học ở môn Web."
+   },
+   "U6–U7: Flow, Room, DataStore, WorkManager": {
+    "title": "Flow, Room, DataStore, WorkManager",
+    "steps": [
+     {"h": 0.5, "do": "Kotlin Flow và các toán tử", "src": [["Android_Basics_Compose_Unit_6.pdf", "6-14"]], "ask": "kết quả của map, filter, zip, combine."},
+     {"h": 1, "do": "Room: Entity, DAO, Database", "src": [["Android_Basics_Compose_Unit_6.pdf", "15-31"]], "ask": "viết đúng @Entity, @Dao, @Database, @Query.", "traps": "ba thành phần chính của Room là Entity, DAO và Database. Không truy vấn trên luồng chính."},
+     {"h": 0.5, "do": "DataStore so với SharedPreferences", "src": [["Android_Basics_Compose_Unit_6.pdf", "32-39"]], "ask": "khi nào nên dùng SharedPreferences."},
+     {"h": 0.5, "do": "WorkManager", "src": [["Android_Basics_Compose_Unit_7.pdf", "3-15"]], "ask": "loại tác vụ nào phù hợp với WorkManager."},
+     {"h": 0.5, "do": "Làm câu lưu trữ dữ liệu trong ngân hàng", "src": [["Android - ngân hàng câu hỏi trắc nghiệm.pdf", ""]]}
+    ]
+   },
+   "Bù Views/XML cũ: Fragment, RecyclerView, AsyncTask, SQLite, data binding": {
+    "title": "Phần Views/XML mà đề cũ hỏi",
+    "steps": [
+     {"h": 1, "do": "Layout, View, TextView, EditText, các ô nhập", "src": [], "ask": "layout nào xếp chồng, lớp nào là cha của mọi điều khiển và mọi layout.", "traps": "mọi điều khiển kế thừa từ View, mọi layout kế thừa từ ViewGroup. FrameLayout cho phép xếp chồng."},
+     {"h": 1, "do": "Fragment, RecyclerView, menu, Toast", "src": [], "ask": "vai trò của Adapter và ViewHolder, menu nào hợp với danh sách."},
+     {"h": 1, "do": "AsyncTask, luồng giao diện, SQLite, SharedPreferences, LiveData", "src": [], "ask": "phương thức bắt buộc phải viết khi dùng AsyncTask.", "traps": "doInBackground chạy ở luồng nền, onPostExecute chạy ở luồng giao diện."},
+     {"h": 1, "do": "Data binding và làm câu Views trong ngân hàng", "src": [["Android - ngân hàng câu hỏi trắc nghiệm.pdf", ""]]}
+    ],
+    "note": "slide năm nay không dạy phần này. Dạy theo kiến thức chuẩn ở mức đủ trả lời trắc nghiệm, mỗi khái niệm chỉ ra phần tương ứng bên Compose."
+   },
+   "Ngân hàng ~170 câu + quiz Google vòng 1, lập sổ từ khóa gõ chính xác": {
+    "title": "Ngân hàng câu hỏi, vòng 1",
+    "steps": [
+     {"h": 1.5, "do": "Làm ngân hàng theo cụm 15 câu", "src": [["Android - ngân hàng câu hỏi trắc nghiệm.pdf", ""]]},
+     {"h": 0.5, "do": "Quiz Google, chọn câu Compose và Kotlin", "src": [["Android - quiz Google.pdf", ""]]},
+     {"h": 1, "do": "Chữa bài, lập sổ từ khóa phải gõ đúng", "src": []}
+    ],
+    "traps": "trong file ngân hàng, dòng có [100] là đáp án đúng. Không được để lộ trước khi tôi trả lời.",
+    "note": "sổ từ khóa ghi đúng chữ hoa, chữ thường: tên callback, annotation, hàm Compose, thuộc tính XML."
+   },
+   "Ngân hàng vòng 2 + 1 đề thử bấm giờ 60'": {
+    "title": "Ngân hàng vòng 2 và đề thử",
+    "steps": [
+     {"h": 1, "do": "Làm lại câu sai của vòng 1", "src": [["Android - ngân hàng câu hỏi trắc nghiệm.pdf", ""]]},
+     {"h": 1, "do": "Đề cuối kỳ 20241, bấm giờ 60 phút", "src": [["Android - cuối kì 20241.pdf", ""]], "scan": true},
+     {"h": 1, "do": "Chấm đề, bổ sung sổ từ khóa", "src": [["Android - cuối kì 20241.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Làm câu biến thể cho lỗi vừa sai", "src": []}
+    ],
+    "traps": "trong file ngân hàng, dòng có [100] là đáp án đúng, không được để lộ. Tối nay thi, nên chỉ chữa lỗi, không học phần mới."
+   },
+   "Ôn nhanh trước thi: sổ từ khóa, lifecycle, Intent": {
+    "title": "Ôn nhanh trước giờ thi",
+    "steps": [
+     {"h": 1, "do": "Sổ từ khóa: đọc mô tả, tôi gõ lại từ khóa", "src": []},
+     {"h": 1, "do": "Vòng đời Activity: viết thứ tự callback cho 5 tình huống", "src": [["Android_Basics_Compose_Unit_4.pdf", "7-16"]]},
+     {"h": 1, "do": "Hỏi nhanh Intent, ViewModel, Room, coroutine, Views", "src": []},
+     {"h": 0.5, "do": "Đọc lại phiếu lỗi sai", "src": []}
+    ],
+    "traps": "câu điền phân biệt chữ hoa, chữ thường: onCreate, rememberSaveable, AndroidManifest.xml."
    }
   },
   "ktct": {
@@ -337,6 +733,54 @@
      {"h": 0.5, "do": "Nhắc lại cả 7 dàn ý mà không nhìn", "src": []}
     ],
     "note": "đây là chương ra thi nhiều nhất, chuỗi lập luận dài. Mỗi câu chốt bằng 5–7 từ khóa."
+   },
+   "Bài tập dạng 3–4: tích lũy, thất nghiệp, kết hợp (bài mẫu 5–9)": {
+    "title": "Bài tập tích lũy tư bản và dạng kết hợp",
+    "steps": [
+     {"h": 1.5, "do": "Tích lũy tư bản và thất nghiệp: bài mẫu 5 đến 7", "src": [["CÁC DẠNG BÀI TẬP KINH TẾ CHÍNH TRỊ.pdf", "8-12"]], "ask": "tỷ suất giá trị thặng dư mới, số công nhân bị sa thải, khái niệm tích lũy tư bản.", "traps": "lương mỗi người không đổi thì số công nhân giảm đúng theo tỉ lệ của V."},
+     {"h": 1, "do": "Kết hợp tích lũy với giá trị thặng dư tuyệt đối: bài mẫu 8 và 9", "src": [["CÁC DẠNG BÀI TẬP KINH TẾ CHÍNH TRỊ.pdf", "12-15"]], "traps": "kéo dài ngày làm việc mà không tăng lương thì V giữ nguyên, chỉ m′ tăng. Quy mô sản lượng tăng thì C tăng theo."}
+    ],
+    "note": "che lời giải mẫu, cho tôi tự đặt giả thiết trước. Sai giả thiết thì dừng lại sửa ngay, chưa tính tiếp."
+   },
+   "Dàn ý câu 14–16 (Ch4 độc quyền) – bảng so sánh các hình thức": {
+    "title": "Dàn ý câu 14–16: độc quyền",
+    "steps": [
+     {"h": 0.5, "do": "Câu 14: tập trung sản xuất và tổ chức độc quyền", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "2"], ["SLIDE BÀI GIẢNG THAM KHẢO - MR. LÂN.pdf", "74-77"]], "ask": "nguyên nhân, khái niệm, các hình thức, biểu hiện mới."},
+     {"h": 0.5, "do": "Câu 15: xuất khẩu tư bản", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "2"], ["SLIDE BÀI GIẢNG THAM KHẢO - MR. LÂN.pdf", "83"]], "traps": "xuất khẩu tư bản là đưa vốn ra nước ngoài để tạo giá trị thặng dư, khác với xuất khẩu hàng hóa."},
+     {"h": 0.5, "do": "Câu 16: chủ nghĩa tư bản độc quyền nhà nước", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "2"], ["SLIDE BÀI GIẢNG THAM KHẢO - MR. LÂN.pdf", "86-89"]]},
+     {"h": 0.5, "do": "Bảng so sánh các hình thức tổ chức độc quyền", "src": [["SLIDE BÀI GIẢNG THAM KHẢO - MR. LÂN.pdf", "75-76"]], "ask": "mỗi hình thức thống nhất ở khâu nào: tiêu thụ, lưu thông hay cả sản xuất."}
+    ]
+   },
+   "Dàn ý câu 17–21 (Ch5–6 KTTT định hướng XHCN, lợi ích, CNH)": {
+    "title": "Dàn ý câu 17–21: kinh tế thị trường, lợi ích, công nghiệp hóa",
+    "steps": [
+     {"h": 1, "do": "Câu 17: đặc trưng kinh tế thị trường định hướng XHCN", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "3"], ["SLIDE BÀI GIẢNG THAM KHẢO - MR. LÂN.pdf", "91-94"]], "ask": "ba cơ sở của tính tất yếu và năm đặc trưng.", "traps": "nêu đủ năm mặt: mục tiêu, sở hữu, quản lý, phân phối, kiến trúc thượng tầng."},
+     {"h": 0.5, "do": "Câu 18: hoàn thiện thể chế kinh tế thị trường", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "3"], ["SLIDE BÀI GIẢNG THAM KHẢO - MR. LÂN.pdf", "95-101"]]},
+     {"h": 0.5, "do": "Câu 19: quan hệ lợi ích và vai trò của Nhà nước", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "3"], ["SLIDE BÀI GIẢNG THAM KHẢO - MR. LÂN.pdf", "104-107"]]},
+     {"h": 0.5, "do": "Câu 20: cách mạng công nghiệp và công nghiệp hóa", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "3"], ["SLIDE BÀI GIẢNG THAM KHẢO - MR. LÂN.pdf", "109-116"]], "ask": "hai đặc trưng của cách mạng khoa học công nghệ hiện đại, ba nội dung công nghiệp hóa."},
+     {"h": 0.5, "do": "Câu 21: ba nội dung cải biến trong thời kỳ quá độ", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "3"]], "traps": "câu 21 tổng hợp lại câu 17, 18 và 20: cải biến kinh tế, chính trị, xã hội."}
+    ],
+    "note": "văn phong chính trị dễ lẫn. Mỗi câu chỉ giữ từ khóa, liên hệ một ví dụ ở Việt Nam."
+   },
+   "Ôn ngắt quãng: flashcard nhớ chủ động 21 câu": {
+    "title": "Gọi lại 21 dàn ý",
+    "steps": [
+     {"h": 1, "do": "Câu 7–13, chương ra nhiều nhất", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "1-2"]]},
+     {"h": 0.5, "do": "Câu 1–6", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "1"]]},
+     {"h": 1, "do": "Câu 14–21", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "2-3"]]}
+    ],
+    "traps": "nói được tên ý mà không giải thích được vì sao thì chưa tính là nhớ.",
+    "note": "bạn chỉ đọc số câu, tôi gõ lại dàn ý từ khóa. Thiếu ý nào thì hỏi gợi trước khi đưa đáp án. Cuối lượt quay lại các câu tôi thiếu ý."
+   },
+   "Ôn nhanh trước thi: dàn ý Ch3 + Ch5, format bài tập": {
+    "title": "Ôn nhanh trước giờ thi",
+    "steps": [
+     {"h": 1, "do": "Dàn ý câu 7–13", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "1-2"]]},
+     {"h": 1, "do": "Dàn ý câu 17–19, 21", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "3"]]},
+     {"h": 1, "do": "Một bài tập kết hợp, viết đúng format, 20 phút", "src": [["CÁC DẠNG BÀI TẬP KINH TẾ CHÍNH TRỊ.pdf", "12-15"]]},
+     {"h": 0.5, "do": "Lướt tên ý của các câu còn lại", "src": [["HỆ THỐNG CÁC NỘI DUNG ÔN TẬP THI CUỐI KÌ.pdf", "1-3"]]}
+    ],
+    "traps": "60 phút cho 3 câu, nên mỗi câu lý thuyết khoảng 20 phút. Bài tập luôn có ý hỏi khái niệm, đừng bỏ trống."
    }
   },
   "ppd": {
@@ -379,6 +823,87 @@
      {"h": 1, "do": "Lập bảng phân tích và phân tích một xâu", "src": [["IT4079-Three.pdf", "94-104"]], "ask": "giá trị một ô M[A, a] của bảng.", "traps": "sản xuất A → ε điền vào các cột thuộc FOLLOW(A)."},
      {"h": 0.5, "do": "Đệ quy trên xuống cho PL/0", "src": [["IT4079-Three.pdf", "105-113, 117-126"]], "ask": "kỹ thuật để lệnh if phân tích được bằng đệ quy trên xuống (nhân tử trái)."}
     ]
+   },
+   "Ch4 Ngữ nghĩa: bảng ký hiệu, SDD (tổng hợp/kế thừa), kiểu, lỗi": {
+    "title": "Phân tích ngữ nghĩa",
+    "steps": [
+     {"h": 1, "do": "Bảng ký hiệu và phạm vi", "src": [["IT4079-Four.pdf", "7-29"]], "ask": "thông tin nào được lưu và không được lưu trong bảng ký hiệu."},
+     {"h": 1.5, "do": "Định nghĩa hướng cú pháp, thuộc tính tổng hợp và kế thừa", "src": [["IT4079-Four.pdf", "31-45"]], "ask": "tính thuộc tính trên cây có chú giải.", "traps": "thuộc tính tổng hợp tính từ các nút con. Thuộc tính kế thừa tính từ nút cha và các nút anh em."},
+     {"h": 1, "do": "Biểu thức kiểu, kiểm tra kiểu, chuyển kiểu", "src": [["IT4079-Four.pdf", "47-66"]], "ask": "lỗi này là lỗi từ vựng, cú pháp hay ngữ nghĩa.", "traps": "gán giá trị cho tên một thủ tục là lỗi ngữ nghĩa."},
+     {"h": 0.5, "do": "Xử lý lỗi và quiz chương 4", "src": [["IT4079-Four.pdf", "68-74"], ["IT4079-Ch04.pdf", ""]]}
+    ]
+   },
+   "Ch5a Sinh mã: cây cú pháp, Ba Lan sau, mã 3 địa chỉ, if/while": {
+    "title": "Sinh mã trung gian",
+    "steps": [
+     {"h": 1, "do": "Cây cú pháp và ký pháp Ba Lan", "src": [["IT4079-Five.pdf", "4-19"]]},
+     {"h": 1, "do": "Mã 3 địa chỉ, bộ bốn, bộ ba", "src": [["IT4079-Five.pdf", "20-33"]], "ask": "dịch biểu thức sang mã 3 địa chỉ, câu nào là mã 3 địa chỉ hợp lệ.", "traps": "mỗi lệnh có nhiều nhất 3 toán hạng và 1 toán tử."},
+     {"h": 1, "do": "Mã cho if, while và biểu thức logic", "src": [["IT4079-Five.pdf", "49-62"]], "ask": "câu lệnh này sinh ra bao nhiêu lệnh 3 địa chỉ.", "traps": "nhãn không tính là lệnh."},
+     {"h": 0.5, "do": "Khai báo, địa chỉ phần tử mảng, đếm số lệnh", "src": [["IT4079-Five.pdf", "34-37, 46-48"]], "ask": "từ đoạn mã 3 địa chỉ suy ra khai báo của mảng."}
+    ]
+   },
+   "Ch5b Máy ngăn xếp, activation record, tối ưu, khối cơ bản": {
+    "title": "Máy ngăn xếp và tối ưu mã",
+    "steps": [
+     {"h": 1, "do": "Máy ngăn xếp và bản ghi hoạt động", "src": [["IT4079-Five.pdf", "64-72"]], "ask": "bản ghi hoạt động gồm những gì.", "traps": "bốn ô đầu là RV, DL, RA, SL nên biến đầu tiên có địa chỉ tương đối 4."},
+     {"h": 1, "do": "Bộ lệnh và mã đích cho gán, if, while, for", "src": [["IT4079-Five.pdf", "73-79, 91-104"]], "ask": "dãy lệnh này ứng với câu lệnh nào, đỉnh ngăn xếp còn giá trị gì.", "traps": "LA nạp địa chỉ, LV nạp giá trị, LC nạp hằng. ST cần địa chỉ nằm dưới giá trị."},
+     {"h": 1, "do": "Tối ưu mã và khối cơ bản", "src": [["IT4079-Five.pdf", "105-129"]], "ask": "đoạn mã có bao nhiêu khối cơ bản, đây là kỹ thuật tối ưu nào.", "traps": "lệnh đầu khối gồm: lệnh đầu tiên, lệnh là đích nhảy, lệnh ngay sau lệnh nhảy. Thay x = 4*5 bằng x = 20 là tính giá trị hằng."}
+    ]
+   },
+   "Luyện tay FIRST/FOLLOW/LL(1) vòng 2 (văn phạm có ε)": {
+    "title": "Luyện tay FIRST, FOLLOW, LL(1)",
+    "steps": [
+     {"h": 1, "do": "FIRST và FOLLOW: 3 văn phạm có ε", "src": [["IT4079-Three.pdf", "75-82"]]},
+     {"h": 1, "do": "Lập bảng LL(1) và phân tích xâu: 2 bài", "src": [["IT4079-Three.pdf", "94-104"]]},
+     {"h": 1, "do": "Khử đệ quy trái, đặt nhân tử, kết luận LL(1): 3 bài", "src": [["IT4079-Three.pdf", "83-89"]]}
+    ],
+    "ask": "viết tập FOLLOW, điền một ô của bảng, vì sao văn phạm không phải LL(1).",
+    "traps": "FOLLOW phải lặp tới khi không tập nào đổi. Một ô có hai sản xuất thì văn phạm không phải LL(1).",
+    "note": "bạn ra văn phạm mới, tự tính trước bằng hai lượt để chắc đáp án rồi mới chấm tôi."
+   },
+   "Luyện nhập nhằng, đếm cây, regex/FA + học thuộc bộ lệnh máy ngăn xếp": {
+    "title": "Luyện nhập nhằng, automat, bộ lệnh",
+    "steps": [
+     {"h": 1, "do": "Chứng minh nhập nhằng, đếm số cây của một xâu", "src": [["IT4079-One.pdf", "95-99"]], "traps": "hai thứ tự suy dẫn khác nhau chưa chắc là hai cây khác nhau."},
+     {"h": 1, "do": "Biểu thức chính quy, NFA sang DFA, tối thiểu: 2 bài", "src": [["IT4079-Two.pdf", "52-68"]]},
+     {"h": 1, "do": "Học thuộc bộ lệnh, chạy tay ngăn xếp", "src": [["IT4079-Five.pdf", "73-79"]], "ask": "mô tả này là của lệnh nào.", "traps": "EP dùng khi kết thúc thủ tục, EF khi kết thúc hàm. CALL lưu RA, DL, SL trước khi nhảy."}
+    ]
+   },
+   "Đề CK 20241 (~70 câu)": {
+    "title": "Đề cuối kỳ 20241",
+    "steps": [
+     {"h": 1, "do": "Làm đề, bấm giờ 60 phút", "src": [["Compiler - cuối kì 20241.pdf", ""]]},
+     {"h": 1, "do": "Chấm, ghi sổ lỗi, làm lại câu sai", "src": [["Compiler - cuối kì 20241.pdf", ""]]}
+    ],
+    "traps": "nhiều câu hỏi điều sai hoặc không đúng, đọc kỹ từ phủ định. Vài câu trong file bị mất chữ, câu nào thiếu dữ kiện thì bỏ qua."
+   },
+   "Đề CK 20221 + quiz Ch01–Ch05": {
+    "title": "Đề cuối kỳ 20221 và quiz các chương",
+    "steps": [
+     {"h": 1, "do": "Làm đề 20221, bấm giờ 60 phút", "src": [["Compiler - cuối kì 20221.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Chấm đề 20221", "src": [["Compiler - cuối kì 20221.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Quiz chương 1, 2, 4, 5", "src": [["IT4079-Quiz_Ch01.pdf", ""], ["IT4079-Ch02.pdf", ""], ["IT4079-Ch04.pdf", ""], ["IT4079-Ch05.pdf", ""]]}
+    ],
+    "traps": "có câu tự điền, nên phải viết đúng dạng đề yêu cầu, ví dụ tập hợp có ngoặc nhọn và dấu phẩy."
+   },
+   "Luyện thêm: FIRST/FOLLOW, bảng LL(1) trên văn phạm mới": {
+    "title": "Luyện thêm FIRST, FOLLOW, bảng LL(1)",
+    "steps": [
+     {"h": 1, "do": "FIRST và FOLLOW: 2 văn phạm mới, mỗi bài 15 phút", "src": []},
+     {"h": 1, "do": "Bảng LL(1) và phân tích một xâu, trình bày như tự luận", "src": []}
+    ],
+    "traps": "ghi rõ từng vòng lặp khi tính FOLLOW để tự soát được.",
+    "note": "bạn ra văn phạm mới 4–5 ký hiệu không kết thúc, có ε, tự tính kỹ trước khi chấm."
+   },
+   "Ôn nhanh trước thi: FIRST/FOLLOW, bộ lệnh, sổ lỗi": {
+    "title": "Ôn nhanh trước giờ thi",
+    "steps": [
+     {"h": 1, "do": "FIRST, FOLLOW, bảng LL(1): 2 bài ngắn", "src": []},
+     {"h": 1, "do": "Bộ lệnh máy ngăn xếp và đếm khối cơ bản", "src": [["IT4079-Five.pdf", "73-79, 114-116"]]},
+     {"h": 1, "do": "Hỏi nhanh khái niệm: các pha, Chomsky, thuộc tính, tối ưu mã", "src": []},
+     {"h": 0.5, "do": "Đọc lại sổ lỗi", "src": []}
+    ],
+    "traps": "FOLLOW của ký hiệu đầu có $, FOLLOW không chứa ε. Biến đầu tiên có địa chỉ tương đối 4."
    }
   }
  }

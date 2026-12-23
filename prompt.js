@@ -122,11 +122,11 @@ function links(parts, session, ctx) {
   });
 }
 
-// Hỏi lại cuối ngày: chỉ ở buổi học cuối, bỏ môn đã thi xong hoặc thi trong ngày.
+// Hỏi lại cuối ngày: chỉ ở buổi học cuối, bỏ buổi cùng môn và môn đã thi xong hoặc thi trong ngày.
 function recap(session, ctx) {
   const day = ctx.sessions.filter((s) => s.date === session.date && s.subjectId && s.type !== 'thi' && !s.movedTo);
   if (day.some((s) => order(s) > order(session))) return [];
-  return day.filter((s) => s.id !== session.id && ctx.subj.get(s.subjectId).examDate > session.date).map((s) => {
+  return day.filter((s) => s.id !== session.id && s.subjectId !== session.subjectId && ctx.subj.get(s.subjectId).examDate > session.date).map((s) => {
     const titles = merged(partsOf(s)).map((p) => ctx.data.items?.[s.subjectId]?.[p.name]?.title ?? p.name);
     return `- ${ctx.subj.get(s.subjectId).name}: ${titles.join('; ')}`;
   });
@@ -144,7 +144,7 @@ function lesson(session, ctx, { at = session, intro, extra = [] } = {}) {
   const parts = merged(partsOf(session)).map((p) => locate(p, session, ctx));
   const joined = links(parts, at, ctx);
   const files = uniq(joined.flatMap((l) => l.files));
-  const scan = uniq(parts.flatMap((p) => p.steps.filter((st) => st.scan).flatMap((st) => st.src.map(([f]) => f))));
+  const scan = uniq(parts.flatMap((p) => p.steps.flatMap((st) => (st.scan === true ? st.src.map(([f]) => f) : st.scan ?? []))));
   const [how, rules] = method(session.type, parts, info.style ?? []);
   const examDay = subj.examDate === at.date;
   const quiz = info.quiz ?? '5 câu kiểu đề thi';
@@ -159,7 +159,7 @@ function lesson(session, ctx, { at = session, intro, extra = [] } = {}) {
       ...l.text,
       ...(l.live ? [`Dành 15 phút nói rõ chỗ khác nhau, rồi cho tôi 3 câu kiểu ${l.other.name}.`] : []),
     ]))),
-    block('ĐỀ LÀ ẢNH SCAN', scan.length ? [`${scan.join(', ')} không có chữ để đọc. Tôi sẽ gửi ảnh từng trang. Bạn chép lại đề cho tôi soát trước, câu nào mờ thì hỏi tôi, đừng đoán.`] : []),
+    block('ĐỀ LÀ ẢNH SCAN', scan.length ? [`${scan.join(', ')} là ảnh chụp, gần như không có chữ để đọc. Tôi sẽ gửi ảnh từng trang. Bạn chép lại đề cho tôi soát trước, câu nào mờ thì hỏi tôi, đừng đoán.`] : []),
     block(how, bullets(rules)),
     ...extra,
   ];
