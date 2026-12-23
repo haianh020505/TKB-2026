@@ -261,3 +261,9 @@ th:last-child, td:last-child { padding-right: 0; }
 .plist { margin: 0; padding-left: 18px; }
 .plist li + li { margin-top: 4px; }
 .controls.end { justify-content: flex-end; margin-top: 24px; }
+
+/* Prompt AI: ô chữ sửa được trong hộp thoại; 16px để iPhone không tự phóng to */
+.prompt {
+  display: block; width: 100%; height: min(420px, 45dvh); margin-top: 16px; padding: 12px 14px; resize: vertical;
+  border: 1px solid var(--control); border-radius: 12px; background: var(--surface); color: var(--text); font: 400 16px/24px var(--font);
+}

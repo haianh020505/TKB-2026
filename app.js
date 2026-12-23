@@ -1,5 +1,6 @@
 import { firebaseConfig } from './firebase-config.js';
 import { plan, slotStart, slotEnd } from './planner.js';
+import { buildPrompt } from './prompt.js';
 import { effectiveSchedule, applyPlan, undoPlan, rebaseCurrent } from './store.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/13.5.0/';
@@ -58,6 +59,7 @@ const daySessions = (model, day) => SLOTS.map((sl) => model.byDate[day]?.[sl]).f
 const state = {
   base: null, // schedule.json
   course: null, // course.json, cho planner
+  prompts: {}, // prompts.json, cho nút Prompt AI
   doc: {}, // progress/{k}: done, busy, plan, prevPlan
   eff: null, // lịch đang theo (plan hoặc lịch gốc)
   model: null,
@@ -104,6 +106,8 @@ const busyBtn = (id) => (busy()[id]
   ? `<button type="button" class="linkbtn" data-busy="${id}" data-val="0">Bỏ bận</button>`
   : `<button type="button" class="linkbtn" data-busy="${id}" data-val="1">Bận</button>`);
 
+const promptBtn = (id) => `<button type="button" class="linkbtn" data-prompt="${id}">Prompt AI</button>`;
+
 function sessionRow(day, slot, s, now) {
   const id = `${day}-${slot}`;
   const isBusy = !!busy()[id];
@@ -126,7 +130,7 @@ function sessionRow(day, slot, s, now) {
   const facts = [TYPE[s.type], late ? '<span class="late">trễ</span>' : '', isBusy ? '<b>bận, chưa xếp lại</b>' : ''].filter(Boolean).join(', ');
   return `<li class="row${done()[s.id] ? ' done' : ''}${isBusy ? ' busy' : ''}">${head}
     <div>${chip(subj, TYPE[s.type])}${what(s.content)}
-      <p class="facts">${facts}${canBusy ? ` ${busyBtn(id)}` : ''}</p></div>
+      <p class="facts">${facts} ${promptBtn(id)}${canBusy ? ` ${busyBtn(id)}` : ''}</p></div>
     ${tickBtn(s)}</li>`;
 }
 
@@ -324,9 +328,43 @@ function openPreview() {
   const r = plan(state.course, { now, done: done(), busy: busy(), current });
   const changed = state.eff.needsRebase || JSON.stringify(r.sessions) !== JSON.stringify(state.eff.sessions);
   state.preview = { ...r, changed, now };
+  showDialog('Xem trước lịch mới', previewHtml(state.preview));
+}
+
+function showDialog(label, html) {
   const dlg = document.getElementById('dlg');
-  dlg.innerHTML = previewHtml(state.preview);
+  dlg.setAttribute('aria-label', label);
+  dlg.innerHTML = html;
   if (!dlg.open) dlg.showModal();
+}
+
+/* ---------- prompt AI cho một buổi ---------- */
+function openPrompt(id) {
+  const { sessions } = state.eff;
+  const session = sessions.find((s) => s.id === id);
+  const now = nowStr();
+  const p = buildPrompt({ session, sessions, course: state.course, data: state.prompts, late: sessions.filter((s) => isLate(s, done(), now)) });
+  const files = (title, xs) => (xs.length ? `<h3>${title}</h3><ul class="plist">${xs.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '');
+  showDialog('Prompt AI', `<h2>Prompt AI, ${shortSlot(id)}</h2>
+    <p class="muted">Dán phiếu cuối buổi trước vào ô bên dưới nếu có, sao chép rồi gửi cho AI trong Project của môn.</p>
+    ${files('Gửi ảnh từng trang vào chat', p.scan)}${files('Đính kèm thêm file của môn khác', p.attach)}
+    <textarea id="prompt" class="prompt" aria-label="Nội dung prompt, sửa được" spellcheck="false">${esc(p.text)}</textarea>
+    <p class="muted" id="copied" role="status"></p>
+    <div class="controls end"><button type="button" class="ctl" data-cancel>Đóng</button><button type="button" class="ctl primary" data-copy autofocus>Sao chép</button></div>`);
+}
+
+async function copyPrompt(btn) {
+  const box = document.getElementById('prompt');
+  const status = document.getElementById('copied');
+  try {
+    await navigator.clipboard.writeText(box.value);
+    btn.textContent = 'Đã sao chép';
+    status.textContent = '';
+  } catch { // trình duyệt chặn: bôi đen sẵn để người dùng tự sao chép
+    box.focus();
+    box.select();
+    status.textContent = 'Trình duyệt chặn sao chép. Chữ đã được bôi đen, nhấn Ctrl+C (trên điện thoại chọn Sao chép).';
+  }
 }
 
 const VIEWS = { today: viewToday, week: viewWeek, overview: viewOverview };
@@ -385,6 +423,12 @@ document.addEventListener('click', (ev) => {
   } else if (t.dataset.busyday) {
     save({ busy: Object.fromEntries(t.dataset.busyday.split(',').map((id) => [id, t.dataset.val === '1'])) });
     return;
+  } else if (t.dataset.prompt) {
+    openPrompt(t.dataset.prompt);
+    return;
+  } else if ('copy' in t.dataset) {
+    copyPrompt(t);
+    return;
   } else if ('replan' in t.dataset) {
     openPreview();
     return;
@@ -423,6 +467,8 @@ document.addEventListener('click', (ev) => {
   const [base, course] = await Promise.all(['schedule.json', 'course.json'].map((f) => fetch(f, { cache: 'no-cache' }).then((r) => r.json())));
   state.base = base;
   state.course = course;
+  // Thiếu file này thì prompt vẫn ghép được từ lịch, chỉ mất phần file và trang.
+  fetch('prompts.json', { cache: 'no-cache' }).then((r) => r.json()).then((p) => { state.prompts = p; }, () => {});
   refresh();
   const { first, last } = state.model;
   state.day = state.today < first ? first : state.today > last ? last : state.today;
