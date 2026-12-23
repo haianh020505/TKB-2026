@@ -206,6 +206,19 @@ function buildSessions(course, slots, assign, chunks) {
   return sessions;
 }
 
+// Ngược với cách ghép nội dung ở trên: buổi → [{name, hours}]. Lịch xếp lại lưu trước 23/12/2026
+// có nhãn giờ lồng nhau, không tách được → null.
+const HOURS_LABEL = / \((\d+(?:\.\d+)?)h\)/;
+export function splitParts(session) {
+  const raw = session.content.split('; ');
+  const parts = raw.map((p) => {
+    const m = p.match(new RegExp(`${HOURS_LABEL.source}$`));
+    return { name: (m ? p.slice(0, m.index) : p).replace(/ \(tiếp\)$/, ''), hours: m ? Number(m[1]) : raw.length === 1 ? session.hours : NaN };
+  });
+  const ok = Math.abs(sum(parts.map((p) => p.hours)) - session.hours) <= 0.01 && !parts.some((p) => HOURS_LABEL.test(p.name));
+  return ok ? parts : null;
+}
+
 /* ---------- xếp lại theo trễ / bận / giờ hiện tại ---------- */
 export const SLOT_TIME = { sang: ['08:00', '12:00'], chieu: ['13:30', '17:30'], toi: ['19:30', '22:30'] };
 export const OVERTIME_CAP = { sang: 4, chieu: 4, toi: 3 }; // trần 11h/ngày
@@ -237,6 +250,10 @@ function replan(course, { now, done = {}, busy = {}, current }) {
   const deadline = Object.fromEntries(course.subjects.map((s) => [s.id, deadlineOf(s)]));
   const fixedIds = new Set(course.subjects.flatMap((s) => s.fixedReview.map((x) => `${s.examDate}-${x[0]}`)));
   const future = (s) => slotStart(s) > now;
+  const typeOf = new Map(course.subjects.flatMap((s) => s.chunks.map((c) => [`${s.id}|${c[1]}`, c[0]])));
+  // Buổi → các hạng mục riêng cho hàng chờ; from: ID buổi trễ (null nếu là buổi tương lai).
+  const toItems = (s, from) => (splitParts(s) ?? [{ name: s.content.replace(/ \(tiếp\)$/, ''), hours: s.hours }])
+    .map((p) => [typeOf.get(`${s.subjectId}|${p.name}`) ?? s.type, p.name, p.hours, from]);
 
   // 1) Phân loại lịch hiện hành: giữ / trễ (đưa lại hàng chờ) / tương lai (đưa vào hàng chờ).
   const kept = [];
@@ -244,10 +261,18 @@ function replan(course, { now, done = {}, busy = {}, current }) {
   const items = Object.fromEntries(ids.map((id) => [id, []]));
   for (const s of current) {
     if (done[s.id] || s.movedTo || !isStudy(s) || fixedIds.has(s.id)) { if (!future(s) || done[s.id]) kept.push(s); continue; }
-    if (future(s)) { items[s.subjectId].push([s.type, s.content.replace(/ \(tiếp\)$/, ''), s.hours, null]); continue; }
+    if (future(s)) { items[s.subjectId].push(...toItems(s, null)); continue; }
     if (slotEnd(s) <= now && deadline[s.subjectId] > now.slice(0, 10)) late.push(s); else kept.push(s); // đang học, hoặc môn đã thi
   }
-  for (const s of [...late].reverse()) items[s.subjectId].unshift([s.type, s.content.replace(/ \(tiếp\)$/, ''), s.hours, s.id]);
+  for (const s of [...late].reverse()) items[s.subjectId].unshift(...toItems(s, s.id));
+  // Phần học dở nằm liền nhau thành một hạng mục; giữ riêng nếu phần sau là của một buổi trễ khác (cần movedTo).
+  for (const id of ids) {
+    items[id] = items[id].reduce((acc, x) => {
+      const prev = acc.at(-1);
+      if (prev && prev[1] === x[1] && (!x[3] || x[3] === prev[3])) prev[2] += x[2]; else acc.push(x);
+      return acc;
+    }, []);
+  }
   const dirty = late.length || current.some((s) => busy[s.id] && future(s) && !done[s.id] && s.type !== 'thi');
   if (!dirty) return { sessions: current, report };
 
