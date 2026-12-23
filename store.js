@@ -1,6 +1,8 @@
 // Cách lưu lịch đã xếp lại trong tài liệu progress/{k}: hàm thuần, app.js ghi kết quả bằng setDoc(merge).
 // plan / prevPlan là chuỗi JSON {version, sessions, report, appliedAt}; chuỗi rỗng = chưa có (dùng lịch gốc).
 
+import { splitParts } from './planner.js';
+
 function parsePlan(raw) {
   if (!raw) return null;
   try {
@@ -14,7 +16,9 @@ function parsePlan(raw) {
 export function effectiveSchedule(base, doc) {
   const p = parsePlan(doc.plan);
   if (!p) return { sessions: base.sessions, source: 'base', needsRebase: false, report: null };
-  return { sessions: p.sessions, source: 'plan', needsRebase: p.version !== base.version, report: p.report ?? null };
+  // Lịch lưu trước 23/12/2026 có nhãn giờ lồng nhau: coi như đã cũ để người dùng sắp xếp lại một lần.
+  const garbled = p.sessions.some((s) => s.subjectId && s.type !== 'thi' && !s.movedTo && !doc.done?.[s.id] && !splitParts(s));
+  return { sessions: p.sessions, source: 'plan', needsRebase: p.version !== base.version || garbled, report: p.report ?? null };
 }
 
 export const applyPlan = (doc, newPlan) => ({ plan: JSON.stringify(newPlan), prevPlan: doc.plan ?? '' });

@@ -76,7 +76,7 @@
     "title": "Giải phương trình phi tuyến",
     "steps": [
      {"h": 0.5, "do": "Khoảng phân ly nghiệm, điều kiện dừng, tốc độ hội tụ", "src": [["chuong4_giai_phuong_trinh_phi_tuyen_preview.pdf", "3-8"]]},
-     {"h": 1, "do": "Phương pháp chia đôi và dây cung", "src": [["chuong4_giai_phuong_trinh_phi_tuyen_preview.pdf", "9-20"]], "ask": "tìm cặp (nghiệm, sai số) với sai số cho trước, số bước chia đôi cần thiết.", "traps": "có đề lấy \"sai số thực tế\" là giá trị f(x) tại nghiệm xấp xỉ, có đề lấy nửa độ dài khoảng. Nhìn đáp án để biết."},
+     {"h": 1, "do": "Phương pháp chia đôi và dây cung", "src": [["chuong4_giai_phuong_trinh_phi_tuyen_preview.pdf", "9-20"]], "ask": "tìm cặp (nghiệm, sai số) với sai số cho trước, số bước chia đôi cần thiết.", "traps": "có đề lấy \"sai số thực tế\" là giá trị f(x) tại nghiệm xấp xỉ, có đề lấy nửa độ dài khoảng mới. Nhìn đáp án để biết."},
      {"h": 1, "do": "Phương pháp Newton và cát tuyến", "src": [["chuong4_giai_phuong_trinh_phi_tuyen_preview.pdf", "21-32"]], "ask": "vài bước lặp Newton từ điểm đầu cho trước, trường hợp Newton thất bại.", "traps": "Casio phải để chế độ radian khi hàm có sin, cos."},
      {"h": 0.5, "do": "Lặp đơn, so sánh các phương pháp", "src": [["chuong4_giai_phuong_trinh_phi_tuyen_preview.pdf", "33-37, 47-50"]], "ask": "phương pháp nào chắc chắn hội tụ, phương pháp nào nhanh nhất.", "traps": "lặp đơn cần |g′| nhỏ hơn 1 quanh nghiệm."}
     ],
@@ -150,7 +150,7 @@
      {"h": 1, "do": "Hồi quy tuyến tính và bậc hai bằng chế độ thống kê", "src": []},
      {"h": 0.5, "do": "Bấm giờ 10 câu trong 20 phút", "src": []}
     ],
-    "traps": "ba quy ước dừng khác nhau: theo |C − A|, theo nửa độ dài khoảng, theo |f(x)|. File hướng dẫn dùng |C − A|, đề 2022.2 dùng |f(x)|. Hàm có sin, cos phải để radian.",
+    "traps": "ba quy ước dừng khác nhau: theo |C − A|, theo nửa độ dài khoảng mới, theo |f(x)|. File hướng dẫn dùng |C − A|, đề 2022.2 dùng |f(x)|. Hàm có sin, cos phải để radian.",
     "note": "hỏi tôi dùng máy Casio nào trước, vì thứ tự phím khác nhau giữa các đời."
    },
    "Luyện Casio: tích phân số, Euler/RK3/RK4": {
@@ -180,7 +180,8 @@
      {"h": 1, "do": "Chấm bài và đối chiếu lời giải", "src": [["finalterm.pdf", ""], ["finalterm_solutions.pdf", ""]]},
      {"h": 1.5, "do": "Làm lại câu sai, thêm câu biến thể", "src": []}
     ],
-    "traps": "câu chia đôi hỏi cặp (nghiệm, sai số). Đề này lấy sai số là nửa độ dài khoảng, còn đề 2022.2 lấy giá trị f(x). Nhìn các đáp án để biết đề theo quy ước nào."
+    "traps": "câu chia đôi hỏi cặp (nghiệm, sai số). Đề này lấy sai số là nửa độ dài khoảng mới sau khi chia, còn đề 2022.2 lấy giá trị f(x). Nhìn các đáp án để biết đề theo quy ước nào.",
+    "note": "file lời giải là bản viết tay, có câu không khớp slide hoặc không khớp đáp án nào, ví dụ câu về độ phức tạp và câu hồi quy. Tự tính lại từng câu rồi mới chấm."
    },
    "Đề CK 2022.2 kíp 1 + kíp 2": {
     "title": "Đề cuối kỳ 2022.2, kíp 1 và kíp 2",
@@ -230,9 +231,9 @@
     "title": "Tổng quan học máy và tiền xử lý",
     "steps": [
      {"h": 0.5, "do": "Học máy là gì, quy trình, các loại bài toán học", "src": [["L1-introduction.pdf", "11-26"]], "ask": "thứ tự các bước khám phá tri thức, phân biệt có giám sát và không giám sát, bước Data understanding là gì."},
-     {"h": 0.5, "do": "Thiết kế hệ thống học, overfitting, regularization", "src": [["L1-introduction.pdf", "27-36"]], "ask": "định nghĩa overfitting, underfitting và cách xử lý. Đây là chủ đề ra nhiều nhất trong các đề cũ.", "traps": "underfitting là kém cả trên tập huấn luyện lẫn dữ liệu tương lai. Các lựa chọn chỉ khác nhau vài chữ."},
+     {"h": 0.5, "do": "Thiết kế hệ thống học, overfitting, regularization", "src": [["L1-introduction.pdf", "27-36"], ["L01-tong-quan.md", ""]], "ask": "định nghĩa overfitting, underfitting và cách xử lý. Đây là chủ đề ra nhiều nhất trong các đề cũ.", "traps": "underfitting là kém cả trên tập huấn luyện lẫn dữ liệu tương lai. Các lựa chọn chỉ khác nhau vài chữ."},
      {"h": 0.5, "do": "Làm sạch và tích hợp dữ liệu", "src": [["L2-preprocess.pdf", "4-15"]], "ask": "cách xử lý giá trị thiếu, chuẩn hóa là gì.", "traps": "chuẩn hóa không phải là cách xử lý giá trị thiếu."},
-     {"h": 0.5, "do": "Giảm chiều dữ liệu và ôn nhanh cả hai bài", "src": [["L2-preprocess.pdf", "17-19"]]}
+     {"h": 0.5, "do": "Giảm chiều dữ liệu và ôn nhanh cả hai bài", "src": [["L2-preprocess.pdf", "17-19"], ["L02-tien-xu-ly.md", ""]]}
     ]
    },
    "Slide L3 Hồi quy OLS/Ridge/LASSO theo tờ công thức (ghép TTKH Ch3)": {
@@ -240,7 +241,7 @@
     "steps": [
      {"h": 0.5, "do": "Hồi quy tuyến tính và OLS, tính tay với 4 điểm", "src": [["L3-linear-regression.pdf", "5-14"], ["to-cong-thuc-L3-L10.md", ""]], "link": true, "ask": "tìm hệ số và tổng bình phương lỗi nhỏ nhất.", "traps": "lỗi trong đề là tổng bình phương, không có ½ và không chia cho số điểm."},
      {"h": 0.5, "do": "Ridge, tính tay với λ cho trước", "src": [["L3-linear-regression.pdf", "15-20"]], "ask": "giá trị nhỏ nhất gồm cả đại lượng hiệu chỉnh.", "traps": "Ridge trong môn này phạt cả w₀."},
-     {"h": 0.5, "do": "LASSO, so sánh ba phương pháp", "src": [["L3-linear-regression.pdf", "21-23"]], "ask": "phương pháp nào loại bỏ được thuộc tính, ý nghĩa khi một hệ số bằng 0.", "traps": "LASSO đưa hệ số về đúng 0, Ridge chỉ làm nhỏ đi."}
+     {"h": 0.5, "do": "LASSO, so sánh ba phương pháp", "src": [["L3-linear-regression.pdf", "21-23"], ["L03-hoi-quy.md", ""]], "ask": "phương pháp nào loại bỏ được thuộc tính, ý nghĩa khi một hệ số bằng 0.", "traps": "LASSO đưa hệ số về đúng 0, Ridge chỉ làm nhỏ đi."}
     ],
     "link": {"with": "ttkh", "src": [["chuong3_duong_cong_khop.pdf", "47-51"]], "text": ["Phần chung: OLS chính là hồi quy tuyến tính theo bình phương tối thiểu của Tính toán khoa học. Chỉ dạy một lần.", "Khác nhau: Học máy viết dạng ma trận và có thêm Ridge, LASSO. Tính toán khoa học ra đường thẳng bằng hệ phương trình chuẩn, có cả hồi quy bậc hai."]}
    },
@@ -248,8 +249,8 @@
     "title": "K-means và phân cụm phân cấp",
     "steps": [
      {"h": 0.5, "do": "Thuật toán K-means, chạy tay 2 vòng", "src": [["L4-5-clustering-1-Kmeans.pdf", "7-16"]], "ask": "tính tâm cụm mới sau một vòng lặp."},
-     {"h": 0.5, "do": "Ưu, nhược điểm, ngoại lai, cách chọn tâm đầu", "src": [["L4-5-clustering-1-Kmeans.pdf", "17-25"]], "ask": "câu chọn phát biểu sai về K-means.", "traps": "K-means là học không giám sát trên dữ liệu không nhãn. Kết quả phụ thuộc cả tâm ban đầu lẫn hàm khoảng cách."},
-     {"h": 0.5, "do": "Phân cụm kết tụ, liên kết đơn, đầy đủ, trung bình", "src": [["L8-9-Clustering-vi.pdf", "4-12"]], "traps": "liên kết đơn lấy khoảng cách nhỏ nhất giữa hai cụm, liên kết đầy đủ lấy lớn nhất."}
+     {"h": 0.5, "do": "Ưu, nhược điểm, ngoại lai, cách chọn tâm đầu", "src": [["L4-5-clustering-1-Kmeans.pdf", "17-25"], ["L04-05-kmeans.md", ""]], "ask": "câu chọn phát biểu sai về K-means.", "traps": "K-means là học không giám sát trên dữ liệu không nhãn. Kết quả phụ thuộc cả tâm ban đầu lẫn hàm khoảng cách."},
+     {"h": 0.5, "do": "Phân cụm kết tụ, liên kết đơn, đầy đủ, trung bình", "src": [["L8-9-Clustering-vi.pdf", "4-12"], ["L08-09-phan-cum-phan-cap.md", ""]], "traps": "liên kết đơn lấy khoảng cách nhỏ nhất giữa hai cụm, liên kết đầy đủ lấy lớn nhất."}
     ],
     "note": "Online K-means (tr.26–30) chỉ lướt ý tưởng."
    },
@@ -257,7 +258,7 @@
     "title": "Đánh giá mô hình",
     "steps": [
      {"h": 0.5, "do": "Hold-out, phân tầng, k-fold, bootstrap, chọn tham số", "src": [["L6-model-assessment.pdf", "6-19"]], "ask": "nhược điểm của hold-out và cách lấy mẫu phân tầng khắc phục, khác nhau giữa đánh giá mô hình và lựa chọn mô hình.", "traps": "hold-out là cách đánh giá, không phải cách huấn luyện hay tiền xử lý."},
-     {"h": 1, "do": "Ma trận nhầm lẫn, Accuracy, Precision, Recall, F1", "src": [["L6-model-assessment.pdf", "20-26"]], "ask": "tính độ chính xác từ ma trận nhầm lẫn, chọn độ đo khi dữ liệu mất cân bằng.", "traps": "micro gộp số đếm rồi mới tính, macro tính từng lớp rồi lấy trung bình. Dữ liệu lệch lớp thì Accuracy dễ đánh lừa."}
+     {"h": 1, "do": "Ma trận nhầm lẫn, Accuracy, Precision, Recall, F1", "src": [["L6-model-assessment.pdf", "20-26"], ["L06-danh-gia-mo-hinh.md", ""]], "ask": "tính độ chính xác từ ma trận nhầm lẫn, chọn độ đo khi dữ liệu mất cân bằng.", "traps": "micro gộp số đếm rồi mới tính, macro tính từng lớp rồi lấy trung bình. Dữ liệu lệch lớp thì Accuracy dễ đánh lừa."}
     ]
    },
    "Bù XS: Bayes, độc lập có điều kiện, Gaussian, MLE": {
@@ -265,9 +266,9 @@
     "steps": [
      {"h": 1, "do": "Xác suất đồng thời, có điều kiện, độc lập", "src": [["L9-prob-model.pdf", "9-19"]]},
      {"h": 0.5, "do": "Độc lập có điều kiện", "src": [["L9-prob-model.pdf", "20"]], "traps": "độc lập có điều kiện không kéo theo độc lập, và ngược lại."},
-     {"h": 1, "do": "Quy tắc tổng, quy tắc nhân, định lý Bayes", "src": [["L9-prob-model.pdf", "21-23"]], "ask": "gọi đúng tên xác suất tiên nghiệm, khả năng, hậu nghiệm.", "traps": "P(A|B) khác P(B|A)."},
+     {"h": 1, "do": "Quy tắc tổng, quy tắc nhân, định lý Bayes", "src": [["L9-prob-model.pdf", "21-23"], ["L09a-xac-suat-bayes.md", ""]], "ask": "gọi đúng tên xác suất tiên nghiệm, khả năng, hậu nghiệm.", "traps": "P(A|B) khác P(B|A)."},
      {"h": 1, "do": "Phân phối chuẩn, trung bình, phương sai", "src": [["L9-prob-model.pdf", "28-29"]]},
-     {"h": 1, "do": "Ước lượng MLE cho phân phối chuẩn", "src": [["L9-prob-model.pdf", "35-38"]], "ask": "tính độ lệch chuẩn tối ưu theo MLE từ 5 số.", "traps": "chia cho n, không chia cho n−1. Nhớ lọc đúng lớp mà đề hỏi trước khi tính."},
+     {"h": 1, "do": "Ước lượng MLE cho phân phối chuẩn", "src": [["L9-prob-model.pdf", "35-38"], ["L09b-mle-map-naive-bayes.md", ""]], "ask": "tính độ lệch chuẩn tối ưu theo MLE từ 5 số.", "traps": "chia cho n, không chia cho n−1. Nhớ lọc đúng lớp mà đề hỏi trước khi tính."},
      {"h": 0.5, "do": "Bài tổng hợp Bayes và MLE", "src": []}
     ],
     "note": "đây là phần nền, dùng ví dụ đời thường như xét nghiệm, thư rác trước khi vào ký hiệu."
@@ -276,8 +277,8 @@
     "title": "MLE/MAP, Naive Bayes, GMM và EM",
     "steps": [
      {"h": 0.5, "do": "Mô hình xác suất, MLE và ví dụ Gaussian", "src": [["L9-prob-model.pdf", "24-29, 33-38"]]},
-     {"h": 1, "do": "MAP, Gaussian và Multinomial Naive Bayes", "src": [["L9-prob-model.pdf", "39-43"]]},
-     {"h": 0.5, "do": "GMM và ý tưởng EM", "src": [["L9-prob-model.pdf", "30-31, 44"], ["L9.1-pro-models-em.pdf", "5-12, 16"]]}
+     {"h": 1, "do": "MAP, Gaussian và Multinomial Naive Bayes", "src": [["L9-prob-model.pdf", "39-43"], ["L09b-mle-map-naive-bayes.md", ""]]},
+     {"h": 0.5, "do": "GMM và ý tưởng EM", "src": [["L9-prob-model.pdf", "30-31, 44"], ["L9.1-pro-models-em.pdf", "5-12, 16"], ["L09.1-em-gmm.md", ""]]}
     ],
     "ask": "định nghĩa MLE và MAP, giả thiết độc lập có điều kiện, tính độ lệch chuẩn theo MLE, phân lớp bằng Naive Bayes.",
     "traps": "MLE của σ chia cho n, không phải n−1. EM chỉ đảm bảo tới điểm dừng, không chắc tối ưu toàn cục."
@@ -286,8 +287,8 @@
     "title": "Mạng nơ-ron",
     "steps": [
      {"h": 0.5, "do": "Nơ-ron, hàm tác động, kiến trúc mạng", "src": [["L10-neural-network.pdf", "4-18"]], "ask": "phân biệt các hàm tác động, vì sao cần hàm phi tuyến.", "traps": "Sigmoid trong slide có thêm hệ số α."},
-     {"h": 0.5, "do": "Perceptron, gradient descent và SGD", "src": [["L10-neural-network.pdf", "20-28"]], "ask": "giới hạn của perceptron, vai trò của tốc độ học, khác nhau giữa cập nhật theo cả tập và theo từng ví dụ."},
-     {"h": 0.5, "do": "Lan truyền ngược và cách huấn luyện", "src": [["L10-neural-network.pdf", "29-42, 62-68"]], "ask": "ý nghĩa của tín hiệu lỗi, khởi tạo trọng số, momentum, số nơ-ron tầng ẩn. Đề cũ chưa thấy câu tính tay lan truyền ngược, nên chỉ cần hiểu các bước.", "traps": "slide viết w_ab là trọng số từ b đến a. Ví dụ trong slide không có bias."}
+     {"h": 0.5, "do": "Perceptron, gradient descent và SGD", "src": [["L10-neural-network.pdf", "20-28"], ["L10a-no-ron-perceptron.md", ""]], "ask": "giới hạn của perceptron, vai trò của tốc độ học, khác nhau giữa cập nhật theo cả tập và theo từng ví dụ."},
+     {"h": 0.5, "do": "Lan truyền ngược và cách huấn luyện", "src": [["L10-neural-network.pdf", "29-42, 62-68"], ["L10b-backprop-huan-luyen.md", ""]], "ask": "ý nghĩa của tín hiệu lỗi, khởi tạo trọng số, momentum, số nơ-ron tầng ẩn. Đề cũ chưa thấy câu tính tay lan truyền ngược, nên chỉ cần hiểu các bước.", "traps": "slide viết w_ab là trọng số từ b đến a. Ví dụ trong slide không có bias."}
     ]
    },
    "Tự học DT/RF: ID3, entropy, IG (từ KHDL L7_ML, ghép KHDL)": {
@@ -299,38 +300,38 @@
      {"h": 0.5, "do": "Thuộc tính liên tục, Gain Ratio, thiếu giá trị", "src": [["L7_ML.pdf", "56-59"]], "traps": "Information Gain thiên vị thuộc tính nhiều giá trị, Gain Ratio sửa chỗ đó."},
      {"h": 0.5, "do": "So sánh hai môn và câu hỏi kiểu Khoa học dữ liệu", "src": [], "link": true},
      {"h": 0.5, "do": "Cây hồi quy, rừng ngẫu nhiên", "src": [["L7_ML.pdf", "60-68"]], "ask": "vì sao dùng rừng thay cho một cây, cây và rừng làm được cả phân loại lẫn hồi quy.", "traps": "rừng ngẫu nhiên không cắt tỉa cây."},
-     {"h": 0.5, "do": "Làm các câu đề cũ về cây và rừng", "src": [["Học máy - cuối kì 20242.pdf", ""], ["Học máy - giữa kì 20261.pdf", ""]]}
+     {"h": 0.5, "do": "Làm các câu đề cũ về cây và rừng", "src": [["Học máy - cuối kì 20242.pdf", ""], ["Học máy - giữa kì 20261.pdf", ""], ["L08-cay-quyet-dinh-rung.md", ""]]}
     ],
     "link": {"with": "khdl", "src": [["L7_ML.pdf", "26-68"]], "text": ["Phần chung: cây quyết định, ID3 và rừng ngẫu nhiên. Chỉ dạy một lần theo slide trên.", "Khác nhau: Học máy có câu bắt tính để chọn nút gốc. Ngân hàng Khoa học dữ liệu hỏi khái niệm, như điều kiện dừng của ID3 và vai trò của Information Gain."]}
    },
    "Tự học SVM: margin, C, kernel": {
     "title": "SVM",
     "steps": [
-     {"h": 1, "do": "Siêu phẳng phân tách, lề, vector hỗ trợ", "src": [], "ask": "vector hỗ trợ nằm ở đâu trong hard-margin."},
-     {"h": 1, "do": "Bài toán hard-margin, tính lề với dữ liệu 2 chiều", "src": [], "traps": "vector hỗ trợ nằm trên đường lề dương hoặc âm, không nằm trên siêu phẳng phân tách."},
-     {"h": 1, "do": "Soft-margin, tham số C và biến ξ", "src": [], "ask": "C nào dễ gây overfitting, mẫu nào có ξ khác 0.", "traps": "C lớn thì phạt lỗi nặng nên dễ overfitting. ξ khác 0 khi mẫu lọt vào trong lề hoặc sai lớp."},
-     {"h": 0.5, "do": "Kernel: vì sao cần, các hàm hay dùng", "src": []},
-     {"h": 0.5, "do": "Làm các câu đề cũ về SVM", "src": [["Học máy - cuối kì 20242.pdf", ""]]}
+     {"h": 1, "do": "Siêu phẳng phân tách, lề, vector hỗ trợ", "src": [["L11-svm.md", ""]], "ask": "vector hỗ trợ nằm ở đâu trong hard-margin."},
+     {"h": 1, "do": "Bài toán hard-margin, tính lề với dữ liệu 2 chiều", "src": [["L11-svm.md", ""]], "traps": "vector hỗ trợ nằm trên đường lề dương hoặc âm, không nằm trên siêu phẳng phân tách."},
+     {"h": 1, "do": "Soft-margin, tham số C và biến ξ", "src": [["L11-svm.md", ""]], "ask": "C nào dễ gây overfitting, mẫu nào có ξ khác 0.", "traps": "C lớn thì phạt lỗi nặng nên dễ overfitting. ξ khác 0 khi mẫu lọt vào trong lề hoặc sai lớp."},
+     {"h": 0.5, "do": "Kernel: vì sao cần, các hàm hay dùng", "src": [["L11-svm.md", ""]]},
+     {"h": 0.5, "do": "Làm các câu đề cũ về SVM", "src": [["L11-svm.md", ""], ["Học máy - cuối kì 20242.pdf", ""]]}
     ],
-    "note": "môn này không có slide SVM. Dạy theo kiến thức chuẩn; nếu Project có file L11-svm.md thì bám file đó."
+    "note": "môn này không có slide phần này, nên bám file L11-svm.md trong thư mục Tong-hop. Project chưa có thì nhắc tôi thêm vào."
    },
    "Tự học Apriori: support, confidence, sinh tập ứng viên": {
     "title": "Apriori và luật kết hợp",
     "steps": [
-     {"h": 1, "do": "Support, confidence, tập phổ biến", "src": [], "ask": "tính support và confidence của một luật từ bảng giao dịch.", "traps": "confidence của A → B chia cho số giao dịch chứa A, đổi chiều luật là đổi kết quả."},
-     {"h": 1, "do": "Sinh tập ứng viên, tỉa, chạy tay với 5 giao dịch", "src": [], "ask": "tập 2 phần tử nào còn phổ biến sau khi lọc.", "traps": "một tập phổ biến thì mọi tập con của nó cũng phổ biến. Dùng điều này để tỉa trước khi đếm."},
-     {"h": 1, "do": "Sinh luật và làm câu đề cũ", "src": [["Học máy - cuối kì 20211.pdf", ""]], "scan": true}
+     {"h": 1, "do": "Support, confidence, tập phổ biến", "src": [["L12-apriori.md", ""]], "ask": "tính support và confidence của một luật từ bảng giao dịch.", "traps": "confidence của A → B chia cho số giao dịch chứa A, đổi chiều luật là đổi kết quả."},
+     {"h": 1, "do": "Sinh tập ứng viên, tỉa, chạy tay với 5 giao dịch", "src": [["L12-apriori.md", ""]], "ask": "tập 2 phần tử nào còn phổ biến sau khi lọc.", "traps": "một tập phổ biến thì mọi tập con của nó cũng phổ biến. Dùng điều này để tỉa trước khi đếm."},
+     {"h": 1, "do": "Sinh luật và làm câu đề cũ", "src": [["L12-apriori.md", ""], ["Học máy - cuối kì 20211.pdf", ""]], "scan": ["Học máy - cuối kì 20211.pdf"]}
     ],
-    "note": "môn này không có slide Apriori. Dạy theo kiến thức chuẩn; nếu Project có file L12-apriori.md thì bám file đó."
+    "note": "môn này không có slide phần này, nên bám file L12-apriori.md trong thư mục Tong-hop. Project chưa có thì nhắc tôi thêm vào."
    },
    "Tự học KNN": {
     "title": "KNN",
     "steps": [
-     {"h": 0.5, "do": "Ý tưởng, các hàm khoảng cách", "src": [], "ask": "tính khoảng cách Euclid, Manhattan. Thuộc tính định danh dùng khoảng cách nào.", "traps": "Hamming dùng cho thuộc tính định danh, Manhattan và Euclid cho thuộc tính số."},
-     {"h": 0.5, "do": "Chọn K, chuẩn hóa, độ phức tạp", "src": [], "ask": "K quá nhỏ và quá lớn gây hậu quả gì, vì sao phải chuẩn hóa.", "traps": "KNN không học ra mô hình, chỉ lưu dữ liệu. Vì vậy huấn luyện rất nhanh nhưng dự đoán chậm."},
-     {"h": 0.5, "do": "Làm câu đề cũ về KNN", "src": [["Học máy - cuối kì 20242.pdf", ""], ["Học máy - giữa kì 20261.pdf", ""]], "ask": "đoán nhãn với K = 3."}
+     {"h": 0.5, "do": "Ý tưởng, các hàm khoảng cách", "src": [["L07-knn.md", ""]], "ask": "tính khoảng cách Euclid, Manhattan. Thuộc tính định danh dùng khoảng cách nào.", "traps": "Hamming dùng cho thuộc tính định danh, Manhattan và Euclid cho thuộc tính số."},
+     {"h": 0.5, "do": "Chọn K, chuẩn hóa, độ phức tạp", "src": [["L07-knn.md", ""]], "ask": "K quá nhỏ và quá lớn gây hậu quả gì, vì sao phải chuẩn hóa.", "traps": "KNN không học ra mô hình, chỉ lưu dữ liệu. Vì vậy huấn luyện rất nhanh nhưng dự đoán chậm."},
+     {"h": 0.5, "do": "Làm câu đề cũ về KNN", "src": [["L07-knn.md", ""], ["Học máy - cuối kì 20242.pdf", ""], ["Học máy - giữa kì 20261.pdf", ""]], "ask": "đoán nhãn với K = 3."}
     ],
-    "note": "môn này không có slide KNN nhưng đề nào cũng hỏi. Nếu Project có file L07-knn.md thì bám file đó."
+    "note": "môn này không có slide phần này, nên bám file L07-knn.md trong thư mục Tong-hop. Project chưa có thì nhắc tôi thêm vào."
    },
    "Luyện tay: K-means 2 vòng, dendrogram, metrics micro/macro": {
     "title": "Luyện tay: K-means, dendrogram, độ đo",
@@ -411,7 +412,7 @@
      {"h": 0.5, "do": "CSRF và cách chặn", "src": [["Lec 9-Web Security.pdf", "11-15"]], "traps": "XSS chạy mã lạ trong trang của nạn nhân. CSRF lợi dụng trình duyệt tự gửi cookie."},
      {"h": 0.5, "do": "SQL injection và NoSQL injection", "src": [["Lec 9-Web Security.pdf", "16-24"]]},
      {"h": 0.5, "do": "Session, cờ của cookie, phân quyền, IDOR", "src": [["Lec 9-Web Security.pdf", "25-37"]], "traps": "HttpOnly chặn JavaScript đọc cookie, Secure chỉ gửi qua HTTPS, SameSite hạn chế gửi chéo trang."},
-     {"h": 0.5, "do": "JWT, access token và refresh token", "src": [["Lec 9-Web Security.pdf", "38-45"]], "ask": "JWT gồm những phần nào và theo thứ tự nào.", "traps": "payload của JWT chỉ được mã hóa Base64, ai cũng đọc được."},
+     {"h": 0.5, "do": "JWT, access token và refresh token", "src": [["Lec 9-Web Security.pdf", "38-45"]], "ask": "JWT gồm những phần nào và theo thứ tự nào.", "traps": "payload của JWT chỉ được đổi sang dạng Base64URL, không được bảo mật, nên ai cũng đọc được."},
      {"h": 1, "do": "HTTPS, TLS, SOP, CORS, preflight", "src": [["Lec 9-Web Security.pdf", "46-61"]], "ask": "vai trò của chứng chỉ, khi nào trình duyệt gửi preflight.", "traps": "CORS do trình duyệt áp dụng, không phải cách bảo vệ máy chủ khỏi mọi yêu cầu."}
     ],
     "note": "liên hệ từng lỗ hổng với bài tập lớn web tôi đã làm: hỏi tôi đã xử lý thế nào."
@@ -479,7 +480,7 @@
     "title": "Backend: Node, Express, Mongoose",
     "steps": [
      {"h": 0.5, "do": "Node.js, non-blocking I/O, module, npm", "src": [["Lec 8-Backend.pdf", "11-26"]], "traps": "mã JavaScript của bạn chạy trên một luồng, việc đọc ghi được giao cho libuv."},
-     {"h": 1, "do": "Express: route, middleware, MVC, biến môi trường", "src": [["Lec 8-Backend.pdf", "28-45"]], "ask": "lấy giá trị từ URL dạng ?a=1, vai trò của middleware.", "traps": "req.query cho phần sau dấu hỏi, req.params cho phần trong đường dẫn, req.body cho thân yêu cầu. Middleware phải gọi next()."},
+     {"h": 1, "do": "Express: route, middleware, MVC, biến môi trường", "src": [["Lec 8-Backend.pdf", "28-45"]], "ask": "lấy giá trị từ URL dạng ?a=1, vai trò của middleware.", "traps": "req.query cho phần sau dấu hỏi, req.params cho phần trong đường dẫn, req.body cho thân yêu cầu. Middleware phải gọi next() hoặc tự trả phản hồi, nếu không yêu cầu bị treo."},
      {"h": 0.5, "do": "MongoDB và Mongoose", "src": [["Lec 8-Backend.pdf", "48-60"]], "ask": "schema khác model ở điểm nào, hàm nào để đọc, sửa, xóa."}
     ]
    },
@@ -601,7 +602,7 @@
     "steps": [
      {"h": 1, "do": "Kiểu dữ liệu, chuỗi, val và var, điều kiện, vòng lặp", "src": [["Lesson 1 Kotlin basics.pdf", "9-41"]], "ask": "đoán kết quả in ra của đoạn Kotlin ngắn.", "traps": "chia hai số Int cho kết quả Int. val không gán lại được, nhưng nội dung danh sách mutable vẫn đổi được."},
      {"h": 0.5, "do": "List, array và null safety", "src": [["Lesson 1 Kotlin basics.pdf", "42-56"]], "ask": "khác nhau giữa ?., ?: và !!.", "traps": "!! gây NullPointerException khi giá trị là null."},
-     {"h": 1, "do": "Hàm, tham số mặc định, lambda, hàm bậc cao", "src": [["Lesson 2 Functions.pdf", "14-43"]], "traps": "hàm không khai báo kiểu trả về thì trả về Unit. filter trên list chạy ngay, trên sequence thì chạy khi cần."},
+     {"h": 1, "do": "Hàm, tham số mặc định, lambda, hàm bậc cao", "src": [["Lesson 2 Functions.pdf", "14-43"]], "traps": "hàm thân { } không khai báo kiểu thì trả về Unit, còn hàm viết gọn bằng dấu = tự suy ra kiểu, như fun f() = 5 trả về Int. filter trên list chạy ngay, trên sequence thì chạy khi cần."},
      {"h": 1, "do": "Class, constructor, kế thừa, interface", "src": [["Lesson 3 Classes and objects.pdf", "4-32"]], "traps": "class trong Kotlin mặc định là final, muốn kế thừa phải có open."},
      {"h": 0.5, "do": "Extension, data class, enum, object, companion", "src": [["Lesson 3 Classes and objects.pdf", "33-53"]], "ask": "data class tự sinh những hàm nào."}
     ],
@@ -818,7 +819,7 @@
     "title": "FIRST, FOLLOW và LL(1)",
     "steps": [
      {"h": 1, "do": "Văn phạm LL(k), tính FIRST", "src": [["IT4079-Three.pdf", "53-69, 73-77"]], "ask": "tính FIRST của từng ký hiệu và của vế phải.", "traps": "A → BC mà B sinh được ε thì phải lấy thêm FIRST(C)."},
-     {"h": 1, "do": "Tính FOLLOW", "src": [["IT4079-Three.pdf", "70-72, 78-82"]], "ask": "viết tập FOLLOW của một ký hiệu, dạng câu tự điền.", "traps": "FOLLOW của ký hiệu đầu luôn có $. FOLLOW không bao giờ chứa ε. Phải lặp tới khi không tập nào đổi."},
+     {"h": 1, "do": "Tính FOLLOW", "src": [["IT4079-Three.pdf", "70-72, 78-82"]], "ask": "viết tập FOLLOW của một ký hiệu, dạng câu tự điền.", "traps": "FOLLOW của ký hiệu đầu luôn có dấu kết thúc xâu: slide ghi #, đề ghi $. FOLLOW không bao giờ chứa ε. Phải lặp tới khi không tập nào đổi."},
      {"h": 0.5, "do": "Điều kiện LL(1), khử đệ quy trái", "src": [["IT4079-Three.pdf", "83-89"]], "ask": "văn phạm này có phải LL(1) không, vì sao.", "traps": "khử đệ quy trái là đổi thành đệ quy phải và có thêm ký hiệu không kết thúc mới."},
      {"h": 1, "do": "Lập bảng phân tích và phân tích một xâu", "src": [["IT4079-Three.pdf", "94-104"]], "ask": "giá trị một ô M[A, a] của bảng.", "traps": "sản xuất A → ε điền vào các cột thuộc FOLLOW(A)."},
      {"h": 0.5, "do": "Đệ quy trên xuống cho PL/0", "src": [["IT4079-Three.pdf", "105-113, 117-126"]], "ask": "kỹ thuật để lệnh if phân tích được bằng đệ quy trên xuống (nhân tử trái)."}
@@ -903,7 +904,7 @@
      {"h": 1, "do": "Hỏi nhanh khái niệm: các pha, Chomsky, thuộc tính, tối ưu mã", "src": []},
      {"h": 0.5, "do": "Đọc lại sổ lỗi", "src": []}
     ],
-    "traps": "FOLLOW của ký hiệu đầu có $, FOLLOW không chứa ε. Biến đầu tiên có địa chỉ tương đối 4."
+    "traps": "FOLLOW của ký hiệu đầu có dấu kết thúc xâu (slide ghi #, đề ghi $), FOLLOW không chứa ε. Biến đầu tiên có địa chỉ tương đối 4."
    }
   }
  }

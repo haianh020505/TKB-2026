@@ -1,6 +1,6 @@
 // Ghép prompt cho AI dạy một buổi học. Hàm thuần: kiến thức lấy từ prompts.json (khóa là tên hạng mục trong
 // course.json), phần của ngày và buổi tính từ lịch đang theo, nên xếp lại lịch thì prompt đổi theo.
-import { splitParts } from './planner.js';
+import { splitParts, slotStart } from './planner.js';
 
 const SLOT = { sang: 'sáng', chieu: 'chiều', toi: 'tối' };
 const EPS = 1e-6;
@@ -25,36 +25,61 @@ function examLine(subj, session) {
 const stripLabels = (content) => uniq(content.split('; ').map((p) => p.replace(/ \(\d+(\.\d+)?h\)/g, '').replace(/ \(tiếp\)/g, '')));
 const source = (st) => (st.src ?? []).map(([f, p]) => (p ? `${f} tr.${p.replace(/-/g, '–').replace(/,\s*/g, ', ')}` : f)).join('; ');
 
-// Một hạng mục trong một buổi: các bước rơi vào khoảng [from, to] giờ của hạng mục đó tính trên cả lịch.
+// Chia các bước của một hạng mục cho mọi buổi có hạng mục đó, theo thứ tự lịch.
+// Buổi đã qua lấy bước theo tỉ lệ của lịch gốc; phần còn lại co giãn cho vừa số giờ còn lại (lịch có thể bị cắt giờ).
+// Buổi đã dời trả bước của nó về đầu hàng, tính từ lúc nội dung được học lại (movedTo).
+function allocate(name, session, steps, ctx) {
+  const hoursOf = (s) => (splitParts(s) ?? []).filter((p) => p.name === name).reduce((a, p) => a + p.hours, 0);
+  const inItem = (s) => s.subjectId === session.subjectId && s.type !== 'thi';
+  const total = steps.reduce((a, st) => a + st.h, 0);
+  const planned = ctx.base.filter(inItem).reduce((a, s) => a + hoursOf(s), 0);
+  const pastScale = planned ? total / planned : 1;
+  const past = (s) => !!s.movedTo || !!ctx.done[s.id] || slotStart(s) <= ctx.now;
+  const list = [...ctx.sessions.filter((s) => inItem(s) && s.id !== session.id), session]
+    .map((s) => ({ s, h: hoursOf(s) })).filter((x) => x.h > 0).sort((a, b) => order(a.s).localeCompare(order(b.s)));
+  let queue = steps.map((st, i) => ({ i, h: st.h }));
+  let returned = [];
+  const size = (xs) => xs.reduce((a, x) => a + x.h, 0);
+  const got = new Map();
+  list.forEach(({ s, h }, k) => {
+    const back = returned.filter((r) => r.at <= order(s));
+    returned = returned.filter((r) => r.at > order(s));
+    queue = [...back.flatMap((r) => r.parts), ...queue];
+    const left = list.slice(k).filter((x) => !past(x.s)).reduce((a, x) => a + x.h, 0);
+    let need = h * (past(s) ? pastScale : (size(queue) + size(returned.flatMap((r) => r.parts))) / left);
+    const parts = [];
+    while (need > EPS && queue.length) {
+      const take = Math.min(need, queue[0].h);
+      parts.push({ i: queue[0].i, h: take });
+      need -= take;
+      if (take >= queue[0].h - EPS) queue.shift(); else queue[0] = { ...queue[0], h: queue[0].h - take };
+    }
+    if (s.movedTo) returned.push({ at: order({ date: s.movedTo.slice(0, 10), slot: s.movedTo.slice(11) }), parts: parts.map((x) => ({ ...x })) });
+    else got.set(s.id, { s, parts });
+  });
+  return got;
+}
+
+// Một hạng mục trong một buổi: bước nào học ở đây, bước nào còn thiếu từ trước, bước nào để sau.
 function locate(part, session, ctx) {
   const item = ctx.data.items?.[session.subjectId]?.[part.name] ?? {};
   const type = ctx.types.get(`${session.subjectId}|${part.name}`) ?? session.type;
-  const base = { item, type, title: item.title ?? part.name, hours: part.hours, steps: [], before: [], after: [], continued: false };
   const all = item.steps ?? [];
-  if (part.hours === null) return { ...base, steps: all.map((st) => ({ ...st })) };
-  const spans = ctx.sessions
-    .filter((s) => s.subjectId === session.subjectId && !s.movedTo && s.type !== 'thi')
-    .map((s) => ({ s, h: (splitParts(s) ?? []).filter((p) => p.name === part.name).reduce((a, p) => a + p.hours, 0) }))
-    .filter((x) => x.h > 0);
-  const prior = spans.filter((x) => x.s.id !== session.id && order(x.s) < order(session));
-  const seen = prior.reduce((a, x) => a + x.h, 0);
-  const total = Math.max(spans.reduce((a, x) => a + x.h, 0), seen + part.hours);
-  const k = all.reduce((a, st) => a + st.h, 0) / total; // lịch cắt hoặc cộng giờ → các bước co giãn cùng tỉ lệ
-  const within = (from, to) => {
-    let t = 0;
-    return all.flatMap((st) => {
-      const [a, b] = [t, (t += st.h)];
-      const h = (Math.min(b, to * k) - Math.max(a, from * k)) / k;
-      return h >= 0.08 ? [{ ...st, min: h, begun: a < from * k - EPS, unfinished: b > to * k + EPS }] : [];
-    });
-  };
-  const steps = within(seen, seen + part.hours);
-  let t = 0;
-  const missed = prior.flatMap(({ s, h }) => { const r = [t, (t += h)]; return ctx.lateIds.has(s.id) ? within(...r) : []; });
+  const base = { item, type, title: item.title ?? part.name, hours: part.hours, steps: all.map((st) => ({ ...st })), before: [], after: [], continued: false };
+  if (part.hours === null) return base;
+  const spans = [...allocate(part.name, session, all, ctx).values()];
+  const here = spans.findIndex((x) => x.s.id === session.id);
+  const has = (xs, i) => xs.some((x) => x.parts.some((p) => p.i === i && p.h >= 0.08));
+  const [earlier, later] = [spans.slice(0, here), spans.slice(here + 1)];
+  const mine = spans[here].parts;
+  const scale = part.hours / (mine.reduce((a, p) => a + p.h, 0) || part.hours);
+  const min = (i) => mine.filter((p) => p.i === i).reduce((a, p) => a + p.h, 0) * scale;
+  const steps = all.flatMap((st, i) => (min(i) >= 0.08 ? [{ ...st, min: min(i), begun: has(earlier, i), unfinished: has(later, i) }] : []));
+  const pick = (test) => all.filter((st, i) => test(i) && min(i) < 0.08).map((st) => st.do);
   return {
-    ...base, steps, continued: seen > EPS,
-    before: uniq(missed.map((st) => st.do)).filter((d) => !steps.some((st) => st.do === d)),
-    after: within(seen + part.hours, total).map((st) => st.do).filter((d) => !steps.some((st) => st.do === d)),
+    ...base, steps, continued: earlier.length > 0,
+    before: pick((i) => has(earlier.filter((x) => ctx.lateIds.has(x.s.id)), i)),
+    after: pick((i) => has(later, i)),
   };
 }
 const order = (s) => `${s.date}${{ sang: 0, chieu: 1, toi: 2 }[s.slot]}`;
@@ -73,7 +98,8 @@ function renderPart(p, i) {
     const src = source(st);
     out.push(`   - ${st.do}${st.min ? ` (${dur(st.min)}${tag})` : ''}${src ? `: ${src}` : ''}`);
   }
-  if (!p.steps.length) out.push('   - Tự tìm đúng phần này trong slide của môn, nói cho tôi biết bạn dùng file và trang nào.');
+  if (!p.steps.length && p.item.steps) out.push('   - Ôn lại cả phần này, ưu tiên chỗ tôi còn yếu.');
+  else if (!p.steps.length) out.push('   - Tự tìm đúng phần này trong slide của môn, nói cho tôi biết bạn dùng file và trang nào.');
   if (p.before.length) out.push(`   Phần trước tôi chưa học: ${p.before.join('; ')}. Dạy nhanh phần này trước, vẫn giữ tổng thời gian.`);
   if (p.item.note) out.push(`   Lưu ý: ${p.item.note}`);
   if (p.after.length) out.push(`   Để buổi sau, đừng dạy trước: ${p.after.join('; ')}.`);
@@ -86,6 +112,8 @@ function renderPart(p, i) {
 }
 
 /* ---------- cách dạy theo loại buổi ---------- */
+// Buổi gộp nhiều loại: có phần mới thì phải dạy, chỉ khi toàn là đề mới theo cách luyện đề.
+const kindOf = (parts) => (parts.every((p) => p.type === 'luyen-de') ? 'luyen-de' : parts.some((p) => p.type === 'hoc-moi') ? 'hoc-moi' : 'on');
 const NO_LEAK = 'Không đưa đáp án hay gợi ý trước khi tôi nộp bài. Khi tôi nộp mới chấm.';
 const READ = 'Đọc đúng file và trang đã ghi. Phần nào ngoài slide thì ghi [ngoài slide]. Không đọc được file thì báo, đừng đoán.';
 function method(type, parts, style) {
@@ -108,6 +136,7 @@ function method(type, parts, style) {
       : 'Nếu phiếu ở trên có lỗi sai, hỏi lại tôi 2 câu về lỗi đó trước khi học phần mới.',
     'Mỗi lần dạy một ý: nói ý chính, cho ví dụ nhỏ, đưa tôi một câu tự làm, chờ tôi trả lời rồi mới chấm.',
   ];
+  if (type === 'hoc-moi' && parts.some((p) => p.type === 'on')) lines.push('Riêng phần luyện tập: đưa bài cho tôi làm trước, chỉ giảng lại chỗ tôi sai.');
   if (parts.some((p) => p.type === 'luyen-de')) lines.push(`Riêng phần đề: ${NO_LEAK}`);
   if (parts.some((p) => p.hours === null)) lines.push('Lịch không ghi rõ buổi này học phần nào: hỏi tôi đã học tới đâu, rồi bắt đầu từ đó.');
   return ['CÁCH DẠY', [...lines, ...style, READ, 'Đi theo số phút từng mục, bớt đều mỗi mục để còn khoảng 15 phút cho phần kết thúc. Tôi hiểu nhanh thì tăng độ khó, không mở thêm chủ đề.']];
@@ -122,11 +151,11 @@ function links(parts, session, ctx) {
   });
 }
 
-// Hỏi lại cuối ngày: chỉ ở buổi học cuối, bỏ buổi cùng môn và môn đã thi xong hoặc thi trong ngày.
+// Hỏi lại cuối ngày: chỉ ở buổi học cuối, bỏ buổi trễ, buổi cùng môn và môn đã thi xong hoặc thi trong ngày.
 function recap(session, ctx) {
   const day = ctx.sessions.filter((s) => s.date === session.date && s.subjectId && s.type !== 'thi' && !s.movedTo);
   if (day.some((s) => order(s) > order(session))) return [];
-  return day.filter((s) => s.id !== session.id && s.subjectId !== session.subjectId && ctx.subj.get(s.subjectId).examDate > session.date).map((s) => {
+  return day.filter((s) => s.id !== session.id && !ctx.lateIds.has(s.id) && s.subjectId !== session.subjectId && ctx.subj.get(s.subjectId).examDate > session.date).map((s) => {
     const titles = merged(partsOf(s)).map((p) => ctx.data.items?.[s.subjectId]?.[p.name]?.title ?? p.name);
     return `- ${ctx.subj.get(s.subjectId).name}: ${titles.join('; ')}`;
   });
@@ -142,14 +171,15 @@ function lesson(session, ctx, { at = session, intro, extra = [] } = {}) {
   const subj = ctx.subj.get(session.subjectId);
   const info = ctx.data.subjects?.[session.subjectId] ?? {};
   const parts = merged(partsOf(session)).map((p) => locate(p, session, ctx));
+  const kind = kindOf(parts);
   const joined = links(parts, at, ctx);
   const files = uniq(joined.flatMap((l) => l.files));
   const scan = uniq(parts.flatMap((p) => p.steps.flatMap((st) => (st.scan === true ? st.src.map(([f]) => f) : st.scan ?? []))));
-  const [how, rules] = method(session.type, parts, info.style ?? []);
+  const [how, rules] = method(kind, parts, info.style ?? []);
   const examDay = subj.examDate === at.date;
   const quiz = info.quiz ?? '5 câu kiểu đề thi';
   const text = [
-    `Bạn là gia sư môn ${subj.name} (${subj.code}). ${intro ?? `Hãy ${session.type === 'hoc-moi' ? 'dạy tôi' : session.type === 'on' ? 'ôn cùng tôi' : 'luyện đề cùng tôi'} buổi ${SLOT[session.slot]} ${ddmm(session.date)}, dài ${dur(session.hours)}.`}`,
+    `Bạn là gia sư môn ${subj.name} (${subj.code}). ${intro ?? `Hãy ${kind === 'hoc-moi' ? 'dạy tôi' : kind === 'on' ? 'ôn cùng tôi' : 'luyện đề cùng tôi'} buổi ${SLOT[session.slot]} ${ddmm(session.date)}, dài ${dur(session.hours)}.`}`,
     [examLine(subj, at), info.exam].filter(Boolean).join(' '),
     ...uniq(joined.filter((l) => l.live).map((l) => `Buổi này ghép với môn ${l.other.name}, thi ngày ${ddmm(l.other.examDate)}${l.other.confirmed ? '' : ' (dự kiến)'}.`)),
     PASTE,
@@ -167,7 +197,7 @@ function lesson(session, ctx, { at = session, intro, extra = [] } = {}) {
   if (back.length) text.push(block('10 PHÚT CUỐI NGÀY', ['Hỏi lại tôi 1–2 câu cho mỗi buổi trước trong hôm nay:', ...back]));
   text.push(block('KẾT THÚC', [examDay
     ? 'Dừng trước giờ thi ít nhất 1 giờ, không mở kiến thức mới. In cho tôi 1 trang nhớ nhanh: công thức hoặc ý chính, và các lỗi tôi hay sai.'
-    : session.type === 'luyen-de'
+    : kind === 'luyen-de'
       ? `Xếp lỗi sai theo chương và nói rõ nên ôn gì trước. Sau đó ${SLIP}: điểm ước tính, các lỗi sai, chỗ còn yếu, buổi sau bắt đầu từ đâu.`
       : `Cho tôi ${quiz} về nội dung hôm nay, chấm từng câu. Sau đó ${SLIP}: đã học gì, tôi sai gì, chỗ nào còn yếu, buổi sau bắt đầu từ đâu.`]));
   return { text: text.filter(Boolean).join('\n'), scan, attach: files };
@@ -207,10 +237,11 @@ function spare(session, ctx) {
   ].join('\n') };
 }
 
-// late: các buổi trễ (app.js tính theo giờ máy). Trả {text, scan: đề phải gửi ảnh, attach: file của môn kia}.
-export function buildPrompt({ session, sessions, course, data, late = [] }) {
+// base: lịch gốc; now/done: giờ máy và các buổi đã tick; late: các buổi trễ.
+// Trả {text, scan: đề phải gửi ảnh, attach: file của môn kia}.
+export function buildPrompt({ session, sessions, base = sessions, course, data, now = '', done = {}, late = [] }) {
   const ctx = {
-    sessions, data, late, lateIds: new Set(late.map((s) => s.id)),
+    sessions, base, data, now, done, late, lateIds: new Set(late.map((s) => s.id)),
     subj: new Map(course.subjects.map((s) => [s.id, s])),
     types: new Map(course.subjects.flatMap((s) => [...s.chunks.map((c) => [`${s.id}|${c[1]}`, c[0]]), ...s.fixedReview.map((c) => [`${s.id}|${c[2]}`, c[1]])])),
   };

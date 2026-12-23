@@ -177,7 +177,7 @@ function pending(now) {
   const msgs = [];
   if (late) msgs.push(`Bạn trễ ${late} buổi. Sắp xếp lại lịch?`);
   if (busyLeft) msgs.push(`Có ${busyLeft} buổi bận chưa xếp lại.`);
-  if (state.eff.needsRebase) msgs.push('Lịch gốc đã cập nhật. Sắp xếp lại theo lịch mới?');
+  if (state.eff.needsRebase) msgs.push('Lịch đang lưu đã cũ. Sắp xếp lại để cập nhật?');
   return { late, msgs };
 }
 const nudge = (now) => {
@@ -343,7 +343,7 @@ function openPrompt(id) {
   const { sessions } = state.eff;
   const session = sessions.find((s) => s.id === id);
   const now = nowStr();
-  const p = buildPrompt({ session, sessions, course: state.course, data: state.prompts, late: sessions.filter((s) => isLate(s, done(), now)) });
+  const p = buildPrompt({ session, sessions, course: state.course, data: state.prompts, base: state.base.sessions, now, done: done(), late: sessions.filter((s) => isLate(s, done(), now)) });
   const files = (title, xs) => (xs.length ? `<h3>${title}</h3><ul class="plist">${xs.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '');
   showDialog('Prompt AI', `<h2>Prompt AI, ${shortSlot(id)}</h2>
     <p class="muted">Dán phiếu cuối buổi trước vào ô bên dưới nếu có, sao chép rồi gửi cho AI trong Project của môn.</p>
@@ -361,6 +361,7 @@ async function copyPrompt(btn) {
     btn.textContent = 'Đã sao chép';
     status.textContent = '';
   } catch { // trình duyệt chặn: bôi đen sẵn để người dùng tự sao chép
+    btn.textContent = 'Sao chép';
     box.focus();
     box.select();
     status.textContent = 'Trình duyệt chặn sao chép. Chữ đã được bôi đen, nhấn Ctrl+C (trên điện thoại chọn Sao chép).';

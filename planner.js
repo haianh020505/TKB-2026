@@ -402,7 +402,15 @@ function replan(course, { now, done = {}, busy = {}, current }) {
   }
   const lateOut = late.map((s) => (movedTo[s.id] ? { ...s, movedTo: movedTo[s.id] } : s));
   for (const s of late) if (movedTo[s.id]) report.moved.push({ fromId: s.id, toId: movedTo[s.id], subjectId: s.subjectId });
-  const sessions = [...kept, ...lateOut, ...out].sort(order);
+  // Buổi đã dời từ lần xếp trước mà nơi học lại vừa bị xếp lại: trỏ sang buổi mới có nội dung đó.
+  const names = (s) => (splitParts(s) ?? []).map((p) => p.name);
+  const keptOut = kept.map((s) => {
+    if (!s.movedTo || keptIds.has(s.movedTo)) return s;
+    const mine = names(s);
+    const to = [...lateOut, ...out].sort(order).find((x) => x.subjectId === s.subjectId && x.type !== 'thi' && names(x).some((n) => mine.includes(n)));
+    return to ? { ...s, movedTo: to.id } : s;
+  });
+  const sessions = [...keptOut, ...lateOut, ...out].sort(order);
   const perDay = {};
   for (const s of sessions) if (!s.movedTo) perDay[s.date] = (perDay[s.date] ?? 0) + s.hours;
   report.overtimeDays = Object.entries(perDay).filter(([, h]) => h > 9 + EPS).map(([date, hours]) => ({ date, hours }));
