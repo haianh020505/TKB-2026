@@ -1,0 +1,100 @@
+{
+ "subjects": {
+  "ttkh": {
+   "exam": "Đề 60 phút: trắc nghiệm và 2 câu tự luận (tối ưu không ràng buộc, quy hoạch tuyến tính). Không tài liệu, được dùng máy tính cầm tay.",
+   "style": ["Giải tay từng bước, không nhảy bước. Toán nền nào dùng tới thì nhắc lại từ đầu bằng ví dụ số.", "Mỗi dạng tính, chỉ tôi cách bấm Casio nhanh và cách kiểm tra lại kết quả.", "Dạng tự luận: viết mẫu một lời giải trình bày đủ điểm, rồi chấm bài tôi viết theo từng bước."]
+  },
+  "hoc-may": {
+   "exam": "Đề trắc nghiệm, có câu nhiều đáp án và câu tính.",
+   "style": ["Xác suất và đạo hàm giảng từ đầu, đừng coi là tôi đã biết. Công thức nào cũng nói rõ từng ký hiệu và tính thử bằng số nhỏ.", "Câu trắc nghiệm bám sát câu chữ định nghĩa trong slide. Tôi trả lời xong, giải thích vì sao từng đáp án sai."]
+  },
+  "web": {
+   "exam": "Đề trắc nghiệm trên máy, có câu nhiều đáp án.",
+   "style": ["Với code, cho tôi đoạn ngắn và bắt tôi đoán kết quả trước, rồi mới giải thích.", "Ra nhiều câu chọn nhiều đáp án. Tôi phải nói được vì sao từng ý đúng hoặc sai.", "Tôi đã quen React, Tailwind và JavaScript cơ bản: phần nào quen thì lướt nhanh, dành giờ cho chỗ dễ bẫy."]
+  },
+  "khdl": {
+   "exam": "Đề trắc nghiệm, có câu nhiều đáp án, bám ngân hàng câu hỏi.",
+   "style": ["Lướt nhanh: mỗi trang chỉ giữ định nghĩa, danh sách và chỗ dễ nhầm. Đừng giảng dài.", "Cứ xong một phần thì hỏi 3–4 câu theo kiểu ngân hàng câu hỏi, gồm cả câu chọn nhiều đáp án.", "Đáp án ngân hàng có chỗ gây tranh cãi: nêu đáp án của ngân hàng và lý do ngược lại, đừng tự sửa."]
+  },
+  "android": {
+   "exam": "Đề trắc nghiệm trên máy, có câu nhiều đáp án và câu điền từ khóa phân biệt chữ hoa, chữ thường.",
+   "style": ["So sánh với React khi có khái niệm tương đương, và nói rõ chỗ khác.", "Slide năm nay dạy Jetpack Compose, đề cũ hỏi Views/XML. Học theo slide, rồi nói phần tương ứng bên Views nếu có.", "Bắt tôi gõ lại chính xác tên hàm, lớp, thuộc tính. Sai một chữ hoa cũng tính là sai."]
+  },
+  "ktct": {
+   "exam": "Đề tự luận 60 phút, không tài liệu: 2 câu lý thuyết và 1 bài tập.",
+   "quiz": "1 câu tự luận ngắn và 3 câu hỏi nhanh",
+   "style": ["Bám đúng gạch đầu dòng và từ khóa trong file hệ thống nội dung ôn tập. Không tự thêm ý chính trị ngoài tài liệu.", "Mỗi câu lý thuyết: giải thích bằng ví dụ đời thường, rút thành dàn ý từ khóa, rồi che đi bắt tôi nhắc lại.", "Bài tập trình bày đúng format lời giải mẫu, ghi đủ khái niệm mà đề yêu cầu."]
+  },
+  "ppd": {
+   "exam": "Đề cũ là trắc nghiệm có câu tự điền. Đề cương ghi tự luận, nên tôi cần viết được cả lời giải.",
+   "style": ["Thuật toán thì chạy tay từng bước: bạn làm mẫu một bước, tôi làm bước tiếp, bạn soát rồi mới đi tiếp.", "Luôn thử cả văn phạm có ε và trường hợp đặc biệt, vì đây là chỗ hay sai.", "Tự kiểm tra lại từng tập hợp và từng ô bảng trước khi nói tôi đúng hay sai."]
+  }
+ },
+ "items": {
+  "ttkh": {
+   "Ch3 Đường cong khớp: nội suy Lagrange/Vandermonde, spline, hồi quy (ghép Học máy L3)": {
+    "title": "Đường cong khớp",
+    "steps": [
+     {"h": 0.5, "do": "Bài toán nội suy, hệ Vandermonde", "src": [["chuong3_duong_cong_khop.pdf", "3-16"]], "ask": "tìm đường thẳng hoặc parabol đi qua 2–3 điểm.", "traps": "câu trắc nghiệm có thể thay ngược các điểm vào đáp án để loại nhanh."},
+     {"h": 1, "do": "Nội suy Lagrange, sai số, hiện tượng Runge", "src": [["chuong3_duong_cong_khop.pdf", "17-27"]], "ask": "công thức đa thức cơ sở Lagrange, độ phức tạp O(n²)."},
+     {"h": 0.5, "do": "Spline tuyến tính và bậc ba", "src": [["chuong3_duong_cong_khop.pdf", "28-43"]]},
+     {"h": 1, "do": "Hồi quy tuyến tính, bậc hai, tuyến tính hóa", "src": [["chuong3_duong_cong_khop.pdf", "47-60"]], "link": true, "ask": "đường hồi quy tuyến tính, bộ (a, b, c) của hồi quy bậc hai. Đây là phần ra nhiều nhất của chương.", "traps": "nội suy đi qua mọi điểm, hồi quy thì không."}
+    ],
+    "link": {"with": "hoc-may", "src": [["L3-linear-regression.pdf", "11-13"]], "text": ["Phần chung: hồi quy tuyến tính theo bình phương tối thiểu ở đây chính là OLS của Học máy. Chỉ dạy một lần.", "Khác nhau: Tính toán khoa học giải hệ phương trình chuẩn bằng tổng Sx, Sxx để ra đường thẳng. Học máy viết dạng ma trận, gọi tổng bình phương lỗi là RSS và nối tiếp sang Ridge, LASSO."]}
+   },
+   "Đề mock finalterm 2026 (bấm giờ 60') + đối chiếu solutions": {
+    "title": "Đề ôn cuối kỳ 01/2026",
+    "steps": [
+     {"h": 1, "do": "Làm đề bấm giờ 60 phút", "src": [["finalterm.pdf", ""]]},
+     {"h": 1, "do": "Chấm bài và đối chiếu lời giải", "src": [["finalterm.pdf", ""], ["finalterm_solutions.pdf", ""]]},
+     {"h": 1.5, "do": "Làm lại câu sai, thêm câu biến thể", "src": []}
+    ],
+    "traps": "câu chia đôi hỏi cặp (nghiệm, sai số). Đề này lấy sai số là nửa độ dài khoảng, còn đề 2022.2 lấy giá trị f(x). Nhìn các đáp án để biết đề theo quy ước nào."
+   },
+   "Đề CK 2022.2 kíp 1 + kíp 2": {
+    "title": "Đề cuối kỳ 2022.2, kíp 1 và kíp 2",
+    "steps": [
+     {"h": 1, "do": "Làm đề kíp 1 bấm giờ 60 phút", "src": [["TTKH_CK kip 1.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Chấm và chữa kíp 1", "src": [["TTKH_CK kip 1.pdf", ""]], "scan": true},
+     {"h": 1, "do": "Làm đề kíp 2 bấm giờ 60 phút", "src": [["TTKH_CK kip 2.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Chấm và chữa kíp 2", "src": [["TTKH_CK kip 2.pdf", ""]], "scan": true},
+     {"h": 0.5, "do": "Làm lại câu sai của cả hai kíp", "src": []}
+    ],
+    "traps": "đề này có câu Matlab, đề ôn 2026 thì không. Đừng dành nhiều thời gian cho phần đó."
+   }
+  },
+  "hoc-may": {
+   "Slide L9 MLE/MAP, Naive Bayes, GMM + L9.1 EM": {
+    "title": "MLE/MAP, Naive Bayes, GMM và EM",
+    "steps": [
+     {"h": 0.5, "do": "Mô hình xác suất, MLE và ví dụ Gaussian", "src": [["L9-prob-model.pdf", "24-29, 33-38"]]},
+     {"h": 1, "do": "MAP, Gaussian và Multinomial Naive Bayes", "src": [["L9-prob-model.pdf", "39-43"]]},
+     {"h": 0.5, "do": "GMM và ý tưởng EM", "src": [["L9-prob-model.pdf", "30-31, 44"], ["L9.1-pro-models-em.pdf", "5-12, 16"]]}
+    ],
+    "ask": "định nghĩa MLE và MAP, giả thiết độc lập có điều kiện, tính độ lệch chuẩn theo MLE, phân lớp bằng Naive Bayes.",
+    "traps": "MLE của σ chia cho n, không phải n−1. EM chỉ đảm bảo tới điểm dừng, không chắc tối ưu toàn cục."
+   },
+   "Slide L10 ANN: perceptron, GD/SGD, backprop (tờ công thức)": {
+    "title": "Mạng nơ-ron",
+    "steps": [
+     {"h": 0.5, "do": "Nơ-ron, hàm tác động, kiến trúc mạng", "src": [["L10-neural-network.pdf", "4-18"]], "ask": "phân biệt các hàm tác động, vì sao cần hàm phi tuyến.", "traps": "Sigmoid trong slide có thêm hệ số α."},
+     {"h": 0.5, "do": "Perceptron, gradient descent và SGD", "src": [["L10-neural-network.pdf", "20-28"]], "ask": "giới hạn của perceptron, vai trò của tốc độ học, khác nhau giữa cập nhật theo cả tập và theo từng ví dụ."},
+     {"h": 0.5, "do": "Lan truyền ngược và cách huấn luyện", "src": [["L10-neural-network.pdf", "29-42, 62-68"]], "ask": "ý nghĩa của tín hiệu lỗi, khởi tạo trọng số, momentum, số nơ-ron tầng ẩn. Đề cũ chưa thấy câu tính tay lan truyền ngược, nên chỉ cần hiểu các bước.", "traps": "slide viết w_ab là trọng số từ b đến a. Ví dụ trong slide không có bias."}
+    ]
+   },
+   "Tự học DT/RF: ID3, entropy, IG (từ KHDL L7_ML, ghép KHDL)": {
+    "title": "Cây quyết định và rừng ngẫu nhiên",
+    "steps": [
+     {"h": 0.5, "do": "Cấu trúc cây, đọc cây thành luật", "src": [["L7_ML.pdf", "26-32"]]},
+     {"h": 1, "do": "Entropy, Information Gain, chạy tay ID3", "src": [["L7_ML.pdf", "33-43"]], "ask": "tính entropy và Information Gain, chọn thuộc tính cho nút gốc, khi nào ID3 dừng.", "traps": "ID3 tìm kiếm tham lam nên không chắc ra cây tối ưu."},
+     {"h": 0.5, "do": "Overfitting và cắt tỉa cây", "src": [["L7_ML.pdf", "44-55"]], "ask": "dấu hiệu overfitting và hai cách tránh: dừng sớm, cắt tỉa."},
+     {"h": 0.5, "do": "Thuộc tính liên tục, Gain Ratio, thiếu giá trị", "src": [["L7_ML.pdf", "56-59"]], "traps": "Information Gain thiên vị thuộc tính nhiều giá trị, Gain Ratio sửa chỗ đó."},
+     {"h": 0.5, "do": "So sánh hai môn và câu hỏi kiểu Khoa học dữ liệu", "src": [], "link": true},
+     {"h": 0.5, "do": "Cây hồi quy, rừng ngẫu nhiên", "src": [["L7_ML.pdf", "60-68"]], "ask": "vì sao dùng rừng thay cho một cây, cây và rừng làm được cả phân loại lẫn hồi quy.", "traps": "rừng ngẫu nhiên không cắt tỉa cây."},
+     {"h": 0.5, "do": "Làm các câu đề cũ về cây và rừng", "src": [["Học máy - cuối kì 20242.pdf", ""], ["Học máy - giữa kì 20261.pdf", ""]]}
+    ],
+    "link": {"with": "khdl", "src": [["L7_ML.pdf", "26-68"]], "text": ["Phần chung: cây quyết định, ID3 và rừng ngẫu nhiên. Chỉ dạy một lần theo slide trên.", "Khác nhau: Học máy có câu bắt tính để chọn nút gốc. Ngân hàng Khoa học dữ liệu hỏi khái niệm, như điều kiện dừng của ID3 và vai trò của Information Gain."]}
+   }
+  }
+ }
+}
