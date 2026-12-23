@@ -7,7 +7,6 @@ const EPS = 1e-6;
 const ddmm = (d) => `${d.slice(8)}/${d.slice(5, 7)}`;
 const daysTo = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const uniq = (xs) => [...new Set(xs)];
-const lower = (s) => (/^\p{Lu}\p{Ll}/u.test(s) ? s[0].toLowerCase() + s.slice(1) : s); // giữ nguyên "ID3", "KNN"
 
 function dur(h) {
   const m = Math.max(5, Math.round((h * 60) / 5) * 5);
@@ -76,11 +75,12 @@ function renderPart(p, i) {
   }
   if (!p.steps.length) out.push('   - Tự tìm đúng phần này trong slide của môn, nói cho tôi biết bạn dùng file và trang nào.');
   if (p.before.length) out.push(`   Phần trước tôi chưa học: ${p.before.join('; ')}. Dạy nhanh phần này trước, vẫn giữ tổng thời gian.`);
-  if (p.after.length) out.push(`   Để buổi sau, đừng dạy trước: ${p.after.map(lower).join('; ')}.`);
+  if (p.item.note) out.push(`   Lưu ý: ${p.item.note}`);
+  if (p.after.length) out.push(`   Để buổi sau, đừng dạy trước: ${p.after.join('; ')}.`);
   // ask/traps ghi ở hạng mục (dùng mọi buổi) hoặc ở bước (chỉ buổi có bước đó).
   for (const [label, key] of [['Hay thi', 'ask'], ['Bẫy', 'traps']]) {
     const notes = [p.item[key], ...p.steps.map((st) => st[key])].filter(Boolean);
-    if (notes.length) out.push(`   ${label}: ${notes.join(' ')}`);
+    if (notes.length) out.push(`   ${label}:${notes.length > 1 ? notes.map((n) => `\n     + ${n}`).join('') : ` ${notes[0]}`}`);
   }
   return out.join('\n');
 }
@@ -108,7 +108,7 @@ function method(type, parts, style) {
       : 'Nếu phiếu ở trên có lỗi sai, hỏi lại tôi 2 câu về lỗi đó trước khi học phần mới.',
     'Mỗi lần dạy một ý: nói ý chính, cho ví dụ nhỏ, đưa tôi một câu tự làm, chờ tôi trả lời rồi mới chấm.',
   ];
-  if (parts.some((p) => p.type === 'luyen-de')) lines.push(`Riêng phần đề: ${lower(NO_LEAK)}`);
+  if (parts.some((p) => p.type === 'luyen-de')) lines.push(`Riêng phần đề: ${NO_LEAK}`);
   if (parts.some((p) => p.hours === null)) lines.push('Lịch không ghi rõ buổi này học phần nào: hỏi tôi đã học tới đâu, rồi bắt đầu từ đó.');
   return ['CÁCH DẠY', [...lines, ...style, READ, 'Đi theo số phút từng mục, bớt đều mỗi mục để còn khoảng 15 phút cho phần kết thúc. Tôi hiểu nhanh thì tăng độ khó, không mở thêm chủ đề.']];
 }
